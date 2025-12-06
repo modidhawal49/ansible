@@ -1,0 +1,20 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time.date
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.date }}scripts/
+
+     - name: scripts backup
+       shell: "cp -rf /opt/scripts/* /home/uploads/backup.{{ ansible_date_time.date }}scripts/"       
+
+     - name: update pull-datasync.sh
+       shell: sed -i 's/--exclude "core\*\/conf"/--include "core\*\/conf\/schema.xml"  --exclude "core\*\/conf\/\*"/g' /opt/scripts/pull-datasync.sh

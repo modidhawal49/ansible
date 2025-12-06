@@ -1,0 +1,17 @@
+---
+ - hosts: eucs15c
+   serial: 3
+   tasks:
+
+     - name: Transfer files
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/logcollection/filebeat.yml', dest: '/etc/filebeat/' }       
+
+     - replace:
+         dest: /etc/filebeat/filebeat.yml
+         regexp: Series1
+         replace: '{{ ansible_groupname }}'
+         backup: yes             

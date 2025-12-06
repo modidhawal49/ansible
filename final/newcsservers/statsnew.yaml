@@ -1,0 +1,145 @@
+---
+ - hosts: sp1fail
+   serial: 1
+   tasks:
+     - name: Disable Password Authentication
+       lineinfile:
+             dest=/etc/ssh/sshd_config
+             regexp='^PasswordAuthentication'
+             line="PasswordAuthentication no"
+             state=present
+             backup=yes
+
+     - name: Install packages
+       apt: name={{item}} state=present
+       with_items:
+            - apache2
+            - libapache2-mod-jk 
+            - gcc 
+            - make
+            - fail2ban
+            - apache2-utils
+            - nagios-plugins
+            - nagios-nrpe-server
+            - htop
+            - iptables-persistent
+            - nfs-common
+            - nfs-kernel-server
+            - mailutils
+            - logrotate
+            - snmpd  
+ 
+     - name: enabled mod_rewrite
+       apache2_module:
+         state: present
+         name: rewrite
+         force: True
+
+     - name: enabled ssl
+       apache2_module:
+         state: present
+         name: ssl
+         force: True
+
+     - name: enabled headers
+       apache2_module:
+         state: present
+         name: headers
+         force: True
+
+     - name: enabled expires
+       apache2_module:
+         state: present
+         name: expires
+         force: True
+
+     - name: enabled log_forensic
+       apache2_module:
+         state: present
+         name: log_forensic
+         force: True
+
+     - name: enabled dump_io
+       apache2_module:
+         state: present
+         name: dump_io
+         force: True
+         identifier: dumpio_module
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps
+         - /home/work
+         - /var/www/cloud-search/logs
+         - /var/www/tomcat/logs  
+
+     - name: Create symbolic link for root, klevu and agent users
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: /home/apps, dest: /root/apps }
+         - { src: /home/work, dest: /root/work }
+
+
+     - name: Set some security parameters - limits.conf
+       lineinfile:
+         dest: /etc/security/limits.conf
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^root soft nofile', line: 'root soft nofile 65535' }
+         - { regexp: '^root hard nofile', line: 'root hard nofile 65535' }
+
+     - name: Set some security parameters - pam_limits.so
+       lineinfile:
+         dest: /etc/pam.d/common-session
+         regexp: "^session required"
+         line: "session required pam_limits.so"
+
+     - name: Set environment variables - /root/.bashrc
+       lineinfile:
+         dest: /root/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/root/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/root/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/root/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/root/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="jps -v"' }
+
+     - name: Source the bashrc file
+       shell: . /root/.bashrc
+
+     - name: Set environment variables - /etc/environment
+       lineinfile:
+         dest: /etc/environment
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/root/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/root/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/root/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/root/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="jps -v"' }
+
+     - name: Source the environment file
+       shell: . /etc/environment
+
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2
+            - ssh
+            - nagios-nrpe-server
+            - snmpd  

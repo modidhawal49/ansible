@@ -1,0 +1,147 @@
+---
+ - hosts: "{{ target }}"
+   serial: 10 
+   vars:
+     tomcat_folder1: n-search-tomcat
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: klevu-search-tomcat-6081
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: klevu-search-tomcat-6082
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+     tomcat_folder4: klevu-search-tomcat-6083
+     tomcat_path4: "/home/apps/{{ tomcat_folder4 }}"
+     grep_string4: "/home/apps/{{ tomcat_folder4 }}"
+
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Shutdown klevu-search-tomcat-6081 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6081 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6081/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6081/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown klevu-search-tomcat-6082 ,path = "{{ tomcat_path3 }}/bin/"
+       command: sh {{ tomcat_path3 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6082 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6082/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6082/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown klevu-search-tomcat-6083 ,path = "{{ tomcat_path4 }}/bin/"
+       command: sh {{ tomcat_path4 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6083 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6083/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6083/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Shutdown n-search-tomcat ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+     - name: Check if n-search-tomcat is running
+       shell: "ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start n-search-tomcat ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+         SOLR_HOME: /home/apps/solr-home
+
+
+     - name: Sleep for 240s to start tomcats completely
+       command: sleep 240s
+
+     - name: Curl query for test request
+       uri:
+         url: http://127.0.0.1:8081/solr/
+         method: GET
+       register: _result
+       until: _result.status == 200
+       retries: 10
+       delay: 30
+
+     - name: Start klevu-search-tomcat-6081
+       command: "nohup {{ tomcat_path2 }}/bin/startup.sh"
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start klevu-search-tomcat-6082
+       command: "nohup {{ tomcat_path3 }}/bin/startup.sh"
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       ignore_errors: yes
+       changed_when: false
+
+     - name: klevu-search-tomcat-6083
+       command: "nohup {{ tomcat_path4 }}/bin/startup.sh"
+       environment:
+         SOLR_HOME: /home/apps/solr-home       
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Sleep for 20s to start tomcats completely
+       command: sleep 20s

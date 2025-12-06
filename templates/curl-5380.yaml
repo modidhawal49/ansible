@@ -1,0 +1,17 @@
+---
+ - hosts: Series24
+   tasks:
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':5380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+         body_format: json
+       register: result
+#       until: result.json.exist
+       until: result.status == 200
+#       until: result["meta"] is defined
+       retries: 2
+       delay: 15
+       ignore_errors: yes

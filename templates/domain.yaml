@@ -1,0 +1,6 @@
+---
+ - hosts: Series14
+   serial: 1
+   tasks:
+     - debug: var=inventory_hostname
+     - debug: var=ansible_hostname

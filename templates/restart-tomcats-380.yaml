@@ -1,0 +1,73 @@
+---
+ - hosts: uscs4servers
+   vars:
+     tomcat_folder1: cs-tomcat-4380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: cs-tomcat-5380
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"     
+
+   tasks:
+     - name: stop apache2 services
+       service:
+         name: "{{ item }}"
+         state: stopped
+       with_items:
+            - apache2
+           
+     - name: Shutdown cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-4380 is running
+       shell: "ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-5380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"
+
+     - name: ==> sleep 120s
+       command: sleep 120s       
+
+     - name: start apache2 services
+       service:
+         name: "{{ item }}"
+         state: started
+       with_items:
+            - apache2

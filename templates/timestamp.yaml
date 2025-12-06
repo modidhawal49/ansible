@@ -1,0 +1,18 @@
+---
+ - hosts: indexer27
+   serial: 1
+   tasks:
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/backup.{{ ansible_date_time.date }}
+         - /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6081
+         - /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6082
+         - /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6083         

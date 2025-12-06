@@ -1,0 +1,94 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+     - name: Transfer check-index-cnt-hour scripts
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6081.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6081-delete.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6081-inprogress.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6082.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6082-delete.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6082-inprogress.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6083.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6083-delete.sh', dest: '/opt/scripts/' }
+         - { source: '/opt/data/indexerscript/check-index-cnt-hour-6083-inprogress.sh', dest: '/opt/scripts/' }           
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'e'
+
+     - name: Ensure a job that runs at every 30 minutes for 6081
+       cron:
+         name: "klevu-disk-storage for every hour check for 6081"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6081.sh"
+
+     - name: Ensure a job that runs at every 30 minutes for 6081-delete
+       cron:
+         name: "klevu-disk-storage-6081-delete for every hour check for 6081-delete"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6081-delete.sh"
+
+     - name: Ensure a job that runs at every 30 minutes for 6081-inprogress
+       cron:
+         name: "klevu-disk-storage-6081-inprogress for every hour check for 6081-inprogress"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6081-inprogress.sh"         
+
+
+     - name: Ensure a job that runs at every 30 minutes for 6082
+       cron:
+         name: "klevu-disk-storage-6082 for every hour check for 6082"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6082.sh"
+
+     - name: Ensure a job that runs at every 30 minutes for 6082-delete
+       cron:
+         name: "klevu-disk-storage-6082-delete for every hour check for 6082-delete"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6082-delete.sh"
+
+     - name: Ensure a job that runs at every 30 minutes for 6082-inprogress
+       cron:
+         name: "klevu-disk-storage-6082-inprogress for every hour check for 6082-inprogress"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6082-inprogress.sh"
+
+
+     - name: Ensure a job that runs at every 30 minutes for 6083
+       cron:
+         name: "klevu-disk-storage-6083 for every hour check for 6083"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6083.sh"
+
+     - name: Ensure a job that runs at every 30 minutes for 6083-delete
+       cron:
+         name: "klevu-disk-storage-6083-delete for every hour check for 6083-delete"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6083-delete.sh"
+
+     - name: Ensure a job that runs at every 30 minutes for 6083-inprogress
+       cron:
+         name: "klevu-disk-storage-6083-inprogress for every hour check for 6083-inprogress"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-index-cnt-hour-6083-inprogress.sh"         
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'i'

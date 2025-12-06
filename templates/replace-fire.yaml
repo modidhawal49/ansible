@@ -1,0 +1,9 @@
+---
+ - hosts: Series3
+   tasks:
+     - name: Replace PRTG IP in firewall.sh           
+       replace: 
+         path: /root/firewall.sh
+         regexp: 'sudo iptables -I INPUT -s 54.72.32.125 -p udp --dport 161 -j ACCEPT'
+         replace: 'sudo iptables -I INPUT -s 136.243.22.46 -p udp --dport 161 -j ACCEPT'
+         backup: yes 

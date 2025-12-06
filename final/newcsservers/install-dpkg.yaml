@@ -1,0 +1,66 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+     - name: Transfer Package
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/process-exporter_0.7.10_linux_amd64.deb', dest: '/root/' }               
+         - { source: '/opt/data/prometheus-node-exporter_0.18.1+ds-2_amd64.deb', dest: '/root/' }               
+
+     - name: Install prometheus-node-exporter
+       command: 'dpkg -i /root/prometheus-node-exporter_0.18.1+ds-2_amd64.deb'
+
+     - name: Install process-exporter
+       command: 'dpkg -i /root/process-exporter_0.7.10_linux_amd64.deb'
+
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/firewall.sh
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: allow ports for search servers monitoring grafana
+       lineinfile:
+         dest: "/root/firewall.sh"
+         insertbefore: 'prevent ddos'
+         line: '{{ item }}'
+       with_items:
+         - '### allow ports for search servers monitoring grafana'
+         - 'sudo iptables -A INPUT -s 147.135.253.178,103.206.56.10,164.132.56.191 -p tcp -m multiport --dports 9256,4380,5380 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A OUTPUT  -p tcp -m multiport --sports 9256,4380,5380 -m state --state ESTABLISHED -j ACCEPT'
+         - ''  
+         - '# outgoing'  
+         - 'sudo iptables -A OUTPUT -p tcp -m multiport --dports 9256,4380,5380 -m state --state NEW,ESTABLISHED -j ACCEPT'  
+         - 'sudo iptables -A INPUT -p tcp -m multiport --sports 9256,4380,5380 -m state --state ESTABLISHED -j ACCEPT'      
+         - ''
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/firewall.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false           
+
+     - name: Apply firewall.sh
+       command: 'sh /root/firewall.sh && service netfilter-persistent save'       
+
+     - name: Transfer script
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/all.yaml', dest: '/etc/process-exporter/' }
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - process-exporter       

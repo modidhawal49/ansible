@@ -1,0 +1,15 @@
+---
+ - hosts: SearchServers
+   serial: 2
+   tasks:
+
+     - name: Kill running processes
+       ignore_errors: yes
+       shell: "killall apache2"
+
+     - name: start services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2              

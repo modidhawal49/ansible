@@ -1,0 +1,7 @@
+---
+ - hosts: IndexerServers
+   #   serial: 4
+   tasks:
+
+     - name: set klevu user permission
+       shell: 'chown -Rf klevu:klevu /home/apps /home/work'

@@ -1,0 +1,14 @@
+---
+ - hosts: RestCloud
+   tasks:
+     - name: Replace Nagios servers IP
+       replace: 
+         path: /etc/nagios/nrpe.cfg
+         regexp: 'allowed_hosts=127.0.0.1,37.187.53.92,217.182.207.234,54.37.82.63'
+         replace: 'allowed_hosts=127.0.0.1,54.37.82.63,18.170.33.57'
+         backup: yes 
+
+     - name: Restart nagios service
+       service:
+         name: nagios-nrpe-server
+         state: restarted         

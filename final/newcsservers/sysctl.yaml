@@ -1,0 +1,54 @@
+---
+ - hosts: fm2fail 
+   serial: 1
+   tasks:
+     - name: Set sysctl parameters
+       lineinfile:
+         dest: /etc/sysctl.conf
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^net.ipv6.conf.all.autoconf', line: 'net.ipv6.conf.all.autoconf = 0' }             
+         - { regexp: '^net.ipv6.conf.default.autoconf', line: 'net.ipv6.conf.default.autoconf = 0' }             
+         - { regexp: '^net.ipv6.conf.eth0.autoconf', line: 'net.ipv6.conf.eth0.autoconf = 0' }
+         - { regexp: '^net.ipv6.conf.all.accept_ra', line: 'net.ipv6.conf.all.accept_ra = 0' }             
+         - { regexp: '^net.ipv6.conf.default.accept_ra', line: 'net.ipv6.conf.default.accept_ra = 0' }             
+         - { regexp: '^net.ipv6.conf.eth0.accept_ra', line: 'net.ipv6.conf.eth0.accept_ra = 0' }             
+         - { regexp: '^vm.overcommit_memory', line: 'vm.overcommit_memory = 1' }             
+         - { regexp: '^fs.file-max', line: 'fs.file-max = 2097152' }             
+         - { regexp: '^net.ipv4.tcp_max_orphans', line: 'net.ipv4.tcp_max_orphans = 60000' }             
+         - { regexp: '^net.ipv4.tcp_no_metrics_save', line: 'net.ipv4.tcp_no_metrics_save = 1' }             
+         - { regexp: '^net.ipv4.tcp_window_scaling', line: 'net.ipv4.tcp_window_scaling = 1' }             
+         - { regexp: '^net.ipv4.tcp_timestamps', line: 'net.ipv4.tcp_timestamps = 1' }             
+         - { regexp: '^net.ipv4.tcp_sack', line: 'net.ipv4.tcp_sack = 1' }             
+         - { regexp: '^net.ipv4.tcp_max_syn_backlog', line: 'net.ipv4.tcp_max_syn_backlog = 10240' }             
+         - { regexp: '^net.ipv4.tcp_congestion_control', line: 'net.ipv4.tcp_congestion_control=htcp' }             
+         - { regexp: '^net.ipv4.tcp_mtu_probing', line: 'net.ipv4.tcp_mtu_probing=1' }             
+         - { regexp: '^net.ipv4.tcp_synack_retries', line: 'net.ipv4.tcp_synack_retries = 2' }             
+         - { regexp: '^net.ipv4.ip_local_port_range', line: 'net.ipv4.ip_local_port_range = 1024 65535' }             
+         - { regexp: '^net.ipv4.tcp_rfc1337', line: 'net.ipv4.tcp_rfc1337 = 1' }             
+         - { regexp: '^net.ipv4.tcp_fin_timeout', line: 'net.ipv4.tcp_fin_timeout = 30' }             
+         - { regexp: '^net.core.somaxconn', line: 'net.core.somaxconn = 1024' }             
+         - { regexp: '^net.core.netdev_max_backlog', line: 'net.core.netdev_max_backlog = 65536' }             
+         - { regexp: '^net.core.optmem_max', line: 'net.core.optmem_max = 25165824' }             
+         - { regexp: '^net.ipv4.tcp_mem', line: 'net.ipv4.tcp_mem = 65536 131072 262144' }             
+         - { regexp: '^net.ipv4.udp_mem', line: 'net.ipv4.udp_mem = 65536 131072 262144' }             
+         - { regexp: '^net.core.rmem_default', line: 'net.core.rmem_default = 25165824' }             
+         - { regexp: '^net.core.rmem_max', line: 'net.core.rmem_max = 25165824' }             
+         - { regexp: '^net.ipv4.tcp_rmem', line: 'net.ipv4.tcp_rmem = 20480 12582912 25165824' }             
+         - { regexp: '^net.ipv4.udp_rmem_min', line: 'net.ipv4.udp_rmem_min = 16384' }             
+         - { regexp: '^net.core.wmem_default', line: 'net.core.wmem_default = 25165824' }             
+         - { regexp: '^net.core.wmem_max', line: 'net.core.wmem_max = 25165824' }             
+         - { regexp: '^net.ipv4.tcp_wmem', line: 'net.ipv4.tcp_wmem = 20480 12582912 25165824' }             
+         - { regexp: '^net.ipv4.udp_wmem_min', line: 'net.ipv4.udp_wmem_min = 16384' }             
+         - { regexp: '^net.ipv4.tcp_max_tw_buckets', line: 'net.ipv4.tcp_max_tw_buckets = 1440000' }             
+         - { regexp: '^net.ipv4.tcp_tw_recycle', line: 'net.ipv4.tcp_tw_recycle = 1' }             
+         - { regexp: '^net.ipv4.tcp_tw_reuse', line: 'net.ipv4.tcp_tw_reuse = 1' }             
+         - { regexp: '^vm.max_map_count', line: 'vm.max_map_count = 250000' }             
+         - { regexp: '^fs.inotify.max_user_watches', line: 'fs.inotify.max_user_watches = 50000' }             
+         - { regexp: '^fs.inotify.max_user_instances', line: 'fs.inotify.max_user_instances = 50000' }             
+         - { regexp: '^net.ipv4.tcp_keepalive_intvl', line: 'net.ipv4.tcp_keepalive_intvl = 2' }             
+         - { regexp: '^net.ipv4.tcp_keepalive_probes', line: 'net.ipv4.tcp_keepalive_probes = 2' }             
+         - { regexp: '^net.ipv4.tcp_keepalive_time', line: 'net.ipv4.tcp_keepalive_time = 180' }             
+         - { regexp: '^vm.swappiness', line: 'vm.swappiness=10' }             
+         - { regexp: '^vm.vfs_cache_pressure', line: 'vm.vfs_cache_pressure = 50' }             

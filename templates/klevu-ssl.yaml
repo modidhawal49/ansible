@@ -1,0 +1,19 @@
+---
+ - hosts: Series2
+   serial: 1
+   tasks:
+     - name: Transfer apache2 file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/ssl/new/STAR_klevu_com.crt', dest: '/etc/ssl/certs/' }
+         - { source: '/opt/ansiblescripts_live/ssl/new/STAR_klevu_com.ca-bundle', dest: '/etc/ssl/certs/' }
+
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2

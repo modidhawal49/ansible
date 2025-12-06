@@ -1,0 +1,20 @@
+- hosts: localhost
+  gather_facts: no
+  tasks:
+
+    - name: "Show the difference between files" 
+      copy:
+        src: "{{ item.source}}"
+        dest: "{{ item.dest }}"
+      with_items:
+        - { source: '~/jars/indexer12.txt', dest: '/home/ubuntu/jars/eucs12.txt' }
+      check_mode: yes
+      diff: yes
+      register: output
+      become: yes
+
+    - name: "save diff as new file"
+      copy:
+        content: "{{ output }}"
+        dest: /home/ubuntu/difference/series12.txt
+      become: yes      

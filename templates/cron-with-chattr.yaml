@@ -1,0 +1,22 @@
+---
+ - hosts: IndexerServers
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file: 
+        path: /var/spool/cron/crontabs/root
+        attributes: 'e'
+
+     - name: Ensure a job that runs at every 30 minutes
+       cron:
+         name: "Webstore check"
+         minute: "*/30"
+         hour: "*"
+         job: "/opt/scripts/check-webstore.sh"     
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'i'         

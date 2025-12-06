@@ -1,0 +1,67 @@
+---
+ - hosts: staging
+   serial: 1
+   vars:
+     tomcat_folder1: tomcat-feed-monitor
+     tomcat_path1: "/home/work/{{ tomcat_folder1 }}"
+     grep_string1: "/home/work/{{ tomcat_folder1 }}"
+
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_162
+         PATH: /home/work/jdk1.8.0_162/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: Shutdown tomcat-feed-monitor ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if tomcat-feed-monitor is running
+       shell: "ps aux | grep 'tomcat-feed-monitor/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat-feed-monitor is still running
+       shell: kill $(ps aux | grep 'tomcat-feed-monitor/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Remove feed-monitor folder
+       shell: 'rm -rf /home/work/tomcat-feed-monitor/webapps/feed-monitor'
+
+     - name: Remove feed-monitor.war folder
+       shell: 'rm -rf /home/work/tomcat-feed-monitor/webapps/feed-monitor.war'
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Copy feed-monitor.war from the backup path to tomcat-feed-monitor folder
+       shell: 'cp -rf /home/uploads/backup.{{ ansible_date_time.date }}/tomcat-feed-monitor/feed-monitor.war /home/work/tomcat-feed-monitor/webapps/'
+
+     - name: Start tomcat-feed-monitor
+       command: "nohup {{ tomcat_path1 }}/bin/startup.sh"
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_162
+         PATH: /home/work/jdk1.8.0_162/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+         SOLR_HOME: /home/apps/solr-home

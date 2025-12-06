@@ -1,0 +1,13 @@
+---
+ - hosts: Series16
+   tasks:  
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':4280' }}{{ testing_url }}
+         method: GET
+         return_content: yes
+         status_code: 200
+         body_format: json
+       register: response
+#     - debug: var=response
+       failed_when: response.json.meta.totalResultsFound != 1158

@@ -1,0 +1,72 @@
+---
+ - hosts: fm2
+   tasks:
+
+     - name: Create readonly user
+       user:
+         name: readonly
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/readonly
+
+
+     - name: Create symbolic link for readonly user
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: /home/work, dest: /home/readonly/work }
+         - { src: /home/apps, dest: /home/readonly/apps }
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/readonly/.ssh
+
+     - name: Creating an empty file
+       file:
+         path: "/home/readonly/.ssh/authorized_keys2"
+         state: touch           
+
+     - name: Set environment variables - /home/readonly/.bashrc
+       lineinfile:
+         dest: /home/readonly/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_25' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:$JAVA_HOME/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+
+           #     - name: Source the bashrc file
+           #       shell: . /home/readonly/.bashrc           
+           #
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /home/readonly/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: "Add key"
+       lineinfile:
+         dest: "/home/readonly/.ssh/authorized_keys2"
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC3WfBf23Ul7ek9VLV7b/Lv514gvKFVxCsoqvF86s7Ti1NhvVWHbDoMGuiCdD8z2xtt5ONHMkKN9LTn8P3+IET6IUjKAHU7qx984wdC1Q3BCUjIB12D9XtvCMAtp4/zh84mOKAVLiN4q3vJETXE1+gRRGC0+13et4XAn/5+PH05HqXHR/i7VqkSS4Mt+2DH1XzZWJmO8020R3dS5FAaERiDTlfcrAwAP8SxXZPxuwhOsu3vb+hiGbCJAFEVsexM4bUmjUw3NOxBygJfP7IHaeaYJb7GDJgxXWKMWHVftQwwrlWqjqbqbebnnzQcrvPQOdTEt+hiqywSfUxVIj6hQYcRNpVvCWm4EKUf4wspkhQl5Nd2/PW37pkG8f/VUmOpIb8dGfr/T4Imv2pZHFHERKGr5rkBd5KYoIjAJH9nHsnUnPmjnmXgakN4iJgdv/E9CujcAEQDzkTbSqryvDSqESY48WVX9u9iwY8vIZOZr5RndWkYfi0QwpHZlam4g9qfIiE= hardik@hardik-klevu"
+         state: present
+
+     - name: set readonly user permission
+       shell: 'chown -Rf readonly:readonly /home/readonly/.ssh'
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /home/readonly/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false

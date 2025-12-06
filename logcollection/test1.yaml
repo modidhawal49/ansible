@@ -1,0 +1,10 @@
+---
+ - hosts: eucs15c
+   serial: 3
+   tasks:
+
+     - replace:
+         dest: /etc/filebeat/filebeat.yml
+         regexp: Series1
+         replace: '{{ansible_group }}'
+         backup: yes             

@@ -1,0 +1,41 @@
+---
+ - hosts: DediServers
+   serial: 4
+   tasks:
+
+     - name: Backup worker.properties
+       shell: 'cp -rf /etc/libapache2-mod-jk/workers.properties /etc/libapache2-mod-jk/workers.properties_backup'
+       ignore_errors: yes
+       changed_when: false     
+
+     - name: Add csv21.max_packet_size
+       lineinfile:
+         path: /etc/libapache2-mod-jk/workers.properties
+         line: worker.csv21.max_packet_size=65536
+         insertafter: worker.csv21.lbfactor=5
+
+
+     - name: Add csv22.max_packet_size
+       lineinfile:
+         path: /etc/libapache2-mod-jk/workers.properties
+         line: worker.csv22.max_packet_size=65536
+         insertafter: worker.csv22.lbfactor=5
+
+     - name: Backup server.xml
+       shell: 'mv /root/apps/cs-tomcat-4380/conf/server.xml /root/apps/cs-tomcat-4380/conf/server.xml_backup'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer updated server.xml
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/apacherequest/4380/server.xml', dest: '/root/apps/cs-tomcat-4380/conf/server.xml' }
+         - { source: '/opt/ansiblescripts_live/apacherequest/5380/server.xml', dest: '/root/apps/cs-tomcat-5380/conf/server.xml' }
+
+
+     - name: Restart service apache2,
+       service:
+         name: apache2
+         state: restarted

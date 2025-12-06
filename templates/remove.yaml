@@ -1,0 +1,5 @@
+---
+ - hosts: Serversnew
+   tasks:
+     - name: Remove sshrc file
+       shell: 'rm -rf /etc/ssh/sshrc'

@@ -1,0 +1,36 @@
+---
+ - hosts: Series18
+   serial: 1
+   vars:
+     tomcat_folder1: cs-tomcat-5380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+
+   tasks: 
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-5380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Copy cs.war from backup directory
+       shell: 'cp -rf /home/apps/uploads/apiv2-backup/cs.war /home/apps/cs-tomcat-5380/webapps/'       
+
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"

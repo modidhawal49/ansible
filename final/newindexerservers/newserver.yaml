@@ -1,0 +1,251 @@
+---
+ - hosts: "{{ target }}" 
+   tasks:
+     - name: Disable Password Authentication
+       lineinfile:
+             dest=/etc/ssh/sshd_config
+             regexp='^PasswordAuthentication'
+             line="PasswordAuthentication no"
+             state=present
+             backup=yes
+
+     - name: Create klevu user
+       user:
+         name: klevu
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/klevu
+
+     - name: Create agent user for support
+       user:
+         name: agent
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/agent
+
+     - name: Create readonly user
+       user:
+         name: readonly
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/readonly
+
+     - name: "Allow klevu user with sudo access"
+       lineinfile:
+         dest: "/etc/sudoers"
+         state: "present"
+         regexp: "^klevu"
+         insertafter: '^root    ALL=(ALL:ALL) ALL'
+         line: "klevu  ALL=NOPASSWD: /usr/bin/crontab -e"
+
+     - name: Install packages
+       apt: name={{item}} state=present
+       with_items:
+            - apache2
+            - libapache2-mod-jk 
+            - gcc 
+            - make
+            - fail2ban
+            - apache2-utils
+            - nagios-plugins
+            - nagios-nrpe-server
+            - htop
+            - iptables-persistent
+            - nfs-common
+            - nfs-kernel-server
+            - mailutils
+            - logrotate
+            - mysql-server
+            - mysql-client
+            - zip
+            - unzip  
+            - ntp
+            - acl
+            - net-tools  
+
+     - name: enabled mod_rewrite
+       apache2_module:
+         state: present
+         name: rewrite
+         force: True
+
+     - name: enabled ssl
+       apache2_module:
+         state: present
+         name: ssl
+         force: True
+
+     - name: enabled headers
+       apache2_module:
+         state: present
+         name: headers
+         force: True
+
+     - name: enabled expires
+       apache2_module:
+         state: present
+         name: expires
+         force: True
+
+     - name: enabled log_forensic
+       apache2_module:
+         state: present
+         name: log_forensic
+         force: True
+
+     - name: enabled dump_io
+       apache2_module:
+         state: present
+         name: dump_io
+         force: True
+         identifier: dumpio_module
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps
+         - /home/work
+         - /var/www/cloud-search/logs
+         - /var/www/tomcat/logs  
+
+     - name: Create symbolic link for root, klevu and agent users
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: /home/apps, dest: /root/apps }
+         - { src: /home/work, dest: /root/work }
+         - { src: /home/work, dest: /home/klevu/work }
+         - { src: /home/apps, dest: /home/klevu/apps }
+         - { src: /home/work, dest: /home/agent/work }
+         - { src: /home/apps, dest: /home/agent/apps }
+         - { src: /home/work, dest: /home/readonly/work }
+         - { src: /home/apps, dest: /home/readonly/apps }
+
+     - name: Set some security parameters - limits.conf
+       lineinfile:
+         dest: /etc/security/limits.conf
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^root soft nofile', line: 'root soft nofile 65535' }
+         - { regexp: '^root hard nofile', line: 'root hard nofile 65535' }
+         - { regexp: '^klevu soft nofile', line: 'klevu soft nofile 65535' }
+         - { regexp: '^klevu hard nofile', line: 'klevu hard nofile 65535' }
+         - { regexp: '^klevu hard nproc', line: 'klevu hard nproc 65535' }
+         - { regexp: '^klevu soft nproc', line: 'klevu soft nproc 65535' }
+
+     - name: Set some security parameters - pam_limits.so
+       lineinfile:
+         dest: /etc/pam.d/common-session
+         regexp: "^session required"
+         line: "session required pam_limits.so"
+        
+
+     - name: Set environment variables - /root/.bashrc
+       lineinfile:
+         dest: /root/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/root/work/jdk1.7.0_25' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:$JAVA_HOME/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/root/apps/solr-home' }
+         - { regexp: '^alias alltom', line: 'alias alltom="jps -v"' }
+
+           #     - name: Source the bashrc file
+           #       shell: . /root/.bashrc
+
+     - name: Set environment variables - /home/klevu/.bashrc
+       lineinfile:
+         dest: /home/klevu/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.8.0_202/' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/home/work/jdk1.8.0_202/lib:' }
+         - { regexp: '^export SOLR_SEVEN_HOME', line: 'export SOLR_SEVEN_HOME=/home/apps/solr-home-7.5/' }
+         - { regexp: '^export KLEVU_SOLR_SEVEN_URL', line: 'export KLEVU_SOLR_SEVEN_URL=http://localhost:8984/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }           
+
+           #     - name: Source the bashrc file - klevu user
+           #       shell: . /home/klevu/.bashrc         
+
+     - name: Set environment variables - /home/agent/.bashrc
+       lineinfile:
+         dest: /home/agent/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_25' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:$JAVA_HOME/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+         - { regexp: '^cd /home', line: 'cd /home/work/sshlogin; ./ssh-login.sh;cd' }
+
+           #     - name: Source the bashrc file
+           #       shell: . /home/agent/.bashrc           
+
+     - name: Set environment variables - /home/readonly/.bashrc
+       lineinfile:
+         dest: /home/readonly/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_25' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:$JAVA_HOME/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2
+            - ssh
+            - ntp
+            - mysql
+            - nagios-nrpe-server
+
+
+     - name: Adds Python MySQL support on Debian/Ubuntu
+       apt: pkg="python3-mysqldb" state=present
+       when: ansible_os_family == 'Debian'
+
+     - name: Set the root password
+       mysql_user: login_user=root login_password="miningW0rld" user=root password="miningW0rld"
+
+     - name: Secure the root user for IPV6 localhost (::1)
+       mysql_user: login_user=root login_password="miningW0rld" user=root password="miningW0rld" host="::1"
+
+     - name: Secure the root user for IPV4 localhost (127.0.0.1)
+       mysql_user: login_user=root login_password="miningW0rld" user=root password="miningW0rld" host="127.0.0.1"
+
+     - name: Secure the root user for localhost domain
+       mysql_user: login_user=root login_password="miningW0rld" user=root password="miningW0rld" host="localhost"
+
+     - name: Secure the root user for server_hostname domain
+       mysql_user: login_user=root login_password="miningW0rld" user=root password="miningW0rld" host="{{ ansible_fqdn }}"
+
+     - name: Deletes anonymous server user
+       mysql_user: login_user=root login_password="miningW0rld" user="" host_all=yes state=absent
+
+     - name: Removes the test database
+       mysql_db: login_user=root login_password="miningW0rld" db=test state=absent              
+
+     - name: apache hold
+       command: 'apt-mark hold apache2'       

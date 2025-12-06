@@ -1,0 +1,8 @@
+---
+ - hosts: Series9
+   tasks:
+
+     - name: Pull file
+       synchronize:  src={{ item }} dest=~/apache2logs/ mode=pull
+       with_items:
+        - "/home/apache2logs/*.txt"

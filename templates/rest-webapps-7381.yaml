@@ -1,0 +1,38 @@
+---
+ - hosts: RestCloud2
+   serial: 1
+   vars:
+     tomcat_folder: klevu-rest-tomcat-7381
+     tomcat_path: "/home/apps/{{ tomcat_folder }}"
+   environment:
+     JAVA_HOME: /root/work/jdk1.7.0_11
+
+   tasks:
+     - name: Shutdown klevu-rest-tomcat-7381, path = "{{ tomcat_path }}/bin/"
+       command: sh {{ tomcat_path }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-rest-tomcat-7381 is running
+       shell: "ps aux | grep 'klevu-rest-tomcat-7381/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is klevu-rest-tomcat-7381 is still running
+       shell: kill $(ps aux | grep 'klevu-rest-tomcat-7381/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer UserSession files into the correct folder inside tomcat
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/rest-webapps/UserSession.class', dest: '/root/apps/klevu-rest-tomcat-7381/klevu-webapps/rest/WEB-INF/classes/ns/klevu/ws/domain/' }
+         - { source: '/opt/ansiblescripts_live/rest-webapps/UserSession$1.class', dest: '/root/apps/klevu-rest-tomcat-7381/klevu-webapps/rest/WEB-INF/classes/ns/klevu/ws/domain/' }
+
+     - name: Start klevu-rest-tomcat-7381 ,path = "{{ tomcat_path }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path }}/bin/startup.sh"

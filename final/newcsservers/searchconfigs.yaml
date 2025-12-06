@@ -1,0 +1,49 @@
+---
+ - hosts: Aucs15
+   tasks:
+     - name: Copy contents at different path
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/searchservers/configs/apache2.conf', dest: '/etc/apache2/' }        
+         - { source: '/home/apps/searchservers/configs/sites-available', dest: '/etc/apache2/' }        
+         - { source: '/home/apps/searchservers/configs/mpm_event.conf', dest: '/etc/apache2/mods-available/' }        
+         - { source: '/home/apps/searchservers/configs/mpm_prefork.conf', dest: '/etc/apache2/mods-available/' }        
+         - { source: '/home/apps/searchservers/configs/nrpe.cfg', dest: '/etc/nagios/' }        
+         - { source: '/home/apps/searchservers/configs/plugins', dest: '/usr/lib/nagios/' }        
+         - { source: '/home/apps/searchservers/configs/rc.local', dest: '/etc/' }        
+         - { source: '/home/apps/searchservers/configs/root', dest: '/var/spool/cron/crontabs/' }        
+         - { source: '/home/apps/searchservers/configs/scripts', dest: '/opt/' }        
+         - { source: '/home/apps/searchservers/configs/ssl', dest: '/etc/' }        
+         - { source: '/home/apps/searchservers/configs/swap.sh', dest: '/root/' }        
+         - { source: '/home/apps/searchservers/configs/authorized_keys2', dest: '/root/.ssh/' }        
+         - { source: '/home/apps/searchservers/configs/redis.sh', dest: '/root/' }        
+         - { source: '/home/apps/searchservers/configs/reset-firewall.sh', dest: '/root/' }        
+         - { source: '/home/apps/searchservers/configs/workers.properties', dest: '/etc/libapache2-mod-jk/' }        
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/cs-tomcat-4280/logs      
+         - /home/apps/cs-tomcat-4280/temp
+         - /home/apps/cs-tomcat-5280/logs      
+         - /home/apps/cs-tomcat-5280/temp
+         - /home/apps/cs-tomcat-6280/logs      
+         - /home/apps/cs-tomcat-6280/temp
+         - /home/apps/n-search-tomcat/logs      
+         - /home/apps/n-search-tomcat/temp
+         - /home/apps/solr-7.5.0/logs
+         - /home/apps/solr-7.5.0/temp           
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2
+            - ssh
+            - snmpd
+            - nagios-nrpe-server           

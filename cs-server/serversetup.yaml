@@ -1,0 +1,8 @@
+---
+ - hosts: "{{ target }}"
+   become: yes
+
+   roles:
+         - cs-server-setup
+         - cs-server-logcollection
+         - cs-server-prometheus

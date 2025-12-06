@@ -1,0 +1,50 @@
+---
+ - hosts: "{{ target }}"
+
+   tasks:
+     - name: create keys files in /root/.ssh folder
+       command: 'touch ~/.ssh/klevu_users_keys ~/.ssh/klevu_devops_keys ~/.ssh/klevu_server_keys'
+
+     - name: add keys file in sshd_configs
+       lineinfile:
+         dest: "/etc/ssh/sshd_config"
+         insertafter: "#AuthorizedKeysFile     .ssh/authorized_keys .ssh/authorized_keys2"
+         line: "AuthorizedKeysFile      .ssh/authorized_keys .ssh/authorized_keys2 .ssh/klevu_users_keys .ssh/klevu_devops_keys .ssh/klevu_server_keys"
+         state: present       
+
+     - name: Transfer ssh keys file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/templates/ssh/feed-monitoring/root/klevu_users_keys', dest: '/root/.ssh/' }         
+         - { source: '/opt/ansiblescripts_live/templates/ssh/klevu_devops_keys', dest: '/root/.ssh/' }         
+         - { source: '/opt/ansiblescripts_live/templates/ssh/feed-monitoring/root/klevu_server_keys', dest: '/root/.ssh/' }         
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /root/.ssh/klevu_users_keys
+         owner: root
+         group: root
+         mode: '0644'
+
+     - name: Change file ownership, group and permissions for klevu_devops_keys
+       file:
+         path: /root/.ssh/klevu_devops_keys
+         owner: root
+         group: root
+         mode: '0644'
+
+     - name: Change file ownership, group and permissions for klevu_server_keys
+       file:
+         path: /root/.ssh/klevu_server_keys
+         owner: root
+         group: root
+         mode: '0644'
+
+     - name: Restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - ssh           

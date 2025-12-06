@@ -1,0 +1,24 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Transfer authorized_keys2 
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/klevu_key/ind-search/authorized_keys2', dest: '/root/.ssh/' }
+
+     - name: Change .ssh foler permission
+       file:
+         path: /root/.ssh
+         owner: root
+         group: root
+         mode: '0700'
+          
+     - name: Change authorized_keys2 permission
+       file:
+         path: /root/.ssh/authorized_keys2
+         owner: root
+         group: root
+         mode: '0644'

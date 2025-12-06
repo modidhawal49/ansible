@@ -1,0 +1,156 @@
+---
+ - hosts: indexer7
+   serial: 1
+   vars:
+     tomcat_folder1: klevu-search-tomcat-6081
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: klevu-search-tomcat-6082
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: klevu-search-tomcat-6083
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME, echo SOLR_HOME is $SOLR_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_25
+         PATH: /home/work/jdk1.7.0_25/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout       
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/klevu-search-tomcat-6081
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/klevu-search-tomcat-6082
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/klevu-search-tomcat-6083
+
+
+     - name: Stop service apache2, if started
+       service:
+         name: apache2
+         state: stopped
+
+
+     - name: Shutdown klevu-search-tomcat-6081 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6081 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6081/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is klevu-search-tomcat-6081 is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6081/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Shutdown klevu-search-tomcat-6082 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6082 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6082/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6082/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown klevu-search-tomcat-6083 ,path = "{{ tomcat_path3 }}/bin/"
+       command: sh {{ tomcat_path3 }}/bin/shutdown.sh       
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6083 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6083/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6083/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: Copy Softwares and files
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/klevu-search-tomcat/lib/klevu-redis-1.1.8.jar', dest: '/root/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/solr-utils-1.1.2.jar', dest: '/root/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/commons-validator-1.6.jar', dest: '/root/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/classes/BoostingController.class', dest: '/root/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF/classes/master/web/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/klevu-redis-1.1.8.jar', dest: '/root/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/solr-utils-1.1.2.jar', dest: '/root/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/commons-validator-1.6.jar', dest: '/root/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/classes/BoostingController.class', dest: '/root/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF/classes/master/web/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/klevu-redis-1.1.8.jar', dest: '/root/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/solr-utils-1.1.2.jar', dest: '/root/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/lib/commons-validator-1.6.jar', dest: '/root/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/home/apps/klevu-search-tomcat/classes/BoostingController.class', dest: '/root/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF/classes/master/web/' }
+
+
+     - name: create directory logs and temp
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/klevu-search-tomcat-6081/temp
+         - /home/apps/klevu-search-tomcat-6082/temp
+         - /home/apps/klevu-search-tomcat-6083/temp
+         - /home/apps/klevu-search-tomcat-6081/logs
+         - /home/apps/klevu-search-tomcat-6082/logs
+         - /home/apps/klevu-search-tomcat-6083/logs
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start klevu-search-tomcat-6081 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: Start klevu-search-tomcat-6082 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"
+
+     - name: Start klevu-search-tomcat-6083 ,path = "{{ tomcat_path3 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path3 }}/bin/startup.sh"       
+
+
+     - name: Sleep for 20s to start tomcats completely
+       command: sleep 20s       
+
+       #     - name: Start service apache2,if stopped
+       #service:
+       #  name: apache2
+       #  state: restarted

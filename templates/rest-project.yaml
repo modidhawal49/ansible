@@ -1,0 +1,24 @@
+---
+ - hosts: Rest2
+   serial: 1
+   tasks:
+     - name: backup project.properties
+       shell: 'cp -rf /home/apps/conf/project.properties /home/apps/conf/project.properties_24052021'
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: Transfer project.properties
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/project.properties', dest: '/home/apps/conf/' }       
+
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /home/apps/conf/project.properties
+         owner: root
+         group: root
+         mode: '0755'           

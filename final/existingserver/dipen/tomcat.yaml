@@ -1,0 +1,175 @@
+---
+ - hosts: Series1test
+   serial: 1
+   vars:
+     tomcat_folder1: cs-tomcat-4280
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: cs-tomcat-5280
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: cs-tomcat-6280
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /root/work/jdk1.7.0_11
+       register: shellout
+     - debug: var=shellout
+
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4280
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-5280
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-6280
+
+
+     - name: Compress directory cs-tomcat-4280
+       archive:
+         path: /home/apps/cs-tomcat-4280/*
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4280/cs-tomcat-4280.tar.bz2
+         exclude_path:
+         - /home/apps/cs-tomcat-4280/temp
+         - /home/apps/cs-tomcat-4280/logs
+         format: bz2
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Compress directory cs-tomcat-5280
+       archive:
+         path: /home/apps/cs-tomcat-5280/*
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-5280/cs-tomcat-5280.tar.bz2
+         exclude_path:
+         - /home/apps/cs-tomcat-5280/temp
+         - /home/apps/cs-tomcat-5280/logs
+         format: bz2
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Compress directory cs-tomcat-6280
+       archive:
+         path: /home/apps/cs-tomcat-6280/*
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-6280/cs-tomcat-6280.tar.bz2
+         exclude_path:
+         - /home/apps/cs-tomcat-6280/temp
+         - /home/apps/cs-tomcat-6280/logs
+         format: bz2      
+       ignore_errors: yes
+       changed_when: false         
+
+
+     - name: Stop service apache2, if started
+       service:
+         name: apache2
+         state: stopped
+
+
+     - name: Shutdown cs-tomcat-4280 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-4280 is running
+       shell: "ps aux | grep 'cs-tomcat-4280/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4280 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4280/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Shutdown cs-tomcat-5280 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-5280 is running
+       shell: "ps aux | grep 'cs-tomcat-5280/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5280/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown cs-tomcat-6280 ,path = "{{ tomcat_path3 }}/bin/"
+       command: sh {{ tomcat_path3 }}/bin/shutdown.sh       
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-6280 is running
+       shell: "ps aux | grep 'cs-tomcat-6280/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-6280/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: Copy Softwares and files
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/search/solr-utils-1.1.2.jar', dest: '/home/apps/cs-tomcat-4280/localhost-webapps/cloud-search/WEB-INF/lib/' }
+         - { source: '/home/apps/search/solr-utils-1.1.2.jar', dest: '/home/apps/cs-tomcat-5280/localhost-webapps/cloud-search/WEB-INF/lib/' }
+         - { source: '/home/apps/search/solr-utils-1.1.2.jar', dest: '/home/apps/cs-tomcat-6280/localhost-webapps/cloud-search/WEB-INF/lib/' }
+
+     - name: create directory logs and temp
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/cs-tomcat-4280/temp
+         - /home/apps/cs-tomcat-5280/temp
+         - /home/apps/cs-tomcat-6280/temp
+         - /home/apps/cs-tomcat-4280/logs
+         - /home/apps/cs-tomcat-5280/logs
+         - /home/apps/cs-tomcat-6280/logs
+         - /home/apps/n-search-tomcat/logs
+         - /home/apps/n-search-tomcat/temp
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start cs-tomcat-4280 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: Start cs-tomcat-5280 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"
+
+     - name: Start cs-tomcat-6280 ,path = "{{ tomcat_path3 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path3 }}/bin/startup.sh"       
+
+
+     - name: Sleep for 20s to start tomcats completely
+       command: sleep 20s       
+
+     - name: Start service apache2,if stopped
+       service:
+         name: apache2
+         state: restarted

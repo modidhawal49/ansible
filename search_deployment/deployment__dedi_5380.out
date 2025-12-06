@@ -1,0 +1,942 @@
+
+PLAY [DediServers] ***************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [mecs1]
+ok: [shcs1]
+ok: [mecs2]
+ok: [finncs1]
+ok: [phcs]
+ok: [coronado]
+ok: [noelleeming2]
+ok: [noelleeming1]
+ok: [eucs5d]
+ok: [hmcs1]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [noelleeming1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459529", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:29Z", 
+        "iso8601_basic": "20211109T120529883475", 
+        "iso8601_basic_short": "20211109T120529", 
+        "iso8601_micro": "2021-11-09T12:05:29.883607Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "29", 
+        "time": "12:05:29", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [noelleeming2] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459529", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:29Z", 
+        "iso8601_basic": "20211109T120529620487", 
+        "iso8601_basic_short": "20211109T120529", 
+        "iso8601_micro": "2021-11-09T12:05:29.620552Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "29", 
+        "time": "12:05:29", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [mecs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636458724", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:52:04Z", 
+        "iso8601_basic": "20211109T115204785868", 
+        "iso8601_basic_short": "20211109T115204", 
+        "iso8601_micro": "2021-11-09T11:52:04.785942Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "04", 
+        "time": "11:52:04", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [mecs2] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459520", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:20Z", 
+        "iso8601_basic": "20211109T120520473401", 
+        "iso8601_basic_short": "20211109T120520", 
+        "iso8601_micro": "2021-11-09T12:05:20.473489Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "20", 
+        "time": "12:05:20", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [shcs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636458365", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:46:05Z", 
+        "iso8601_basic": "20211109T114605903397", 
+        "iso8601_basic_short": "20211109T114605", 
+        "iso8601_micro": "2021-11-09T11:46:05.903471Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "05", 
+        "time": "11:46:05", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [phcs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459525", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:25Z", 
+        "iso8601_basic": "20211109T120525742145", 
+        "iso8601_basic_short": "20211109T120525", 
+        "iso8601_micro": "2021-11-09T12:05:25.742346Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "25", 
+        "time": "12:05:25", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [coronado] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459527", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:27Z", 
+        "iso8601_basic": "20211109T120527966374", 
+        "iso8601_basic_short": "20211109T120527", 
+        "iso8601_micro": "2021-11-09T12:05:27.966424Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "27", 
+        "time": "12:05:27", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [finncs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459524", 
+        "hour": "13", 
+        "iso8601": "2021-11-09T12:05:24Z", 
+        "iso8601_basic": "20211109T130524557808", 
+        "iso8601_basic_short": "20211109T130524", 
+        "iso8601_micro": "2021-11-09T12:05:24.557845Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "24", 
+        "time": "13:05:24", 
+        "tz": "CET", 
+        "tz_offset": "+0100", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs5d] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459531", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:31Z", 
+        "iso8601_basic": "20211109T120531372771", 
+        "iso8601_basic_short": "20211109T120531", 
+        "iso8601_micro": "2021-11-09T12:05:31.372818Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "31", 
+        "time": "12:05:31", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [hmcs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459539", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:05:39Z", 
+        "iso8601_basic": "20211109T120539000475", 
+        "iso8601_basic_short": "20211109T120539", 
+        "iso8601_micro": "2021-11-09T12:05:39.000523Z", 
+        "minute": "05", 
+        "month": "11", 
+        "second": "39", 
+        "time": "12:05:39", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [mecs2]
+changed: [mecs1]
+changed: [shcs1]
+changed: [finncs1]
+changed: [coronado]
+changed: [eucs5d]
+changed: [phcs]
+changed: [hmcs1]
+changed: [noelleeming2]
+changed: [noelleeming1]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [mecs1]
+changed: [shcs1]
+changed: [mecs2]
+changed: [finncs1]
+changed: [phcs]
+changed: [eucs5d]
+changed: [coronado]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [hmcs1]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [mecs2]
+changed: [mecs1]
+changed: [shcs1]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [finncs1]
+changed: [coronado]
+changed: [phcs]
+changed: [eucs5d]
+changed: [hmcs1]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [mecs1]
+ok: [mecs2]
+ok: [shcs1]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [phcs]
+ok: [coronado]
+ok: [noelleeming1]
+ok: [noelleeming2]
+ok: [hmcs1]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [coronado]
+changed: [phcs]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [eucs5d]
+changed: [hmcs1]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [mecs1]
+ok: [mecs2]
+ok: [shcs1]
+ok: [finncs1]
+ok: [phcs]
+ok: [coronado]
+ok: [eucs5d]
+ok: [hmcs1]
+ok: [noelleeming2]
+ok: [noelleeming1]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [mecs2]
+ok: [mecs1]
+ok: [shcs1]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [phcs]
+ok: [coronado]
+ok: [hmcs1]
+ok: [noelleeming2]
+ok: [noelleeming1]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [mecs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [mecs2] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [shcs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [finncs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [phcs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [coronado] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs5d] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [hmcs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [noelleeming1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [noelleeming2] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [shcs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [mecs2] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [mecs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [finncs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [noelleeming2] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [noelleeming1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [coronado] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [phcs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs5d] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [hmcs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [eucs5d]
+changed: [phcs]
+changed: [coronado]
+changed: [hmcs1]
+changed: [noelleeming1]
+changed: [noelleeming2]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [finncs1]
+changed: [coronado]
+changed: [phcs]
+changed: [eucs5d]
+changed: [hmcs1]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [mecs1]
+ok: [mecs2]
+ok: [shcs1]
+ok: [finncs1]
+ok: [coronado]
+ok: [noelleeming2]
+ok: [eucs5d]
+ok: [hmcs1]
+ok: [phcs]
+ok: [noelleeming1]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [coronado]
+changed: [eucs5d]
+changed: [phcs]
+changed: [hmcs1]
+changed: [noelleeming1]
+changed: [noelleeming2]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [eucs5d]
+changed: [phcs]
+changed: [coronado]
+changed: [hmcs1]
+changed: [noelleeming2]
+changed: [noelleeming1]
+
+PLAY [DediServers] ***************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [nocs1]
+ok: [colourpopcs1]
+ok: [hmcs2]
+ok: [colourpopcs2]
+ok: [aucspremnew]
+ok: [aucs1]
+ok: [rkgcs]
+ok: [aucs15]
+ok: [tpacs]
+ok: [ewcs]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [hmcs2] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459848", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:48Z", 
+        "iso8601_basic": "20211109T121048465450", 
+        "iso8601_basic_short": "20211109T121048", 
+        "iso8601_micro": "2021-11-09T12:10:48.465519Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "48", 
+        "time": "12:10:48", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [nocs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459444", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:04:04Z", 
+        "iso8601_basic": "20211109T120404560625", 
+        "iso8601_basic_short": "20211109T120404", 
+        "iso8601_micro": "2021-11-09T12:04:04.560684Z", 
+        "minute": "04", 
+        "month": "11", 
+        "second": "04", 
+        "time": "12:04:04", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [aucs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459849", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:49Z", 
+        "iso8601_basic": "20211109T121049730671", 
+        "iso8601_basic_short": "20211109T121049", 
+        "iso8601_micro": "2021-11-09T12:10:49.730735Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "49", 
+        "time": "12:10:49", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [aucspremnew] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459849", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:49Z", 
+        "iso8601_basic": "20211109T121049604131", 
+        "iso8601_basic_short": "20211109T121049", 
+        "iso8601_micro": "2021-11-09T12:10:49.604269Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "49", 
+        "time": "12:10:49", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [colourpopcs1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459843", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:43Z", 
+        "iso8601_basic": "20211109T121043327542", 
+        "iso8601_basic_short": "20211109T121043", 
+        "iso8601_micro": "2021-11-09T12:10:43.327619Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "43", 
+        "time": "12:10:43", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [colourpopcs2] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459849", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:49Z", 
+        "iso8601_basic": "20211109T121049380217", 
+        "iso8601_basic_short": "20211109T121049", 
+        "iso8601_micro": "2021-11-09T12:10:49.380325Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "49", 
+        "time": "12:10:49", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [aucs15] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459855", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:55Z", 
+        "iso8601_basic": "20211109T121055897002", 
+        "iso8601_basic_short": "20211109T121055", 
+        "iso8601_micro": "2021-11-09T12:10:55.897079Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "55", 
+        "time": "12:10:55", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [tpacs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459856", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:56Z", 
+        "iso8601_basic": "20211109T121056764980", 
+        "iso8601_basic_short": "20211109T121056", 
+        "iso8601_micro": "2021-11-09T12:10:56.765037Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "56", 
+        "time": "12:10:56", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [rkgcs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459168", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:59:28Z", 
+        "iso8601_basic": "20211109T115928899311", 
+        "iso8601_basic_short": "20211109T115928", 
+        "iso8601_micro": "2021-11-09T11:59:28.899368Z", 
+        "minute": "59", 
+        "month": "11", 
+        "second": "28", 
+        "time": "11:59:28", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [ewcs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459858", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:10:58Z", 
+        "iso8601_basic": "20211109T121058938755", 
+        "iso8601_basic_short": "20211109T121058", 
+        "iso8601_micro": "2021-11-09T12:10:58.938825Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "58", 
+        "time": "12:10:58", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [nocs1]
+changed: [hmcs2]
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [rkgcs]
+changed: [aucspremnew]
+changed: [aucs1]
+changed: [ewcs]
+changed: [aucs15]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [nocs1]
+changed: [colourpopcs1]
+changed: [hmcs2]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [aucspremnew]
+changed: [aucs1]
+changed: [rkgcs]
+changed: [ewcs]
+changed: [aucs15]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [nocs1]
+changed: [hmcs2]
+changed: [colourpopcs1]
+changed: [aucs1]
+changed: [aucspremnew]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [aucs15]
+changed: [ewcs]
+changed: [rkgcs]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [nocs1]
+ok: [hmcs2]
+ok: [colourpopcs1]
+ok: [colourpopcs2]
+ok: [tpacs]
+ok: [aucs1]
+ok: [aucspremnew]
+ok: [rkgcs]
+ok: [ewcs]
+ok: [aucs15]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [nocs1]
+changed: [hmcs2]
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [aucs1]
+changed: [aucspremnew]
+changed: [tpacs]
+changed: [rkgcs]
+changed: [aucs15]
+changed: [ewcs]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [nocs1]
+ok: [hmcs2]
+ok: [colourpopcs1]
+ok: [colourpopcs2]
+ok: [tpacs]
+ok: [rkgcs]
+ok: [aucs1]
+ok: [aucspremnew]
+ok: [ewcs]
+ok: [aucs15]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [nocs1]
+ok: [hmcs2]
+ok: [colourpopcs1]
+ok: [colourpopcs2]
+ok: [tpacs]
+ok: [aucs1]
+ok: [aucspremnew]
+ok: [rkgcs]
+ok: [ewcs]
+ok: [aucs15]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [nocs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [colourpopcs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [hmcs2] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [colourpopcs2] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [tpacs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [aucs1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [rkgcs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [aucspremnew] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [ewcs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [aucs15] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [nocs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [colourpopcs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [hmcs2] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [aucs1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [colourpopcs2] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [aucspremnew] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [tpacs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [ewcs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [aucs15] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [rkgcs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [nocs1]
+changed: [colourpopcs1]
+changed: [hmcs2]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [aucs1]
+changed: [rkgcs]
+changed: [aucspremnew]
+changed: [ewcs]
+changed: [aucs15]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [nocs1]
+changed: [hmcs2]
+changed: [colourpopcs1]
+changed: [aucspremnew]
+changed: [aucs1]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [rkgcs]
+changed: [ewcs]
+changed: [aucs15]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [hmcs2]
+ok: [aucspremnew]
+ok: [aucs1]
+ok: [colourpopcs1]
+ok: [nocs1]
+ok: [colourpopcs2]
+ok: [rkgcs]
+ok: [aucs15]
+ok: [tpacs]
+ok: [ewcs]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [nocs1]
+changed: [hmcs2]
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [aucspremnew]
+changed: [aucs1]
+changed: [rkgcs]
+changed: [ewcs]
+changed: [aucs15]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [nocs1]
+changed: [hmcs2]
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [aucspremnew]
+changed: [aucs1]
+changed: [rkgcs]
+changed: [ewcs]
+changed: [aucs15]
+
+PLAY [DediServers] ***************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [elisacs]
+ok: [lscs]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [elisacs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636460226", 
+        "hour": "13", 
+        "iso8601": "2021-11-09T12:17:06Z", 
+        "iso8601_basic": "20211109T131706659421", 
+        "iso8601_basic_short": "20211109T131706", 
+        "iso8601_micro": "2021-11-09T12:17:06.659483Z", 
+        "minute": "17", 
+        "month": "11", 
+        "second": "06", 
+        "time": "13:17:06", 
+        "tz": "CET", 
+        "tz_offset": "+0100", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [lscs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636460232", 
+        "hour": "12", 
+        "iso8601": "2021-11-09T12:17:12Z", 
+        "iso8601_basic": "20211109T121712743274", 
+        "iso8601_basic_short": "20211109T121712", 
+        "iso8601_micro": "2021-11-09T12:17:12.743325Z", 
+        "minute": "17", 
+        "month": "11", 
+        "second": "12", 
+        "time": "12:17:12", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [elisacs]
+ok: [lscs]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [lscs]
+ok: [elisacs]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [lscs]
+ok: [elisacs]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [elisacs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [lscs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [elisacs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [lscs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [elisacs]
+ok: [lscs]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [lscs]
+changed: [elisacs]
+
+PLAY RECAP ***********************************************************************************************************************************
+aucs1                      : ok=16   changed=9    unreachable=0    failed=0   
+aucs15                     : ok=16   changed=9    unreachable=0    failed=0   
+aucspremnew                : ok=16   changed=9    unreachable=0    failed=0   
+colourpopcs1               : ok=16   changed=9    unreachable=0    failed=0   
+colourpopcs2               : ok=16   changed=9    unreachable=0    failed=0   
+coronado                   : ok=16   changed=9    unreachable=0    failed=0   
+elisacs                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs5d                     : ok=16   changed=9    unreachable=0    failed=0   
+ewcs                       : ok=16   changed=9    unreachable=0    failed=0   
+finncs1                    : ok=16   changed=9    unreachable=0    failed=0   
+hmcs1                      : ok=16   changed=9    unreachable=0    failed=0   
+hmcs2                      : ok=16   changed=9    unreachable=0    failed=0   
+lscs                       : ok=16   changed=9    unreachable=0    failed=0   
+mecs1                      : ok=16   changed=9    unreachable=0    failed=0   
+mecs2                      : ok=16   changed=9    unreachable=0    failed=0   
+nocs1                      : ok=16   changed=9    unreachable=0    failed=0   
+noelleeming1               : ok=16   changed=9    unreachable=0    failed=0   
+noelleeming2               : ok=16   changed=9    unreachable=0    failed=0   
+phcs                       : ok=16   changed=9    unreachable=0    failed=0   
+rkgcs                      : ok=16   changed=9    unreachable=0    failed=0   
+shcs1                      : ok=16   changed=9    unreachable=0    failed=0   
+tpacs                      : ok=16   changed=9    unreachable=0    failed=0   
+

@@ -1,0 +1,10 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Add JVM GC change in setenv.sh
+       replace:
+         path: /home/apps/n-search-tomcat/bin/setenv.sh
+         regexp: 'export JAVA_OPTS="-Djava.awt.headless=true -Dfile.encoding=UTF-8 -Xmx24g -Dgate.home=/home/apps/n-search-tomcat/localhost-webapps/solr/WEB-INF/ -Dsolr.solr.home=/home/apps/solr-home"'
+         replace: 'export JAVA_OPTS="-Djava.awt.headless=true -Dfile.encoding=UTF-8 -Xmx24g -Dgate.home=/home/apps/n-search-tomcat/localhost-webapps/solr/WEB-INF/ -Dsolr.solr.home=/home/apps/solr-home -XX:+UseG1GC -XX:ParallelGCThreads=20 -XX:ConcGCThreads=5 -XX:+ParallelRefProcEnabled -XX:+ExplicitGCInvokesConcurrent"'
+         backup: yes           

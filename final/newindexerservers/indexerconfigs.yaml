@@ -1,0 +1,49 @@
+---
+ - hosts: Indexer17
+   tasks:
+     - name: Copy contents at different path
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/indexers/configs/nrpe.cfg', dest: '/etc/nagios/' }        
+         - { source: '/home/apps/indexers/configs/plugins', dest: '/usr/lib/nagios/' }        
+         - { source: '/home/apps/indexers/configs/rc.local', dest: '/etc/' }        
+         - { source: '/home/apps/indexers/configs/root', dest: '/var/spool/cron/crontabs/' }        
+         - { source: '/home/apps/indexers/configs/scripts', dest: '/opt/' }        
+         - { source: '/home/apps/indexers/configs/ssl', dest: '/etc/' }        
+         - { source: '/home/apps/indexers/configs/swap.sh', dest: '/root/' }        
+         - { source: '/home/apps/indexers/configs/authorized_keys2', dest: '/root/.ssh/' }        
+         - { source: '/home/apps/indexers/configs/redis.sh', dest: '/root/' }        
+         - { source: '/home/apps/indexers/configs/reset-firewall.sh', dest: '/root/' }        
+         - { source: '/home/apps/indexers/configs/sysctl.conf', dest: '/etc/' }        
+         - { source: '/home/apps/indexers/configs/workers.properties', dest: '/etc/libapache2-mod-jk/' }        
+         - { source: '/home/apps/indexers/apps', dest: '/home/' }        
+         - { source: '/home/apps/indexers/work', dest: '/home/' }        
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/klevu-search-tomcat-6081/logs
+         - /home/apps/klevu-search-tomcat-6081/temp
+         - /home/apps/klevu-search-tomcat-6082/logs
+         - /home/apps/klevu-search-tomcat-6082/temp
+         - /home/apps/klevu-search-tomcat-6083/logs
+         - /home/apps/klevu-search-tomcat-6083/temp
+         - /home/apps/n-search-tomcat/logs  
+         - /home/apps/n-search-tomcat/temp
+         - /home/apps/solr-7.5.0/logs
+         - /home/apps/solr-7.5.0/temp  
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2
+            - ssh
+            - snmpd
+            - nagios-nrpe-server           
+            - mysql  

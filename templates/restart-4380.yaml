@@ -1,0 +1,32 @@
+---
+ - hosts: nocs1
+   serial: 2
+   vars:
+     tomcat_folder1: cs-tomcat-4380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+
+   tasks:  
+     - name: Shutdown cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-4380 is running
+       shell: "ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: ==> sleep 5s
+       command: sleep 5s

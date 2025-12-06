@@ -1,0 +1,40 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: create .ssh directory
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/klevu/.ssh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer authorized_keys2 
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/klevu_key/fm/authorized_keys2', dest: '/home/klevu/.ssh/' }
+
+     - name: Change .ssh foler permission
+       file:
+         path: /home/klevu/.ssh
+         owner: klevu
+         group: klevu
+         mode: '0755'
+          
+     - name: Change authorized_keys2 permission
+       file:
+         path: /home/klevu/.ssh/authorized_keys2
+         owner: klevu
+         group: klevu
+         mode: '0644'
+
+     - name: Remove sudo access
+       shell: "sed -i 's/klevu   ALL=(ALL:ALL) ALL/#klevu   ALL=(ALL:ALL) ALL/g' /etc/sudoers"
+
+   
+     - name: Remove klevu user from sudo group
+       shell: "gpasswd -d klevu sudo"

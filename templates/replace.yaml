@@ -1,0 +1,13 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: replac
+       shell: "sed -i 's/shopify/syncintermediate/g' /etc/consul.d/consul.json"
+
+     - name: Restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - consul

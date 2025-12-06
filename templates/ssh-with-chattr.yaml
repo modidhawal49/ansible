@@ -1,0 +1,20 @@
+---
+ - hosts: DediServers
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file: 
+        path: /root/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: line insert
+       lineinfile:
+         path: /root/.ssh/authorized_keys2
+         line: 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQD8ZtmdhVKDMdCYf8j8QVstzOB6DtVNLk1uQAun9XsL35SPfw+uQQRV8kO5uAiSEqAUt2eNPPnA0HjR1N7AYWHKOph1fEfUKgHgVm1mRT5bLUvZDo1b0+q/FKNXybUxHZJrdGIid+ShTCMy3h4PvamgF3DlSuUIvQPzcpD/1oV+KummR//ypvcjiO9BN7ASWvuE7/ABJbIMBRIXA1r0JmbLEF5665E80UXvNZ01eH54eEUT0xXYazMt034DwpyelAMUBoHU0FgnHEeKfM9NXv/UI04aai10lF5/zfSVfkIhJzUBmjvwjESqFC/qPti4KBeEmGFrpIuNNax1HUjzYwPZIP7MnD2R5dswiLsFGGPPwgGlYQKZM+y2AwUklzoiSFYQv8+aRYZWEOQnNPg6V5dP/oQ31Xu8cf8lUm2Vqywr7iRFJzJa2quuytRvQ9eKX9tMD3bhPXR0j3oaLb15NyP1CJnzzGE+OEhwsD3m3Y8Exm2noyVuuEdERuzusmaMo56NSARlKPCQOLerW9Rt3N+OkQGDcG3/5tDOVyCdqqrPetk0+MCb767+dWMNExetn5f2+1GaYoS9nqLCwn3X3X4P2176vUgOGPmm9Hpg4Y/c3kdYV2nUHhef3KVMxPt3w8elX1v6ASqZo3UpCDB4W1iyDQlMVweUK4ZHZbw8/qBcJQ== haresh.gulvani@klevu.com'
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys2
+        attributes: 'i'         

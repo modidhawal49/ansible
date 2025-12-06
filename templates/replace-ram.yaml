@@ -1,0 +1,11 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: replace RAM status
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: 64GB
+         replace: '{{ ansible_memtotal_mb/1000 }}GB'
+         backup: yes
+           

@@ -1,0 +1,19 @@
+---
+ - hosts: uscs23b
+   serial: 1
+
+   tasks:
+     - name: create Backup directory to copy apache logs
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apache2logs
+
+           #     - name: Copy apache2 logs
+           #       shell: 'cp -rf /var/log/apache2/other_vhosts_access.log* /home/apache2logs/'       
+
+     - name: Unarchive apache2 logs
+       unarchive:
+         src: "/var/log/apache2/other_vhosts_access.log.10.gz"
+         dest: "/home/apache2logs/"       

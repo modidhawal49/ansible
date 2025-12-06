@@ -1,0 +1,2 @@
+[Series16]
+eucs16    ansible_host=149.202.193.89   ansible_connection=ssh  ansible_user=root testing_url=/cloud-search/n-search/search?ticket=klevu-157135868593110939&term=Model%2029431&paginationStartsFrom=0&sortPrice=false&ipAddress=undefined&analyticsApiKey=klevu-157135868593110939&showOutOfStockProducts=false&klevuFetchPopularTerms=false&klevu_priceInterval=500&fetchMinMaxPrice=true&klevu_multiSelectFilters=true&noOfResults=48&klevuSort=rel&enableFilters=true&filterResults=&visibility=search&category=KLEVU_PRODUCT&sv=1219&lsqt=&responseType=json

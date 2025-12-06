@@ -1,0 +1,57 @@
+---
+ - hosts: kmcnew
+   serial: 1
+   vars:
+     tomcat_folder1: n-search-tomcat
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: klevu-search-tomcat-6081
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: klevu-search-tomcat-6082
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+     tomcat_folder4: klevu-search-tomcat-6083
+     tomcat_path4: "/home/apps/{{ tomcat_folder4 }}"
+     grep_string4: "/home/apps/{{ tomcat_folder4 }}"
+
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_25
+         PATH: /home/work/jdk1.7.0_25/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Execute utilities files to add this fields in all stores
+       lineinfile:
+         path: /root/.bashrc
+         line: alias j8='export JAVA_HOME=/home/work/jdk1.8.0_202 && export PATH=$JAVA_HOME/bin:$PATH && export CLASSPATH=.:$JAVA_HOME/lib'
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time       
+
+     - name: Transfer java utility
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/indexerDeployment/21072021/utility/', dest: '/home/apps/uploads/solr_utility/' }         
+
+     - name: Run utility to update Category Field Type
+       shell: 'cd /home/apps/uploads/solr_utility; /home/work/jdk1.8.0_202/bin/java UpdateCategoryFieldType /home/apps/solr-home /home/apps/backup_solr_type'
+
+     - name: Run utility to Update Category Field
+       shell: 'cd /home/apps/uploads/solr_utility; /home/work/jdk1.8.0_202/bin/java UpdateCategoryField /home/apps/solr-home /home/apps/backup_solr_field'
+
+     - name: Run utility to update Solr index config
+       shell: 'cd /home/apps/uploads/solr_utility; /home/work/jdk1.8.0_202/bin/java -cp SolrUtility.jar klevu.SolrUtility.UpdateMappingField "created_at@index;;dateAdded@index;;klevu_creation_date@index" "/home/apps/solr-home" "/home/apps/uploads/backup_solr_index_config" > solr_index_config.out'
+

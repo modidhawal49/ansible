@@ -1,0 +1,11 @@
+---
+ - hosts: Series22
+   #   serial: 22
+   tasks:
+
+     - name: change firewall IP
+       command: "sed -i 's/51.83.97.239/54.39.184.125/g' /root/firewall.sh" 
+
+
+     - name: Iptables save
+       command: "sh /root/firewall.sh && service netfilter-persistent save"       

@@ -1,0 +1,9 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+     - name: Replace line in project.properties 
+       replace: 
+         path: /root/project.properties
+         regexp: 'spanishLabel=/nlp/resources/gaz/spanish-wordnet.def'
+         replace: 'enrichmentLabel=/nlp/resources/gaz/gaz.def'
+         backup: yes 

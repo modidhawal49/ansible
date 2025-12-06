@@ -1,0 +1,28 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+     - name: Transfer script
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/indexerscript/tomcat.sh', dest: '/opt/scripts/' }
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'e'
+
+     - name: Ensure a job that runs at every minute 
+       cron:
+         name: ""
+         minute: "*/1"
+         hour: "*"
+         job: "/opt/scripts/tomcat.sh"
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'i'         

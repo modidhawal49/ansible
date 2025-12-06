@@ -1,0 +1,19 @@
+- hosts: localhost
+  gather_facts: no
+  tasks:
+
+    - name: "Show the difference between files"
+      command:
+        cmd: /usr/bin/diff ~/jars/indexer12.txt ~/jars/eucs12.txt | tee /home/ubuntu/difference/series12.txt
+      register: configdiff
+      become: yes
+
+    - name: "Print the diff output as a list of lines from registered variable"
+      debug:
+        var: configdiff.stdout_lines
+
+    - name: "Output of diff files"
+      command:
+        cmd: cat /home/ubuntu/difference/series12.txt
+      register: catdiff
+      become: yes          

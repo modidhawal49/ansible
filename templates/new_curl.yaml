@@ -1,0 +1,10 @@
+---
+ - hosts: uscs11
+   serial: 1
+   tasks:
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':4280' }}/cloud-search/n-search/search?ticket=klevu-15516964726138755&term=f52025&paginationStartsFrom=0&sortPrice=false&ipAddress=undefined&analyticsApiKey=klevu-15516964726138755&showOutOfStockProducts=true&klevuFetchPopularTerms=false&klevu_priceInterval=500&fetchMinMaxPrice=true&klevu_multiSelectFilters=true&noOfResults=12&klevuSort=rel&enableFilters=true&layoutVersion=1.0&autoComplete=false&autoCompleteFilters=&filterResults=&visibility=search&category=KLEVU_PRODUCT&sv=222&lsqt=&responseType=json&resultForZero=1
+         method: GET
+         status_code: 200
+     

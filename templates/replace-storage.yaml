@@ -1,0 +1,17 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: replace RAM status
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: 10GB
+         replace: '{{ ansible_devices.size }}'
+         backup: yes
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - consul         

@@ -1,0 +1,281 @@
+---
+ - hosts: "{{ target }}"
+
+   vars:
+     tomcat_folder1: cs-tomcat-4280
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: cs-tomcat-5280
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: cs-tomcat-6280
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+     tomcat_folder5: cs-tomcat-4380
+     tomcat_path5: "/home/apps/{{ tomcat_folder5 }}"
+     grep_string5: "/home/apps/{{ tomcat_folder5 }}"      
+     tomcat_folder6: cs-tomcat-5380
+     tomcat_path6: "/home/apps/{{ tomcat_folder6 }}"
+     grep_string6: "/home/apps/{{ tomcat_folder6 }}"
+     tomcat_folder4: n-search-tomcat
+     tomcat_path4: "/home/apps/{{ tomcat_folder4 }}"
+     grep_string4: "/home/apps/{{ tomcat_folder4 }}"      
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/apps/uploads/backup.{{ ansible_date_time.date }}/n-search-tomcat
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4280
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4380
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-5280
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-5380
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-6280
+
+     - name: backup catalina.sh cs-tomcats-5380
+       shell: 'cp -rf /home/apps/cs-tomcat-5380/bin/catalina.sh /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-5380/'
+
+     - name: backup catalina.sh cs-tomcats-4380
+       shell: 'cp -rf /home/apps/cs-tomcat-4380/bin/catalina.sh /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4380/'
+
+     - name: backup catalina.sh cs-tomcats-4280
+       shell: 'cp -rf /home/apps/cs-tomcat-4280/bin/catalina.sh /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4280/'       
+
+     - name: Copy backup path for n-search
+       shell: 'cp -rf /home/apps/n-search-tomcat/bin/catalina.sh /home/apps/uploads/backup.{{ ansible_date_time.date }}/n-search-tomcat/'
+
+
+     - name: Shutdown klevu-failover-tomcat
+       command: sh /home/apps/klevu-failover-tomcat/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false         
+
+     - name: Check if klevu-failover-tomcat is running
+       shell: "ps aux | grep 'klevu-failover-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is klevu-failover-tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-failover-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 150s
+       command: sleep 150s       
+
+     - name: Shutdown cs-tomcat-4280 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-4280 is running
+       shell: "ps aux | grep 'cs-tomcat-4280/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4280 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4280/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown cs-tomcat-5280 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-5280 is running
+       shell: "ps aux | grep 'cs-tomcat-5280/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5280/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown cs-tomcat-6280 ,path = "{{ tomcat_path3 }}/bin/"
+       command: sh {{ tomcat_path3 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-6280 is running
+       shell: "ps aux | grep 'cs-tomcat-6280/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-6280/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown n-search-tomcat ,path = "{{ tomcat_path4 }}/bin/"
+       command: sh {{ tomcat_path4 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 20s
+       command: sleep 20s
+
+     - name: Check if n-search-tomcat is running
+       shell: "ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown cs-tomcat-4380 ,path = "{{ tomcat_path5 }}/bin/"
+       command: sh {{ tomcat_path5 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-4380 is running
+       shell: "ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path6 }}/bin/"
+       command: sh {{ tomcat_path6 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: change parameter 4280
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/cs-tomcat-4280/bin/catalina.sh"
+       
+     - name: change parameter 5280
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/cs-tomcat-5280/bin/catalina.sh"       
+       
+     - name: change parameter 6280
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/cs-tomcat-6280/bin/catalina.sh"       
+       
+       
+     - name: change parameter 4380
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/cs-tomcat-4380/bin/catalina.sh"       
+       
+     - name: change parameter 5380
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/cs-tomcat-5380/bin/catalina.sh"       
+       
+     - name: change parameter n-search
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/n-search-tomcat/bin/catalina.sh"       
+
+     - name: update java_home in n-search-classpath.sh
+       shell: "sed -i 's+# Make sure prerequisite environment variables are set+JAVA_HOME=/home/work/jdk1.8.0_202+g' /home/apps/n-search-tomcat/bin/setclasspath.sh"
+
+     - name: Start n-search-tomcat ,path = "{{ tomcat_path4 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path4 }}/bin/startup.sh"
+
+     - name: Curl query for test request
+       uri:
+         url: "http://127.0.0.1:8081/solr"
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 10
+       delay: 10
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start cs-tomcat-4280 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: Start cs-tomcat-5280 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"
+
+     - name: Start cs-tomcat-6280 ,path = "{{ tomcat_path3 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path3 }}/bin/startup.sh"
+
+     - name: Start cs-tomcat-4380 ,path = "{{ tomcat_path5 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path5 }}/bin/startup.sh"
+
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path6 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path6 }}/bin/startup.sh"       
+
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':4380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 10
+       delay: 10
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':5380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 10
+       delay: 10
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start service apache2,if stopped
+       service:
+         name: apache2
+         state: restarted
+
+     - name: Start klevu-failover-tomcat
+       shell: setsid /bin/sh -i -c "/home/apps/klevu-failover-tomcat/bin/startup.sh"         
+       ignore_errors: yes
+       changed_when: false

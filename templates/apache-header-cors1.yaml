@@ -1,0 +1,16 @@
+ - hosts: eucs19
+   vars:
+     find_this: "LimitRequestLine 100000"
+     insert_this: "{{ item }}"
+     with_items: 
+       - 'Header set Access-Control-Allow-Origin "*"'
+       - 'Header always set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept"'
+       - 'Header always set Access-Control-Allow-Methods "GET, HEAD, POST, OPTIONS"'  
+     filename: "/etc/apache2/sites-available/klevu-ksearchnet.conf"           
+
+   tasks:  
+   - name: multiline match and insert
+     replace: >
+       dest: "{{ filename }}"
+       regexp: "^({{ find_this }}\n)(?!{{ insert_this }})"
+       replace: "\1{{ insert_this }}\n"        

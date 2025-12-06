@@ -1,0 +1,5 @@
+---
+ - hosts: Series9
+   tasks:
+     - name: Example from an Ansible Playbook
+       ping: 

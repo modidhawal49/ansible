@@ -1,0 +1,121 @@
+
+PLAY [eucs27b] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [eucs27b]
+
+TASK [create directories] ******************************************************
+ok: [eucs27b] => (item=/opt/binaries)
+ok: [eucs27b] => (item=/var/log/apache2/apache_old_logs)
+
+TASK [fire curl command to download filebeat] **********************************
+changed: [eucs27b]
+
+TASK [fire dpkg command to install filebeat] ***********************************
+changed: [eucs27b]
+
+TASK [Change file ownership, group and permissions] ****************************
+ok: [eucs27b]
+
+TASK [enable filebeat apache module] *******************************************
+changed: [eucs27b]
+
+TASK [move old apache logs to the backup directory] ****************************
+fatal: [eucs27b]: FAILED! => {"changed": false, "cmd": "mv /var/log/apache2/other_vhosts_access.log.* /var/log/apache2/apache_old_logs/; mv /var/log/apache2/error.log.* /var/log/apache2/apache_old_logs/", "delta": "0:00:00.099551", "end": "2022-06-22 10:24:03.038380", "msg": "non-zero return code", "rc": 1, "start": "2022-06-22 10:24:02.938829", "stderr": "mv: cannot stat '/var/log/apache2/other_vhosts_access.log.*': No such file or directory\nmv: cannot stat '/var/log/apache2/error.log.*': No such file or directory", "stderr_lines": ["mv: cannot stat '/var/log/apache2/other_vhosts_access.log.*': No such file or directory", "mv: cannot stat '/var/log/apache2/error.log.*': No such file or directory"], "stdout": "", "stdout_lines": []}
+...ignoring
+
+TASK [Transfer files] **********************************************************
+changed: [eucs27b] => (item={u'dest': u'/etc/filebeat/modules.d/', u'source': u'/opt/ansiblescripts_live/logcollection/apache.yml'})
+changed: [eucs27b] => (item={u'dest': u'/etc/filebeat/', u'source': u'/opt/ansiblescripts_live/logcollection/filebeat.yml'})
+changed: [eucs27b] => (item={u'dest': u'/usr/share/filebeat/module/apache/access/ingest/', u'source': u'/opt/ansiblescripts_live/logcollection/pipeline.yml'})
+
+TASK [replace series number] ***************************************************
+ [WARNING]: Consider using the replace, lineinfile or template module rather
+than running sed.  If you need to use command because replace, lineinfile or
+template is insufficient you can add warn=False to this command task or set
+command_warnings=False in ansible.cfg to get rid of this message.
+changed: [eucs27b]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27b]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27b]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27b]
+
+TASK [filebeat enable apache module] *******************************************
+changed: [eucs27b]
+
+TASK [enable filebeat from boot] ***********************************************
+ [WARNING]: Consider using 'become', 'become_method', and 'become_user' rather
+than running sudo
+changed: [eucs27b]
+
+TASK [restart services] ********************************************************
+changed: [eucs27b] => (item=filebeat)
+
+PLAY RECAP *********************************************************************
+eucs27b                    : ok=15   changed=11   unreachable=0    failed=0   
+
+
+PLAY [eucs27d] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [eucs27d]
+
+TASK [create directories] ******************************************************
+changed: [eucs27d] => (item=/opt/binaries)
+changed: [eucs27d] => (item=/var/log/apache2/apache_old_logs)
+
+TASK [fire curl command to download filebeat] **********************************
+changed: [eucs27d]
+
+TASK [fire dpkg command to install filebeat] ***********************************
+changed: [eucs27d]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27d]
+
+TASK [enable filebeat apache module] *******************************************
+changed: [eucs27d]
+
+TASK [move old apache logs to the backup directory] ****************************
+ok: [eucs27d]
+
+TASK [Transfer files] **********************************************************
+changed: [eucs27d] => (item={u'dest': u'/etc/filebeat/modules.d/', u'source': u'/opt/ansiblescripts_live/logcollection/apache.yml'})
+changed: [eucs27d] => (item={u'dest': u'/etc/filebeat/', u'source': u'/opt/ansiblescripts_live/logcollection/filebeat.yml'})
+changed: [eucs27d] => (item={u'dest': u'/usr/share/filebeat/module/apache/access/ingest/', u'source': u'/opt/ansiblescripts_live/logcollection/pipeline.yml'})
+
+TASK [replace series number] ***************************************************
+ [WARNING]: Consider using the replace, lineinfile or template module rather
+than running sed.  If you need to use command because replace, lineinfile or
+template is insufficient you can add warn=False to this command task or set
+command_warnings=False in ansible.cfg to get rid of this message.
+changed: [eucs27d]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27d]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27d]
+
+TASK [Change file ownership, group and permissions] ****************************
+changed: [eucs27d]
+
+TASK [filebeat enable apache module] *******************************************
+changed: [eucs27d]
+
+TASK [enable filebeat from boot] ***********************************************
+ [WARNING]: Consider using 'become', 'become_method', and 'become_user' rather
+than running sudo
+changed: [eucs27d]
+
+TASK [restart services] ********************************************************
+changed: [eucs27d] => (item=filebeat)
+
+PLAY RECAP *********************************************************************
+eucs27d                    : ok=15   changed=13   unreachable=0    failed=0   
+

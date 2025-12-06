@@ -1,0 +1,58 @@
+---
+ - hosts: Series18
+   serial: 1
+   vars:
+     tomcat_folder1: cs-tomcat-4380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+
+   tasks:  
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/apiv2-backup
+
+#     - name: Copy cs.war to backup directory
+#       shell: 'cp -rf /home/apps/cs-tomcat-4380/webapps/cs.war /home/apps/uploads/apiv2-backup/'
+#       ignore_errors: yes
+#       changed_when: false
+
+     - name: Shutdown cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-4380 is running
+       shell: "ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove cs directory from cs-tomcat 4380 and 5380
+       file: 
+         path: "{{ item }}"
+         state: absent
+       with_items: 
+        - /home/apps/cs-tomcat-4380/webapps/cs
+#        - /home/apps/cs-tomcat-5380/webapps/cs  
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer cs.war for apiv2 tomcats
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/cs.war', dest: '/root/apps/cs-tomcat-4380/webapps/' }       
+
+     - name: Start cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"

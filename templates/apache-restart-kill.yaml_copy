@@ -1,0 +1,27 @@
+---
+ - hosts: websitefail
+   serial: 4
+   tasks:
+
+     - name: Get the PID of running process
+       ignore_errors: yes
+       shell: "ps -few | grep apache2 | awk '{print $2}'"
+       register: running_processes
+
+     - name: Kill running processes
+       ignore_errors: yes
+       shell: "killall apache2"
+
+     - name: stop services
+       service:
+         name: "{{ item }}"
+         state: stopped
+       with_items:
+            - apache2
+
+     - name: start services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2              

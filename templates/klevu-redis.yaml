@@ -1,0 +1,46 @@
+---
+ - hosts: "{{ target }}"
+
+   tasks:
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/backup.{{ ansible_date_time.date }}/
+
+     - name: Copy klevu-redis jar backup
+       shell: 'cp -rf /home/apps/files-for-solr-autosuggest/redisGenerateDictionary/klevu-redis-1.1.7.jar /home/apps/uploads/backup.{{ ansible_date_time.date }}/'
+
+
+     - name: check if .build-suggestion-for-old-stores.lock is present in /tmp
+       stat:
+         path: /tmp/.build-suggestion-for-old-stores.lock
+       register: lock_present_old
+
+     - name: check if .build-suggestion-for-new-stores.lock is present in /tmp
+       stat:
+         path: /tmp/.build-suggestion-for-new-stores.lock
+       register: lock_present_new
+
+     - name: Transfer klevu-redis-1.1.9.jar
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/klevu-redis-1.1.9.jar', dest: '/home/apps/files-for-solr-autosuggest/redisGenerateDictionary/' }
+       when: lock_present_new.changed == True
+
+
+     - name: replace klevu-redis-1.1.7.jar to klevu-redis-1.1.9.jar in "reload-suggestions-for-old-customers.sh"
+       shell: "sed -i 's/klevu-redis-1.1.7.jar/klevu-redis-1.1.9.jar/g' /opt/scripts/reload-suggestions-for-old-customers.sh"
+       when: lock_present_old.changed == True
+
+
+     - name: replace klevu-redis-1.1.7.jar to klevu-redis-1.1.9.jar in "reload-suggestions-for-new-customers.sh"
+       shell: "sed -i 's/klevu-redis-1.1.7.jar/klevu-redis-1.1.9.jar/g' /opt/scripts/reload-suggestions-for-new-customers.sh"
+       when: lock_present_new.changed == True

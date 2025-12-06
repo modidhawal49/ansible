@@ -1,0 +1,26 @@
+---
+ - hosts: eucs2
+   serial: 1
+   tasks:
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/ssl
+
+     - name: Compress directory ssl
+       archive:
+         path:
+         - /etc/ssl/*
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/ssl/ssl.tar.gz
+         format: bz2
+         #       ignore_errors: yes
+         #       changed_when: false
+

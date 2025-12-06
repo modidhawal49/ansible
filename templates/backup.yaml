@@ -1,0 +1,27 @@
+---
+ - hosts: eucs22
+   serial: 1
+
+   tasks:
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/apiv2-backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/apps/uploads/apiv2-backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4380
+
+     - name: Compress directory cs-tomcat-4380
+       archive:
+         path: /home/apps/cs-tomcat-4380/webapps/cs.war
+         dest: /home/apps/uploads/apiv2-backup.{{ ansible_date_time.iso8601_basic }}/cs-tomcat-4380/cs.war
+         exclude_path:
+         - /home/apps/cs-tomcat-4380/temp
+         - /home/apps/cs-tomcat-4380/logs
+         format: bz2
+       ignore_errors: yes
+       changed_when: false           

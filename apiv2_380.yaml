@@ -1,0 +1,201 @@
+---
+ - hosts: uscs23b
+   serial: 1
+   vars:
+     tomcat_folder1: cs-tomcat-4380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: cs-tomcat-5380
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+
+   tasks:  
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time.date
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/apiv2-backup
+
+     - name: Copy cs.war to backup directory
+       shell: 'cp -rf /home/apps/cs-tomcat-4380/webapps/cs.war /home/apps/uploads/apiv2-backup/cs_{{ansible_date_time.date}}.war'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Copy worker.properties backup
+       shell: 'cp -rf /etc/libapache2-mod-jk/workers.properties /etc/libapache2-mod-jk/workers.properties_{{ansible_date_time.date}}'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: "Update worker properties 4380"
+       lineinfile:
+         dest: "/etc/libapache2-mod-jk/workers.properties"
+         insertafter: "^worker.csv21.max_packet_size=65536"
+         line: "worker.csv21.activation=disabled"
+         state: present       
+
+     - name: Reload service apache2,
+       service:
+         name: apache2
+         state: reloaded
+
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+     - name: Shutdown cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-4380 is running
+       shell: "ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove cs directory from cs-tomcat 4380
+       file: 
+         path: "{{ item }}"
+         state: absent
+       with_items: 
+        - /home/apps/cs-tomcat-4380/webapps/cs
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer cs.war for apiv2 tomcats
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/cs.war', dest: '/root/apps/cs-tomcat-4380/webapps/' }       
+
+     - name: Start cs-tomcat-4380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: ==> sleep 30s
+       command: sleep 30s
+
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':4380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 3
+       delay: 15
+       ignore_errors: yes
+       changed_when: false
+
+     - name: "remove worker.csv21.activation=disabled for 4380"
+       lineinfile:
+          dest: "/etc/libapache2-mod-jk/workers.properties"
+          regexp: "worker.csv21.activation=disabled"
+          state: absent
+          backup: yes
+
+     - name: Reload service apache2,
+       service:
+         name: apache2
+         state: reloaded
+
+
+
+     - name: ==> sleep 30s
+       command: sleep 30s
+
+     - name: "Update worker properties 5380"
+       lineinfile:
+         dest: "/etc/libapache2-mod-jk/workers.properties"
+         insertafter: "^worker.csv22.max_packet_size=65536"
+         line: "worker.csv22.activation=disabled"
+         state: present
+
+     - name: Reload service apache2,
+       service:
+         name: apache2
+         state: reloaded
+
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-5380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove cs directory from cs-tomcat-5380
+       file:
+         path: "{{ item }}"
+         state: absent
+       with_items:
+        - /home/apps/cs-tomcat-5380/webapps/cs
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer cs.war for apiv2 tomcats
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/cs.war', dest: '/root/apps/cs-tomcat-5380/webapps/' }
+
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"
+
+     - name: ==> sleep 30s
+       command: sleep 30s
+
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':5380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 3
+       delay: 15
+       ignore_errors: yes
+       changed_when: false
+
+     - name: "remove worker.csv22.activation=disabled for 5380"
+       lineinfile:
+          dest: "/etc/libapache2-mod-jk/workers.properties"
+          regexp: "worker.csv22.activation=disabled"
+          state: absent
+          backup: yes
+
+     - name: Reload service apache2,
+       service:
+         name: apache2
+         state: reloaded 
+
+     - name: ==> sleep 10s
+       command: sleep 10s         

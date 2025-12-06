@@ -1,0 +1,10 @@
+---
+ - hosts: Series10
+   serial: 4
+   tasks:
+     - name: Transfer apache2 file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/ubuntu/cs.war', dest: '/home/apps/uploads/14072020/new/' }

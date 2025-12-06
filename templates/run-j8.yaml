@@ -1,0 +1,8 @@
+---
+ - hosts: free1
+   serial: 1
+   tasks:
+
+     - name: source bashrc
+       shell: |
+         j8;java -jar /home/apps/uploads/backup.{{ ansible_date_time.iso8601_basic }}/VM/jars/utility-profile-based-merchandising-add-field-type.jar "/home/apps/solr-home/" "/home/apps/uploads/20200824/VM/backup-schema/before-fieldtype/"           

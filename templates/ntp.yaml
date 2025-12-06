@@ -1,0 +1,15 @@
+---
+ - hosts: SearchServers
+   tasks:
+
+     - name: Install packages
+       apt: name={{item}} state=present
+       with_items:
+            - ntp
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - ntp

@@ -1,0 +1,756 @@
+
+PLAY [fm3] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [fm3]
+
+TASK [shell] *******************************************************************
+changed: [fm3]
+
+TASK [debug] *******************************************************************
+ok: [fm3] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.025863", 
+        "end": "2022-06-09 08:04:36.664385", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 08:04:36.638522", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_162", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_162"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [fm3]
+
+TASK [debug] *******************************************************************
+ok: [fm3] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.031706", 
+        "end": "2022-06-09 08:04:37.047535", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 08:04:37.015829", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [fm3] => {
+    "ansible_date_time": {
+        "date": "2022-06-09", 
+        "day": "09", 
+        "epoch": "1654761875", 
+        "hour": "08", 
+        "iso8601": "2022-06-09T08:04:35Z", 
+        "iso8601_basic": "20220609T080435446092", 
+        "iso8601_basic_short": "20220609T080435", 
+        "iso8601_micro": "2022-06-09T08:04:35.446142Z", 
+        "minute": "04", 
+        "month": "06", 
+        "second": "35", 
+        "time": "08:04:35", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Thursday", 
+        "weekday_number": "4", 
+        "weeknumber": "23", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+changed: [fm3] => (item=/home/uploads/backup.2022-06-09)
+changed: [fm3] => (item=/home/uploads/backup.2022-06-09/tomcat-feed-monitor)
+
+TASK [Copy feed-monitor folder to the backup path for tomcat-feed-monitor] *****
+changed: [fm3]
+
+TASK [Copy feed-monitor.war to the backup path for tomcat-feed-monitor] ********
+changed: [fm3]
+
+TASK [Shutdown tomcat-feed-monitor ,path = "/home/work/tomcat-feed-monitor/bin/"] ***
+ok: [fm3]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm3]
+
+TASK [Check if tomcat-feed-monitor is running] *********************************
+ok: [fm3]
+
+TASK [kill process is tomcat-feed-monitor is still running] ********************
+ok: [fm3]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm3]
+
+TASK [Remove feed-monitor folder] **********************************************
+ [WARNING]: Consider using the file module with state=absent rather than
+running rm.  If you need to use command because file is insufficient you can
+add warn=False to this command task or set command_warnings=False in
+ansible.cfg to get rid of this message.
+changed: [fm3]
+
+TASK [Remove feed-monitor.war folder] ******************************************
+changed: [fm3]
+
+TASK [Transfer feed-monitor folder and feed-monitor.war file] ******************
+changed: [fm3] => (item={u'dest': u'/home/', u'source': u'/opt/data/feedmonitor/feed-monitor.war'})
+
+TASK [Copy feed-monitor.war to the tomcat folder] ******************************
+changed: [fm3]
+
+TASK [Start tomcat-feed-monitor] ***********************************************
+changed: [fm3]
+
+PLAY RECAP *********************************************************************
+fm3                        : ok=19   changed=12   unreachable=0    failed=0   
+
+
+PLAY [fm2] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [fm2]
+
+TASK [shell] *******************************************************************
+changed: [fm2]
+
+TASK [debug] *******************************************************************
+ok: [fm2] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.029031", 
+        "end": "2022-06-09 08:09:39.814352", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 08:09:39.785321", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_162", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_162"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [fm2]
+
+TASK [debug] *******************************************************************
+ok: [fm2] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.028831", 
+        "end": "2022-06-09 08:09:40.323252", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 08:09:40.294421", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [fm2] => {
+    "ansible_date_time": {
+        "date": "2022-06-09", 
+        "day": "09", 
+        "epoch": "1654762176", 
+        "hour": "08", 
+        "iso8601": "2022-06-09T08:09:36Z", 
+        "iso8601_basic": "20220609T080936573136", 
+        "iso8601_basic_short": "20220609T080936", 
+        "iso8601_micro": "2022-06-09T08:09:36.573227Z", 
+        "minute": "09", 
+        "month": "06", 
+        "second": "36", 
+        "time": "08:09:36", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Thursday", 
+        "weekday_number": "4", 
+        "weeknumber": "23", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+changed: [fm2] => (item=/home/uploads/backup.2022-06-09)
+changed: [fm2] => (item=/home/uploads/backup.2022-06-09/tomcat-feed-monitor)
+
+TASK [Copy feed-monitor folder to the backup path for tomcat-feed-monitor] *****
+changed: [fm2]
+
+TASK [Copy feed-monitor.war to the backup path for tomcat-feed-monitor] ********
+changed: [fm2]
+
+TASK [Shutdown tomcat-feed-monitor ,path = "/home/work/tomcat-feed-monitor/bin/"] ***
+ok: [fm2]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm2]
+
+TASK [Check if tomcat-feed-monitor is running] *********************************
+ok: [fm2]
+
+TASK [kill process is tomcat-feed-monitor is still running] ********************
+ok: [fm2]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm2]
+
+TASK [Remove feed-monitor folder] **********************************************
+ [WARNING]: Consider using the file module with state=absent rather than
+running rm.  If you need to use command because file is insufficient you can
+add warn=False to this command task or set command_warnings=False in
+ansible.cfg to get rid of this message.
+changed: [fm2]
+
+TASK [Remove feed-monitor.war folder] ******************************************
+changed: [fm2]
+
+TASK [Transfer feed-monitor folder and feed-monitor.war file] ******************
+changed: [fm2] => (item={u'dest': u'/home/', u'source': u'/opt/data/feedmonitor/feed-monitor.war'})
+
+TASK [Copy feed-monitor.war to the tomcat folder] ******************************
+changed: [fm2]
+
+TASK [Start tomcat-feed-monitor] ***********************************************
+changed: [fm2]
+
+PLAY RECAP *********************************************************************
+fm2                        : ok=19   changed=12   unreachable=0    failed=0   
+
+
+PLAY [fm1] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [fm1]
+
+TASK [shell] *******************************************************************
+changed: [fm1]
+
+TASK [debug] *******************************************************************
+ok: [fm1] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.031721", 
+        "end": "2022-06-09 08:23:25.974471", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 08:23:25.942750", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_162", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_162"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [fm1]
+
+TASK [debug] *******************************************************************
+ok: [fm1] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.035775", 
+        "end": "2022-06-09 08:23:27.016572", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 08:23:26.980797", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [fm1] => {
+    "ansible_date_time": {
+        "date": "2022-06-09", 
+        "day": "09", 
+        "epoch": "1654763003", 
+        "hour": "08", 
+        "iso8601": "2022-06-09T08:23:23Z", 
+        "iso8601_basic": "20220609T082323294925", 
+        "iso8601_basic_short": "20220609T082323", 
+        "iso8601_micro": "2022-06-09T08:23:23.294997Z", 
+        "minute": "23", 
+        "month": "06", 
+        "second": "23", 
+        "time": "08:23:23", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Thursday", 
+        "weekday_number": "4", 
+        "weeknumber": "23", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+changed: [fm1] => (item=/home/uploads/backup.2022-06-09)
+changed: [fm1] => (item=/home/uploads/backup.2022-06-09/tomcat-feed-monitor)
+
+TASK [Copy feed-monitor folder to the backup path for tomcat-feed-monitor] *****
+changed: [fm1]
+
+TASK [Copy feed-monitor.war to the backup path for tomcat-feed-monitor] ********
+changed: [fm1]
+
+TASK [Shutdown tomcat-feed-monitor ,path = "/home/work/tomcat-feed-monitor/bin/"] ***
+ok: [fm1]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm1]
+
+TASK [Check if tomcat-feed-monitor is running] *********************************
+ok: [fm1]
+
+TASK [kill process is tomcat-feed-monitor is still running] ********************
+ok: [fm1]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm1]
+
+TASK [Remove feed-monitor folder] **********************************************
+ [WARNING]: Consider using the file module with state=absent rather than
+running rm.  If you need to use command because file is insufficient you can
+add warn=False to this command task or set command_warnings=False in
+ansible.cfg to get rid of this message.
+changed: [fm1]
+
+TASK [Remove feed-monitor.war folder] ******************************************
+changed: [fm1]
+
+TASK [Transfer feed-monitor folder and feed-monitor.war file] ******************
+changed: [fm1] => (item={u'dest': u'/home/', u'source': u'/opt/data/feedmonitor/feed-monitor.war'})
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm1]
+
+TASK [Copy feed-monitor.war to the tomcat folder] ******************************
+changed: [fm1]
+
+TASK [==> sleep 10s] ***********************************************************
+changed: [fm1]
+
+TASK [Start tomcat-feed-monitor] ***********************************************
+changed: [fm1]
+
+PLAY RECAP *********************************************************************
+fm1                        : ok=21   changed=14   unreachable=0    failed=0   
+
+[WARNING]: Invalid characters were found in group names but not replaced, use
+-vvvv to see details
+
+PLAY [fm3] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [fm3]
+
+TASK [shell] *******************************************************************
+changed: [fm3]
+
+TASK [debug] *******************************************************************
+ok: [fm3] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.038026", 
+        "end": "2022-08-23 10:45:28.787871", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-08-23 10:45:28.749845", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_162", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_162"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [fm3]
+
+TASK [debug] *******************************************************************
+ok: [fm3] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.036239", 
+        "end": "2022-08-23 10:45:29.253995", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-08-23 10:45:29.217756", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [fm3] => {
+    "ansible_date_time": {
+        "date": "2022-08-23", 
+        "day": "23", 
+        "epoch": "1661251528", 
+        "hour": "10", 
+        "iso8601": "2022-08-23T10:45:28Z", 
+        "iso8601_basic": "20220823T104528181725", 
+        "iso8601_basic_short": "20220823T104528", 
+        "iso8601_micro": "2022-08-23T10:45:28.181725Z", 
+        "minute": "45", 
+        "month": "08", 
+        "second": "28", 
+        "time": "10:45:28", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "34", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+ok: [fm3] => (item=/home/uploads/backup.2022-08-23)
+ok: [fm3] => (item=/home/uploads/backup.2022-08-23/tomcat-feed-monitor)
+
+TASK [Copy feed-monitor folder to the backup path for tomcat-feed-monitor] *****
+changed: [fm3]
+
+TASK [Copy feed-monitor.war to the backup path for tomcat-feed-monitor] ********
+changed: [fm3]
+
+TASK [Shutdown tomcat-feed-monitor ,path = "/home/work/tomcat-feed-monitor/bin/"] ***
+ok: [fm3]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm3]
+
+TASK [Check if tomcat-feed-monitor is running] *********************************
+ok: [fm3]
+
+TASK [kill process is tomcat-feed-monitor is still running] ********************
+ok: [fm3]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm3]
+
+TASK [Remove feed-monitor folder] **********************************************
+[WARNING]: Consider using the file module with state=absent rather than running
+'rm'.  If you need to use command because file is insufficient you can add
+'warn: false' to this command task or set 'command_warnings=False' in
+ansible.cfg to get rid of this message.
+changed: [fm3]
+
+TASK [Remove feed-monitor.war folder] ******************************************
+changed: [fm3]
+
+TASK [Transfer feed-monitor folder and feed-monitor.war file] ******************
+ok: [fm3] => (item={u'dest': u'/home/', u'source': u'/opt/data/feedmonitor/22.3.4/feed-monitor.war'})
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm3]
+
+TASK [Copy feed-monitor.war to the tomcat folder] ******************************
+changed: [fm3]
+
+TASK [==> sleep 120s] **********************************************************
+changed: [fm3]
+
+TASK [Start tomcat-feed-monitor] ***********************************************
+changed: [fm3]
+
+PLAY RECAP *********************************************************************
+fm3                        : ok=21   changed=12   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+[WARNING]: Invalid characters were found in group names but not replaced, use
+-vvvv to see details
+
+PLAY [fm1] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [fm1]
+
+TASK [shell] *******************************************************************
+changed: [fm1]
+
+TASK [debug] *******************************************************************
+ok: [fm1] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.035103", 
+        "end": "2022-08-31 08:55:11.345461", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-08-31 08:55:11.310358", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_162", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_162"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [fm1]
+
+TASK [debug] *******************************************************************
+ok: [fm1] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.032584", 
+        "end": "2022-08-31 08:55:12.370020", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-08-31 08:55:12.337436", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [fm1] => {
+    "ansible_date_time": {
+        "date": "2022-08-31", 
+        "day": "31", 
+        "epoch": "1661936110", 
+        "hour": "08", 
+        "iso8601": "2022-08-31T08:55:10Z", 
+        "iso8601_basic": "20220831T085510045590", 
+        "iso8601_basic_short": "20220831T085510", 
+        "iso8601_micro": "2022-08-31T08:55:10.045590Z", 
+        "minute": "55", 
+        "month": "08", 
+        "second": "10", 
+        "time": "08:55:10", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Wednesday", 
+        "weekday_number": "3", 
+        "weeknumber": "35", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+changed: [fm1] => (item=/home/uploads/backup.2022-08-31)
+changed: [fm1] => (item=/home/uploads/backup.2022-08-31/tomcat-feed-monitor)
+
+TASK [Copy feed-monitor folder to the backup path for tomcat-feed-monitor] *****
+changed: [fm1]
+
+TASK [Copy feed-monitor.war to the backup path for tomcat-feed-monitor] ********
+changed: [fm1]
+
+TASK [Shutdown tomcat-feed-monitor ,path = "/home/work/tomcat-feed-monitor/bin/"] ***
+ok: [fm1]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm1]
+
+TASK [Check if tomcat-feed-monitor is running] *********************************
+ok: [fm1]
+
+TASK [kill process is tomcat-feed-monitor is still running] ********************
+ok: [fm1]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm1]
+
+TASK [Remove feed-monitor folder] **********************************************
+[WARNING]: Consider using the file module with state=absent rather than running
+'rm'.  If you need to use command because file is insufficient you can add
+'warn: false' to this command task or set 'command_warnings=False' in
+ansible.cfg to get rid of this message.
+changed: [fm1]
+
+TASK [Remove feed-monitor.war folder] ******************************************
+changed: [fm1]
+
+TASK [Transfer feed-monitor folder and feed-monitor.war file] ******************
+changed: [fm1] => (item={u'dest': u'/home/', u'source': u'/opt/data/feedmonitor/22.3.4/feed-monitor.war'})
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm1]
+
+TASK [Copy feed-monitor.war to the tomcat folder] ******************************
+changed: [fm1]
+
+TASK [==> sleep 120s] **********************************************************
+changed: [fm1]
+
+TASK [Start tomcat-feed-monitor] ***********************************************
+changed: [fm1]
+
+PLAY RECAP *********************************************************************
+fm1                        : ok=21   changed=14   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+[WARNING]: Invalid characters were found in group names but not replaced, use
+-vvvv to see details
+
+PLAY [fm2] *********************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [fm2]
+
+TASK [shell] *******************************************************************
+changed: [fm2]
+
+TASK [debug] *******************************************************************
+ok: [fm2] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.030360", 
+        "end": "2022-08-31 09:02:17.274167", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-08-31 09:02:17.243807", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_162", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_162"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [fm2]
+
+TASK [debug] *******************************************************************
+ok: [fm2] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.046091", 
+        "end": "2022-08-31 09:02:17.832045", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-08-31 09:02:17.785954", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [fm2] => {
+    "ansible_date_time": {
+        "date": "2022-08-31", 
+        "day": "31", 
+        "epoch": "1661936536", 
+        "hour": "09", 
+        "iso8601": "2022-08-31T09:02:16Z", 
+        "iso8601_basic": "20220831T090216556784", 
+        "iso8601_basic_short": "20220831T090216", 
+        "iso8601_micro": "2022-08-31T09:02:16.556784Z", 
+        "minute": "02", 
+        "month": "08", 
+        "second": "16", 
+        "time": "09:02:16", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Wednesday", 
+        "weekday_number": "3", 
+        "weeknumber": "35", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+changed: [fm2] => (item=/home/uploads/backup.2022-08-31)
+changed: [fm2] => (item=/home/uploads/backup.2022-08-31/tomcat-feed-monitor)
+
+TASK [Copy feed-monitor folder to the backup path for tomcat-feed-monitor] *****
+changed: [fm2]
+
+TASK [Copy feed-monitor.war to the backup path for tomcat-feed-monitor] ********
+changed: [fm2]
+
+TASK [Shutdown tomcat-feed-monitor ,path = "/home/work/tomcat-feed-monitor/bin/"] ***
+ok: [fm2]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm2]
+
+TASK [Check if tomcat-feed-monitor is running] *********************************
+ok: [fm2]
+
+TASK [kill process is tomcat-feed-monitor is still running] ********************
+ok: [fm2]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm2]
+
+TASK [Remove feed-monitor folder] **********************************************
+[WARNING]: Consider using the file module with state=absent rather than running
+'rm'.  If you need to use command because file is insufficient you can add
+'warn: false' to this command task or set 'command_warnings=False' in
+ansible.cfg to get rid of this message.
+changed: [fm2]
+
+TASK [Remove feed-monitor.war folder] ******************************************
+changed: [fm2]
+
+TASK [Transfer feed-monitor folder and feed-monitor.war file] ******************
+changed: [fm2] => (item={u'dest': u'/home/', u'source': u'/opt/data/feedmonitor/22.3.4/feed-monitor.war'})
+
+TASK [==> sleep 5s] ************************************************************
+changed: [fm2]
+
+TASK [Copy feed-monitor.war to the tomcat folder] ******************************
+changed: [fm2]
+
+TASK [==> sleep 120s] **********************************************************
+changed: [fm2]
+
+TASK [Start tomcat-feed-monitor] ***********************************************
+changed: [fm2]
+
+PLAY RECAP *********************************************************************
+fm2                        : ok=21   changed=14   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

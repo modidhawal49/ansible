@@ -1,0 +1,57 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/{{ firewall }}
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: allow ports consul
+       lineinfile:
+         dest: "/root/{{ firewall }}"
+         insertbefore: 'prevent ddos'
+         line: '{{ item }}'
+       with_items:
+         - '### allow TCP ports for Consul'
+         - '# incoming'  
+         - 'sudo iptables -A INPUT -s 51.195.252.144,51.83.99.173,51.178.81.175 -p tcp -m multiport --dport 8300,8301,8302,8400,8500,8600 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A OUTPUT -d 51.195.252.144,51.83.99.173,51.178.81.175 -p tcp -m multiport --sport 8300,8301,8302,8400,8500,8600 -m state --state ESTABLISHED -j ACCEPT'  
+         - "\n"
+         - '# outgoing'
+         - 'sudo iptables -A OUTPUT -p tcp -m multiport --dport 8300,8301,8302,8400,8500,8600 -m state --state NEW,ESTABLISHED -j ACCEPT'  
+         - 'sudo iptables -A INPUT -p tcp -m multiport --sport 8300,8301,8302,8400,8500,8600 -m state --state ESTABLISHED -j ACCEPT'  
+         - "\n"
+         - '### allow UDP ports for Consul'
+         - '# incoming' 
+         - 'sudo iptables -A INPUT -s 51.195.252.144,51.83.99.173,51.178.81.175 -p udp -m multiport --dport 8300,8301,8302,8400,8500,8600 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A OUTPUT -d 51.195.252.144,51.83.99.173,51.178.81.175 -p udp -m multiport --sport 8300,8301,8302,8400,8500,8600 -m state --state ESTABLISHED -j ACCEPT'
+         - "\n"
+         - '# outgoing'
+         - 'sudo iptables -A OUTPUT -p udp -m multiport --dport 8300,8301,8302,8400,8500,8600 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A INPUT -p udp -m multiport --sport 8300,8301,8302,8400,8500,8600 -m state --state ESTABLISHED -j ACCEPT'  
+         - "\n"
+         - '### allow Tomcats ports for Consul'  
+         - '# incoming'
+         - 'sudo iptables -A INPUT -s 51.195.252.144,51.83.99.173,51.178.81.175 -p tcp -m multiport --dport 4380,5380,8081,8984 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A OUTPUT -d 51.195.252.144,51.83.99.173,51.178.81.175 -p tcp -m multiport --sport 4380,5380,8081,8984 -m state --state ESTABLISHED -j ACCEPT'
+         - "\n"
+         - '# outgoing'
+         - 'sudo iptables -A OUTPUT -p tcp -m multiport --dport 4380,5380,8081,8984 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A INPUT -p tcp -m multiport --sport 4380,5380,8081,8984 -m state --state ESTABLISHED -j ACCEPT'
+         - "\n"
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/{{ firewall }}
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Apply {{ firewall }}
+       command: 'sh /root/{{ firewall }} && service netfilter-persistent save'

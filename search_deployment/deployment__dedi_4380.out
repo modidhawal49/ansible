@@ -1,0 +1,570 @@
+
+PLAY [DediServers] ***************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [shcs1]
+ok: [mecs2]
+ok: [mecs1]
+ok: [finncs1]
+ok: [phcs]
+ok: [noelleeming2]
+ok: [noelleeming1]
+ok: [eucs5d]
+ok: [coronado]
+ok: [nocs1]
+ok: [hmcs2]
+ok: [hmcs1]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [noelleeming1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [noelleeming2] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [mecs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [mecs2] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [shcs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [phcs] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [coronado] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [finncs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [eucs5d] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [hmcs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [hmcs2] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [nocs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+
+TASK [create Backup directories] *************************************************************************************************************
+ok: [mecs2] => (item=/home/apps/uploads/apiv2-backup)
+ok: [mecs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [shcs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [finncs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [eucs5d] => (item=/home/apps/uploads/apiv2-backup)
+ok: [phcs] => (item=/home/apps/uploads/apiv2-backup)
+ok: [coronado] => (item=/home/apps/uploads/apiv2-backup)
+ok: [nocs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [hmcs2] => (item=/home/apps/uploads/apiv2-backup)
+ok: [hmcs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [noelleeming2] => (item=/home/apps/uploads/apiv2-backup)
+ok: [noelleeming1] => (item=/home/apps/uploads/apiv2-backup)
+
+TASK [Copy cs.war to backup directory] *******************************************************************************************************
+ok: [mecs2]
+ok: [mecs1]
+ok: [shcs1]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [phcs]
+ok: [coronado]
+ok: [noelleeming2]
+ok: [nocs1]
+ok: [noelleeming1]
+ok: [hmcs1]
+ok: [hmcs2]
+
+TASK [Copy worker.properties backup] *********************************************************************************************************
+ok: [mecs1]
+ok: [mecs2]
+ok: [shcs1]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [coronado]
+ok: [phcs]
+ok: [nocs1]
+ok: [hmcs1]
+ok: [hmcs2]
+ok: [noelleeming2]
+ok: [noelleeming1]
+
+TASK [Update worker properties 4380] *********************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [eucs5d]
+changed: [coronado]
+changed: [phcs]
+changed: [nocs1]
+changed: [hmcs2]
+changed: [hmcs1]
+changed: [noelleeming2]
+changed: [noelleeming1]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [eucs5d]
+changed: [coronado]
+changed: [phcs]
+changed: [nocs1]
+changed: [noelleeming1]
+changed: [hmcs1]
+changed: [noelleeming2]
+changed: [hmcs2]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [finncs1]
+changed: [coronado]
+changed: [phcs]
+changed: [eucs5d]
+changed: [hmcs1]
+changed: [nocs1]
+changed: [hmcs2]
+
+TASK [Shutdown cs-tomcat-4380 ,path = "/home/apps/cs-tomcat-4380/bin/"] **********************************************************************
+ok: [mecs1]
+ok: [shcs1]
+ok: [mecs2]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [phcs]
+ok: [coronado]
+ok: [nocs1]
+ok: [noelleeming2]
+ok: [noelleeming1]
+ok: [hmcs1]
+ok: [hmcs2]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [coronado]
+changed: [phcs]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [eucs5d]
+changed: [hmcs1]
+changed: [nocs1]
+changed: [hmcs2]
+
+TASK [Check if cs-tomcat-4380 is running] ****************************************************************************************************
+ok: [mecs1]
+ok: [mecs2]
+ok: [shcs1]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [coronado]
+ok: [phcs]
+ok: [nocs1]
+ok: [hmcs1]
+ok: [hmcs2]
+ok: [noelleeming2]
+ok: [noelleeming1]
+
+TASK [kill process is cs-tomcat-4380 is still running] ***************************************************************************************
+ok: [mecs1]
+ok: [mecs2]
+ok: [shcs1]
+ok: [finncs1]
+ok: [eucs5d]
+ok: [phcs]
+ok: [coronado]
+ok: [nocs1]
+ok: [hmcs2]
+ok: [hmcs1]
+ok: [noelleeming2]
+ok: [noelleeming1]
+
+TASK [Remove cs directory from cs-tomcat 4380] ***********************************************************************************************
+ok: [mecs2] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [mecs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [shcs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [finncs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [eucs5d] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [coronado] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [phcs] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [nocs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [hmcs2] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [noelleeming1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [noelleeming2] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [hmcs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [mecs2] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [mecs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [shcs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [finncs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [noelleeming2] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [noelleeming1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [phcs] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [coronado] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs5d] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [nocs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [hmcs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [hmcs2] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-4380 ,path = "/home/apps/cs-tomcat-4380/bin/"] *************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [eucs5d]
+changed: [phcs]
+changed: [coronado]
+changed: [nocs1]
+changed: [hmcs1]
+changed: [hmcs2]
+changed: [noelleeming1]
+changed: [noelleeming2]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [mecs2]
+changed: [mecs1]
+changed: [shcs1]
+changed: [noelleeming1]
+changed: [noelleeming2]
+changed: [finncs1]
+changed: [coronado]
+changed: [phcs]
+changed: [eucs5d]
+changed: [hmcs1]
+changed: [hmcs2]
+changed: [nocs1]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [mecs2]
+ok: [mecs1]
+ok: [shcs1]
+ok: [finncs1]
+ok: [coronado]
+ok: [noelleeming2]
+ok: [phcs]
+ok: [eucs5d]
+ok: [hmcs2]
+ok: [hmcs1]
+ok: [noelleeming1]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [nocs1]
+
+TASK [remove worker.csv21.activation=disabled for 4380] **************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [eucs5d]
+changed: [coronado]
+changed: [phcs]
+changed: [nocs1]
+changed: [hmcs1]
+changed: [hmcs2]
+changed: [noelleeming2]
+changed: [noelleeming1]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [mecs1]
+changed: [mecs2]
+changed: [shcs1]
+changed: [finncs1]
+changed: [coronado]
+changed: [eucs5d]
+changed: [phcs]
+changed: [nocs1]
+changed: [hmcs1]
+changed: [hmcs2]
+changed: [noelleeming1]
+changed: [noelleeming2]
+
+PLAY [DediServers] ***************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [colourpopcs2]
+ok: [colourpopcs1]
+ok: [aucs1]
+ok: [aucs15]
+ok: [aucspremnew]
+ok: [tpacs]
+ok: [elisacs]
+ok: [rkgcs]
+ok: [ewcs]
+ok: [lscs]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [aucs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [aucspremnew] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [colourpopcs1] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [colourpopcs2] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [aucs15] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [tpacs] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [rkgcs] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [ewcs] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [elisacs] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+ok: [lscs] => {
+    "ansible_date_time.date": "2021-11-09"
+}
+
+TASK [create Backup directories] *************************************************************************************************************
+ok: [colourpopcs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [colourpopcs2] => (item=/home/apps/uploads/apiv2-backup)
+ok: [tpacs] => (item=/home/apps/uploads/apiv2-backup)
+ok: [rkgcs] => (item=/home/apps/uploads/apiv2-backup)
+ok: [aucs15] => (item=/home/apps/uploads/apiv2-backup)
+ok: [aucs1] => (item=/home/apps/uploads/apiv2-backup)
+ok: [elisacs] => (item=/home/apps/uploads/apiv2-backup)
+ok: [aucspremnew] => (item=/home/apps/uploads/apiv2-backup)
+ok: [lscs] => (item=/home/apps/uploads/apiv2-backup)
+ok: [ewcs] => (item=/home/apps/uploads/apiv2-backup)
+
+TASK [Copy cs.war to backup directory] *******************************************************************************************************
+ok: [colourpopcs2]
+ok: [colourpopcs1]
+ok: [aucs1]
+ok: [aucs15]
+ok: [aucspremnew]
+ok: [tpacs]
+ok: [rkgcs]
+ok: [lscs]
+ok: [elisacs]
+ok: [ewcs]
+
+TASK [Copy worker.properties backup] *********************************************************************************************************
+ok: [colourpopcs1]
+ok: [colourpopcs2]
+ok: [tpacs]
+ok: [rkgcs]
+ok: [aucs1]
+ok: [aucspremnew]
+ok: [aucs15]
+ok: [elisacs]
+ok: [lscs]
+ok: [ewcs]
+
+TASK [Update worker properties 4380] *********************************************************************************************************
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [rkgcs]
+changed: [tpacs]
+changed: [aucs15]
+changed: [aucs1]
+changed: [elisacs]
+changed: [aucspremnew]
+changed: [lscs]
+changed: [ewcs]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [colourpopcs2]
+changed: [colourpopcs1]
+changed: [tpacs]
+changed: [aucs1]
+changed: [rkgcs]
+changed: [aucspremnew]
+changed: [aucs15]
+changed: [lscs]
+changed: [elisacs]
+changed: [ewcs]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [aucs1]
+changed: [aucs15]
+changed: [aucspremnew]
+changed: [tpacs]
+changed: [rkgcs]
+changed: [lscs]
+changed: [elisacs]
+changed: [ewcs]
+
+TASK [Shutdown cs-tomcat-4380 ,path = "/home/apps/cs-tomcat-4380/bin/"] **********************************************************************
+ok: [colourpopcs2]
+ok: [colourpopcs1]
+ok: [tpacs]
+ok: [aucs15]
+ok: [aucspremnew]
+ok: [aucs1]
+ok: [elisacs]
+ok: [lscs]
+ok: [ewcs]
+ok: [rkgcs]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [colourpopcs2]
+changed: [colourpopcs1]
+changed: [aucs15]
+changed: [aucs1]
+changed: [aucspremnew]
+changed: [rkgcs]
+changed: [tpacs]
+changed: [lscs]
+changed: [elisacs]
+changed: [ewcs]
+
+TASK [Check if cs-tomcat-4380 is running] ****************************************************************************************************
+ok: [colourpopcs1]
+ok: [colourpopcs2]
+ok: [rkgcs]
+ok: [tpacs]
+ok: [aucs15]
+ok: [elisacs]
+ok: [aucs1]
+ok: [aucspremnew]
+ok: [lscs]
+ok: [ewcs]
+
+TASK [kill process is cs-tomcat-4380 is still running] ***************************************************************************************
+ok: [colourpopcs1]
+ok: [colourpopcs2]
+ok: [tpacs]
+ok: [rkgcs]
+ok: [elisacs]
+ok: [aucs15]
+ok: [aucspremnew]
+ok: [aucs1]
+ok: [lscs]
+ok: [ewcs]
+
+TASK [Remove cs directory from cs-tomcat 4380] ***********************************************************************************************
+ok: [colourpopcs2] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [colourpopcs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [rkgcs] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [tpacs] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [aucs1] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [aucspremnew] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [elisacs] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [aucs15] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [lscs] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+ok: [ewcs] => (item=/home/apps/cs-tomcat-4380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [colourpopcs2] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [colourpopcs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [aucs15] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [tpacs] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [aucspremnew] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [aucs1] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [elisacs] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [lscs] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [ewcs] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [rkgcs] => (item={u'dest': u'/root/apps/cs-tomcat-4380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-4380 ,path = "/home/apps/cs-tomcat-4380/bin/"] *************************************************************************
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [rkgcs]
+changed: [aucs1]
+changed: [aucspremnew]
+changed: [aucs15]
+changed: [elisacs]
+changed: [lscs]
+changed: [ewcs]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [colourpopcs2]
+changed: [colourpopcs1]
+changed: [aucs1]
+changed: [aucspremnew]
+changed: [aucs15]
+changed: [rkgcs]
+changed: [tpacs]
+changed: [lscs]
+changed: [elisacs]
+changed: [ewcs]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [aucs15]
+ok: [aucspremnew]
+ok: [colourpopcs2]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [colourpopcs1]
+ok: [rkgcs]
+ok: [tpacs]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [ewcs]
+ok: [aucs1]
+ok: [lscs]
+ok: [elisacs]
+
+TASK [remove worker.csv21.activation=disabled for 4380] **************************************************************************************
+changed: [colourpopcs1]
+changed: [colourpopcs2]
+changed: [tpacs]
+changed: [rkgcs]
+changed: [aucs15]
+changed: [aucs1]
+changed: [aucspremnew]
+changed: [elisacs]
+changed: [lscs]
+changed: [ewcs]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [colourpopcs2]
+changed: [colourpopcs1]
+changed: [rkgcs]
+changed: [tpacs]
+changed: [aucs15]
+changed: [aucspremnew]
+changed: [aucs1]
+changed: [lscs]
+changed: [elisacs]
+changed: [ewcs]
+
+PLAY RECAP ***********************************************************************************************************************************
+aucs1                      : ok=19   changed=9    unreachable=0    failed=0   
+aucs15                     : ok=19   changed=9    unreachable=0    failed=0   
+aucspremnew                : ok=19   changed=9    unreachable=0    failed=0   
+colourpopcs1               : ok=19   changed=9    unreachable=0    failed=0   
+colourpopcs2               : ok=19   changed=9    unreachable=0    failed=0   
+coronado                   : ok=19   changed=9    unreachable=0    failed=0   
+elisacs                    : ok=19   changed=9    unreachable=0    failed=0   
+eucs5d                     : ok=19   changed=9    unreachable=0    failed=0   
+ewcs                       : ok=19   changed=9    unreachable=0    failed=0   
+finncs1                    : ok=19   changed=9    unreachable=0    failed=0   
+hmcs1                      : ok=19   changed=9    unreachable=0    failed=0   
+hmcs2                      : ok=19   changed=9    unreachable=0    failed=0   
+lscs                       : ok=19   changed=9    unreachable=0    failed=0   
+mecs1                      : ok=19   changed=9    unreachable=0    failed=0   
+mecs2                      : ok=19   changed=9    unreachable=0    failed=0   
+nocs1                      : ok=19   changed=9    unreachable=0    failed=0   
+noelleeming1               : ok=19   changed=9    unreachable=0    failed=0   
+noelleeming2               : ok=19   changed=9    unreachable=0    failed=0   
+phcs                       : ok=19   changed=9    unreachable=0    failed=0   
+rkgcs                      : ok=19   changed=9    unreachable=0    failed=0   
+shcs1                      : ok=19   changed=9    unreachable=0    failed=0   
+tpacs                      : ok=19   changed=9    unreachable=0    failed=0   
+

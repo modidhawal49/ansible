@@ -1,0 +1,2568 @@
+
+PLAY [AllSeriesIndexerServers] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [indexer1]
+ok: [indexer10]
+ok: [indexer3]
+ok: [indexer6]
+ok: [indexer7]
+ok: [indexer2]
+ok: [indexer9]
+ok: [indexer4]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [shell] *******************************************************************
+changed: [indexer2]
+changed: [indexer1]
+changed: [indexer6]
+changed: [indexer3]
+changed: [indexer4]
+changed: [indexer9]
+changed: [indexer10]
+changed: [indexer7]
+changed: [indexer8]
+changed: [indexer5]
+
+TASK [debug] *******************************************************************
+ok: [indexer1] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.014504", 
+        "end": "2022-06-04 02:43:21.224717", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:43:21.210213", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer2] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.039712", 
+        "end": "2022-06-04 02:27:38.494324", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:27:38.454612", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer3] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.041222", 
+        "end": "2022-06-04 02:28:50.322184", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:28:50.280962", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer4] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.038274", 
+        "end": "2022-06-04 02:35:08.391528", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:08.353254", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer5] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.045093", 
+        "end": "2022-06-04 02:35:10.569067", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:10.523974", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer6] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.043147", 
+        "end": "2022-06-04 02:35:08.254818", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:08.211671", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer7] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.045352", 
+        "end": "2022-06-04 02:35:08.548649", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:08.503297", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer8] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.039022", 
+        "end": "2022-06-04 02:35:10.471329", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:10.432307", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer9] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.043486", 
+        "end": "2022-06-04 02:35:08.417245", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:08.373759", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer10] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.046301", 
+        "end": "2022-06-04 02:35:08.439081", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:08.392780", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [indexer4]
+changed: [indexer1]
+changed: [indexer2]
+changed: [indexer9]
+changed: [indexer3]
+changed: [indexer6]
+changed: [indexer10]
+changed: [indexer7]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [debug] *******************************************************************
+ok: [indexer1] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.013707", 
+        "end": "2022-06-04 02:43:25.238980", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:43:25.225273", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer2] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.045131", 
+        "end": "2022-06-04 02:27:42.600703", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:27:42.555572", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer3] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.044904", 
+        "end": "2022-06-04 02:28:54.262241", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:28:54.217337", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer4] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.041059", 
+        "end": "2022-06-04 02:35:12.205044", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:12.163985", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer5] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.045654", 
+        "end": "2022-06-04 02:35:14.361608", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:14.315954", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer6] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.043773", 
+        "end": "2022-06-04 02:35:12.371976", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:12.328203", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer7] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.041226", 
+        "end": "2022-06-04 02:35:13.549866", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:13.508640", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer8] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.047164", 
+        "end": "2022-06-04 02:35:14.760347", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:14.713183", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer9] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.043591", 
+        "end": "2022-06-04 02:35:12.305670", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:12.262079", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer10] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.042450", 
+        "end": "2022-06-04 02:35:12.592420", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:35:12.549970", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [indexer1] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310595", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:43:15Z", 
+        "iso8601_basic": "20220604T024315457179", 
+        "iso8601_basic_short": "20220604T024315", 
+        "iso8601_micro": "2022-06-04T02:43:15.457316Z", 
+        "minute": "43", 
+        "month": "06", 
+        "second": "15", 
+        "time": "02:43:15", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer2] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654309652", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:27:32Z", 
+        "iso8601_basic": "20220604T022732794644", 
+        "iso8601_basic_short": "20220604T022732", 
+        "iso8601_micro": "2022-06-04T02:27:32.794783Z", 
+        "minute": "27", 
+        "month": "06", 
+        "second": "32", 
+        "time": "02:27:32", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer3] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654309724", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:28:44Z", 
+        "iso8601_basic": "20220604T022844356622", 
+        "iso8601_basic_short": "20220604T022844", 
+        "iso8601_micro": "2022-06-04T02:28:44.356763Z", 
+        "minute": "28", 
+        "month": "06", 
+        "second": "44", 
+        "time": "02:28:44", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer4] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310102", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:02Z", 
+        "iso8601_basic": "20220604T023502633731", 
+        "iso8601_basic_short": "20220604T023502", 
+        "iso8601_micro": "2022-06-04T02:35:02.633870Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "02", 
+        "time": "02:35:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer5] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310105", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:05Z", 
+        "iso8601_basic": "20220604T023505312314", 
+        "iso8601_basic_short": "20220604T023505", 
+        "iso8601_micro": "2022-06-04T02:35:05.312449Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "05", 
+        "time": "02:35:05", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer6] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310102", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:02Z", 
+        "iso8601_basic": "20220604T023502467488", 
+        "iso8601_basic_short": "20220604T023502", 
+        "iso8601_micro": "2022-06-04T02:35:02.467590Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "02", 
+        "time": "02:35:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer7] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310102", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:02Z", 
+        "iso8601_basic": "20220604T023502487404", 
+        "iso8601_basic_short": "20220604T023502", 
+        "iso8601_micro": "2022-06-04T02:35:02.487537Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "02", 
+        "time": "02:35:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer8] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310105", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:05Z", 
+        "iso8601_basic": "20220604T023505756825", 
+        "iso8601_basic_short": "20220604T023505", 
+        "iso8601_micro": "2022-06-04T02:35:05.756892Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "05", 
+        "time": "02:35:05", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer9] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310102", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:02Z", 
+        "iso8601_basic": "20220604T023502596786", 
+        "iso8601_basic_short": "20220604T023502", 
+        "iso8601_micro": "2022-06-04T02:35:02.596907Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "02", 
+        "time": "02:35:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer10] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310102", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:35:02Z", 
+        "iso8601_basic": "20220604T023502346168", 
+        "iso8601_basic_short": "20220604T023502", 
+        "iso8601_micro": "2022-06-04T02:35:02.346316Z", 
+        "minute": "35", 
+        "month": "06", 
+        "second": "02", 
+        "time": "02:35:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+
+TASK [Backup of project.properties] ********************************************
+changed: [indexer2]
+changed: [indexer3]
+changed: [indexer4]
+changed: [indexer1]
+changed: [indexer9]
+changed: [indexer6]
+changed: [indexer10]
+changed: [indexer7]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [create Backup directories] ***********************************************
+changed: [indexer4] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer6] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer2] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer1] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer3] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer10] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer7] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer9] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer6] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer4] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer2] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer3] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer7] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer1] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer9] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer10] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer5] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer8] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer8] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer5] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+
+TASK [Compress directory n-search-tomcat] **************************************
+ok: [indexer9]
+ok: [indexer1]
+ok: [indexer4]
+ok: [indexer2]
+ok: [indexer3]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer6]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [Shutdown klevu-search-tomcat-6081 ,path = "/home/apps/klevu-search-tomcat-6081/bin/"] ***
+ok: [indexer3]
+ok: [indexer2]
+ok: [indexer1]
+ok: [indexer4]
+ok: [indexer7]
+ok: [indexer9]
+ok: [indexer6]
+ok: [indexer10]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer3]
+changed: [indexer6]
+changed: [indexer2]
+changed: [indexer1]
+changed: [indexer9]
+changed: [indexer4]
+changed: [indexer10]
+changed: [indexer7]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [Check if klevu-search-tomcat-6081 is running] ****************************
+ok: [indexer2]
+ok: [indexer3]
+ok: [indexer1]
+ok: [indexer4]
+ok: [indexer6]
+ok: [indexer10]
+ok: [indexer9]
+ok: [indexer7]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [kill process is klevu-search-tomcat-6081 is still running] ***************
+ok: [indexer1]
+ok: [indexer2]
+ok: [indexer3]
+ok: [indexer9]
+ok: [indexer4]
+ok: [indexer6]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer8]
+ok: [indexer5]
+
+TASK [Shutdown klevu-search-tomcat-6082 ,path = "/home/apps/klevu-search-tomcat-6082/bin/"] ***
+ok: [indexer3]
+ok: [indexer1]
+ok: [indexer6]
+ok: [indexer2]
+ok: [indexer9]
+ok: [indexer7]
+ok: [indexer4]
+ok: [indexer10]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer2]
+changed: [indexer4]
+changed: [indexer7]
+changed: [indexer1]
+changed: [indexer9]
+changed: [indexer3]
+changed: [indexer6]
+changed: [indexer10]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [Check if klevu-search-tomcat-6082 is running] ****************************
+ok: [indexer1]
+ok: [indexer4]
+ok: [indexer6]
+ok: [indexer3]
+ok: [indexer2]
+ok: [indexer9]
+ok: [indexer10]
+ok: [indexer7]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer1]
+ok: [indexer6]
+ok: [indexer2]
+ok: [indexer3]
+ok: [indexer4]
+ok: [indexer7]
+ok: [indexer9]
+ok: [indexer10]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [Shutdown klevu-search-tomcat-6083 ,path = "/home/apps/klevu-search-tomcat-6083/bin/"] ***
+ok: [indexer3]
+ok: [indexer1]
+ok: [indexer7]
+ok: [indexer2]
+ok: [indexer4]
+ok: [indexer10]
+ok: [indexer9]
+ok: [indexer6]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer3]
+changed: [indexer1]
+changed: [indexer6]
+changed: [indexer7]
+changed: [indexer2]
+changed: [indexer4]
+changed: [indexer10]
+changed: [indexer9]
+changed: [indexer8]
+changed: [indexer5]
+
+TASK [Check if klevu-search-tomcat-6083 is running] ****************************
+ok: [indexer4]
+ok: [indexer3]
+ok: [indexer2]
+ok: [indexer1]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer6]
+ok: [indexer9]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer3]
+ok: [indexer1]
+ok: [indexer2]
+ok: [indexer4]
+ok: [indexer9]
+ok: [indexer6]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [Shutdown n-search-tomcat ,path = "/home/apps/n-search-tomcat/bin/"] ******
+ok: [indexer1]
+ok: [indexer2]
+ok: [indexer4]
+ok: [indexer3]
+ok: [indexer7]
+ok: [indexer6]
+ok: [indexer9]
+ok: [indexer10]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [==> sleep 10s] ***********************************************************
+changed: [indexer2]
+changed: [indexer3]
+changed: [indexer6]
+changed: [indexer7]
+changed: [indexer1]
+changed: [indexer9]
+changed: [indexer4]
+changed: [indexer10]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [Check if n-search-tomcat is running] *************************************
+ok: [indexer2]
+ok: [indexer1]
+ok: [indexer9]
+ok: [indexer3]
+ok: [indexer4]
+ok: [indexer10]
+ok: [indexer6]
+ok: [indexer7]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [kill process is tomcat is still running] *********************************
+fatal: [indexer1]: FAILED! => {"changed": false, "cmd": "kill $(ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')", "delta": "0:00:00.058060", "end": "2022-06-04 02:46:26.261928", "msg": "non-zero return code", "rc": 2, "start": "2022-06-04 02:46:26.203868", "stderr": "/bin/sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or\nkill -l [exitstatus]", "stderr_lines": ["/bin/sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or", "kill -l [exitstatus]"], "stdout": "", "stdout_lines": []}
+...ignoring
+ok: [indexer4]
+ok: [indexer3]
+ok: [indexer6]
+ok: [indexer2]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer9]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [remove old solr.war and solr folder] *************************************
+ [WARNING]: Consider using the file module with state=absent rather than
+running rm.  If you need to use command because file is insufficient you can
+add warn=False to this command task or set command_warnings=False in
+ansible.cfg to get rid of this message.
+changed: [indexer3]
+changed: [indexer2]
+changed: [indexer6]
+changed: [indexer1]
+changed: [indexer4]
+changed: [indexer7]
+changed: [indexer9]
+changed: [indexer10]
+changed: [indexer8]
+changed: [indexer5]
+
+TASK [Copy Softwares and files] ************************************************
+changed: [indexer4] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer3] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer9] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer6] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer1] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer7] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer10] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer2] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer5] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer8] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+
+TASK [create directory logs and temp] ******************************************
+ok: [indexer3] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer1] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer4] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer7] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer2] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer9] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer10] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer6] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer1] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer7] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer3] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer9] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer4] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer10] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer2] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer6] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer5] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer8] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer5] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer8] => (item=/home/apps/n-search-tomcat/temp)
+
+TASK [Start n-search-tomcat ,path = "/home/apps/n-search-tomcat/bin/"] *********
+changed: [indexer3]
+changed: [indexer4]
+changed: [indexer2]
+changed: [indexer1]
+changed: [indexer6]
+changed: [indexer7]
+changed: [indexer10]
+changed: [indexer9]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [Sleep for 240s to start tomcats completely] ******************************
+changed: [indexer1]
+changed: [indexer4]
+changed: [indexer3]
+changed: [indexer6]
+changed: [indexer2]
+changed: [indexer7]
+changed: [indexer10]
+changed: [indexer9]
+changed: [indexer5]
+changed: [indexer8]
+
+TASK [Curl query for test request] *********************************************
+ok: [indexer9]
+ok: [indexer10]
+ok: [indexer6]
+ok: [indexer8]
+ok: [indexer5]
+FAILED - RETRYING: Curl query for test request (720 retries left).
+FAILED - RETRYING: Curl query for test request (720 retries left).
+FAILED - RETRYING: Curl query for test request (720 retries left).
+FAILED - RETRYING: Curl query for test request (720 retries left).
+FAILED - RETRYING: Curl query for test request (720 retries left).
+ok: [indexer1]
+ok: [indexer7]
+ok: [indexer3]
+ok: [indexer4]
+FAILED - RETRYING: Curl query for test request (719 retries left).
+ok: [indexer2]
+
+TASK [Start klevu-search-tomcat-6081] ******************************************
+ok: [indexer2]
+ok: [indexer3]
+ok: [indexer6]
+ok: [indexer1]
+ok: [indexer4]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer9]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [Start klevu-search-tomcat-6082] ******************************************
+ok: [indexer3]
+ok: [indexer4]
+ok: [indexer1]
+ok: [indexer2]
+ok: [indexer9]
+ok: [indexer10]
+ok: [indexer6]
+ok: [indexer7]
+ok: [indexer5]
+ok: [indexer8]
+
+TASK [Start klevu-search-tomcat-6083] ******************************************
+ok: [indexer3]
+ok: [indexer1]
+ok: [indexer4]
+ok: [indexer2]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer6]
+ok: [indexer9]
+ok: [indexer5]
+ok: [indexer8]
+
+PLAY [AllSeriesIndexerServers] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [indexer15]
+ok: [indexer20]
+ok: [indexer17]
+ok: [indexer19]
+ok: [indexer11]
+ok: [indexer16]
+ok: [indexer12]
+ok: [indexer18]
+ok: [indexer14]
+ok: [indexer13]
+
+TASK [shell] *******************************************************************
+changed: [indexer15]
+changed: [indexer12]
+changed: [indexer11]
+changed: [indexer18]
+changed: [indexer14]
+changed: [indexer20]
+changed: [indexer19]
+changed: [indexer16]
+changed: [indexer17]
+changed: [indexer13]
+
+TASK [debug] *******************************************************************
+ok: [indexer11] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.047153", 
+        "end": "2022-06-04 02:45:51.159401", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:51.112248", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer12] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.043265", 
+        "end": "2022-06-04 02:36:35.879857", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:36:35.836592", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer13] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.045898", 
+        "end": "2022-06-04 02:45:51.468926", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:51.423028", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer14] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.038701", 
+        "end": "2022-06-04 02:43:44.889797", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:43:44.851096", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer15] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.043504", 
+        "end": "2022-06-04 02:45:50.796460", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:50.752956", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer16] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.045675", 
+        "end": "2022-06-04 02:41:01.653393", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:41:01.607718", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer17] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.045846", 
+        "end": "2022-06-04 02:45:51.447877", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:51.402031", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer18] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.046804", 
+        "end": "2022-06-04 02:45:51.306407", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:51.259603", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer19] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.045813", 
+        "end": "2022-06-04 02:45:51.377422", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:51.331609", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer20] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.046379", 
+        "end": "2022-06-04 02:48:11.847325", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:48:11.800946", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [indexer15]
+changed: [indexer13]
+changed: [indexer11]
+changed: [indexer12]
+changed: [indexer14]
+changed: [indexer20]
+changed: [indexer16]
+changed: [indexer17]
+changed: [indexer19]
+changed: [indexer18]
+
+TASK [debug] *******************************************************************
+ok: [indexer11] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.047005", 
+        "end": "2022-06-04 02:45:52.987468", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:52.940463", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer12] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.046666", 
+        "end": "2022-06-04 02:36:37.874270", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:36:37.827604", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer13] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.045473", 
+        "end": "2022-06-04 02:45:52.874580", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:52.829107", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer14] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.046212", 
+        "end": "2022-06-04 02:43:46.631986", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:43:46.585774", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer15] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.044831", 
+        "end": "2022-06-04 02:45:52.536884", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:52.492053", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer16] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.046865", 
+        "end": "2022-06-04 02:41:03.396352", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:41:03.349487", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer17] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.044380", 
+        "end": "2022-06-04 02:45:53.221198", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:53.176818", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer18] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.044063", 
+        "end": "2022-06-04 02:45:53.325861", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:53.281798", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer19] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.046516", 
+        "end": "2022-06-04 02:45:53.284383", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:45:53.237867", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer20] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.054772", 
+        "end": "2022-06-04 02:48:13.624928", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:48:13.570156", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [indexer11] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310746", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:45:46Z", 
+        "iso8601_basic": "20220604T024546653069", 
+        "iso8601_basic_short": "20220604T024546", 
+        "iso8601_micro": "2022-06-04T02:45:46.653184Z", 
+        "minute": "45", 
+        "month": "06", 
+        "second": "46", 
+        "time": "02:45:46", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer12] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310191", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:36:31Z", 
+        "iso8601_basic": "20220604T023631858688", 
+        "iso8601_basic_short": "20220604T023631", 
+        "iso8601_micro": "2022-06-04T02:36:31.858825Z", 
+        "minute": "36", 
+        "month": "06", 
+        "second": "31", 
+        "time": "02:36:31", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer13] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310747", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:45:47Z", 
+        "iso8601_basic": "20220604T024547420727", 
+        "iso8601_basic_short": "20220604T024547", 
+        "iso8601_micro": "2022-06-04T02:45:47.420784Z", 
+        "minute": "45", 
+        "month": "06", 
+        "second": "47", 
+        "time": "02:45:47", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer14] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310620", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:43:40Z", 
+        "iso8601_basic": "20220604T024340413367", 
+        "iso8601_basic_short": "20220604T024340", 
+        "iso8601_micro": "2022-06-04T02:43:40.413477Z", 
+        "minute": "43", 
+        "month": "06", 
+        "second": "40", 
+        "time": "02:43:40", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer15] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310744", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:45:44Z", 
+        "iso8601_basic": "20220604T024544085362", 
+        "iso8601_basic_short": "20220604T024544", 
+        "iso8601_micro": "2022-06-04T02:45:44.085420Z", 
+        "minute": "45", 
+        "month": "06", 
+        "second": "44", 
+        "time": "02:45:44", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer16] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310457", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:40:57Z", 
+        "iso8601_basic": "20220604T024057112979", 
+        "iso8601_basic_short": "20220604T024057", 
+        "iso8601_micro": "2022-06-04T02:40:57.113162Z", 
+        "minute": "40", 
+        "month": "06", 
+        "second": "57", 
+        "time": "02:40:57", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer17] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310745", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:45:45Z", 
+        "iso8601_basic": "20220604T024545352984", 
+        "iso8601_basic_short": "20220604T024545", 
+        "iso8601_micro": "2022-06-04T02:45:45.353059Z", 
+        "minute": "45", 
+        "month": "06", 
+        "second": "45", 
+        "time": "02:45:45", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer18] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310747", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:45:47Z", 
+        "iso8601_basic": "20220604T024547359865", 
+        "iso8601_basic_short": "20220604T024547", 
+        "iso8601_micro": "2022-06-04T02:45:47.360012Z", 
+        "minute": "45", 
+        "month": "06", 
+        "second": "47", 
+        "time": "02:45:47", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer19] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310745", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:45:45Z", 
+        "iso8601_basic": "20220604T024545382422", 
+        "iso8601_basic_short": "20220604T024545", 
+        "iso8601_micro": "2022-06-04T02:45:45.382563Z", 
+        "minute": "45", 
+        "month": "06", 
+        "second": "45", 
+        "time": "02:45:45", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer20] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654310885", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:48:05Z", 
+        "iso8601_basic": "20220604T024805702054", 
+        "iso8601_basic_short": "20220604T024805", 
+        "iso8601_micro": "2022-06-04T02:48:05.702128Z", 
+        "minute": "48", 
+        "month": "06", 
+        "second": "05", 
+        "time": "02:48:05", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+
+TASK [Backup of project.properties] ********************************************
+changed: [indexer15]
+changed: [indexer12]
+changed: [indexer13]
+changed: [indexer14]
+changed: [indexer11]
+changed: [indexer19]
+changed: [indexer20]
+changed: [indexer16]
+changed: [indexer17]
+changed: [indexer18]
+
+TASK [create Backup directories] ***********************************************
+changed: [indexer15] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer11] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer15] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer13] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer14] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer12] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer16] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer18] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer17] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer19] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer11] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer20] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer14] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer12] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer13] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer16] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer17] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer18] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer19] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer20] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+
+TASK [Compress directory n-search-tomcat] **************************************
+ok: [indexer11]
+ok: [indexer16]
+ok: [indexer15]
+ok: [indexer20]
+ok: [indexer18]
+ok: [indexer19]
+ok: [indexer12]
+ok: [indexer17]
+ok: [indexer13]
+ok: [indexer14]
+
+TASK [Shutdown klevu-search-tomcat-6081 ,path = "/home/apps/klevu-search-tomcat-6081/bin/"] ***
+ok: [indexer14]
+ok: [indexer11]
+ok: [indexer12]
+ok: [indexer16]
+ok: [indexer17]
+ok: [indexer19]
+ok: [indexer18]
+ok: [indexer13]
+ok: [indexer20]
+ok: [indexer15]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer15]
+changed: [indexer12]
+changed: [indexer11]
+changed: [indexer14]
+changed: [indexer13]
+changed: [indexer16]
+changed: [indexer17]
+changed: [indexer20]
+changed: [indexer19]
+changed: [indexer18]
+
+TASK [Check if klevu-search-tomcat-6081 is running] ****************************
+ok: [indexer15]
+ok: [indexer12]
+ok: [indexer14]
+ok: [indexer11]
+ok: [indexer18]
+ok: [indexer17]
+ok: [indexer16]
+ok: [indexer19]
+ok: [indexer20]
+ok: [indexer13]
+
+TASK [kill process is klevu-search-tomcat-6081 is still running] ***************
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer13]
+ok: [indexer14]
+ok: [indexer12]
+ok: [indexer19]
+ok: [indexer16]
+ok: [indexer20]
+ok: [indexer17]
+ok: [indexer18]
+
+TASK [Shutdown klevu-search-tomcat-6082 ,path = "/home/apps/klevu-search-tomcat-6082/bin/"] ***
+ok: [indexer15]
+ok: [indexer12]
+ok: [indexer11]
+ok: [indexer17]
+ok: [indexer13]
+ok: [indexer14]
+ok: [indexer20]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer19]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer15]
+changed: [indexer11]
+changed: [indexer14]
+changed: [indexer17]
+changed: [indexer12]
+changed: [indexer16]
+changed: [indexer18]
+changed: [indexer19]
+changed: [indexer20]
+changed: [indexer13]
+
+TASK [Check if klevu-search-tomcat-6082 is running] ****************************
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer12]
+ok: [indexer14]
+ok: [indexer13]
+ok: [indexer17]
+ok: [indexer19]
+ok: [indexer16]
+ok: [indexer20]
+ok: [indexer18]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer12]
+ok: [indexer13]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer17]
+ok: [indexer19]
+ok: [indexer20]
+ok: [indexer14]
+
+TASK [Shutdown klevu-search-tomcat-6083 ,path = "/home/apps/klevu-search-tomcat-6083/bin/"] ***
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer16]
+ok: [indexer20]
+ok: [indexer14]
+ok: [indexer18]
+ok: [indexer12]
+ok: [indexer17]
+ok: [indexer19]
+ok: [indexer13]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer15]
+changed: [indexer12]
+changed: [indexer13]
+changed: [indexer11]
+changed: [indexer16]
+changed: [indexer18]
+changed: [indexer19]
+changed: [indexer14]
+changed: [indexer17]
+changed: [indexer20]
+
+TASK [Check if klevu-search-tomcat-6083 is running] ****************************
+ok: [indexer15]
+ok: [indexer13]
+ok: [indexer11]
+ok: [indexer12]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer17]
+ok: [indexer20]
+ok: [indexer19]
+ok: [indexer14]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer15]
+ok: [indexer14]
+ok: [indexer11]
+ok: [indexer17]
+ok: [indexer12]
+ok: [indexer19]
+ok: [indexer20]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer13]
+
+TASK [Shutdown n-search-tomcat ,path = "/home/apps/n-search-tomcat/bin/"] ******
+ok: [indexer12]
+ok: [indexer15]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer14]
+ok: [indexer13]
+ok: [indexer17]
+ok: [indexer20]
+ok: [indexer19]
+ok: [indexer11]
+
+TASK [==> sleep 10s] ***********************************************************
+changed: [indexer15]
+changed: [indexer11]
+changed: [indexer12]
+changed: [indexer13]
+changed: [indexer16]
+changed: [indexer14]
+changed: [indexer17]
+changed: [indexer19]
+changed: [indexer20]
+changed: [indexer18]
+
+TASK [Check if n-search-tomcat is running] *************************************
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer14]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer17]
+ok: [indexer20]
+ok: [indexer19]
+ok: [indexer13]
+ok: [indexer12]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer15]
+ok: [indexer14]
+ok: [indexer13]
+ok: [indexer12]
+ok: [indexer17]
+ok: [indexer18]
+ok: [indexer20]
+ok: [indexer19]
+ok: [indexer16]
+ok: [indexer11]
+
+TASK [remove old solr.war and solr folder] *************************************
+changed: [indexer15]
+changed: [indexer13]
+changed: [indexer11]
+changed: [indexer12]
+changed: [indexer16]
+changed: [indexer17]
+changed: [indexer19]
+changed: [indexer20]
+changed: [indexer18]
+changed: [indexer14]
+
+TASK [Copy Softwares and files] ************************************************
+changed: [indexer16] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer14] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer18] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer20] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer15] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer17] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer12] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer13] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer11] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer19] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+
+TASK [create directory logs and temp] ******************************************
+ok: [indexer15] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer12] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer15] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer11] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer13] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer17] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer18] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer16] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer20] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer19] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer14] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer11] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer12] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer17] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer18] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer13] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer20] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer16] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer14] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer19] => (item=/home/apps/n-search-tomcat/temp)
+
+TASK [Start n-search-tomcat ,path = "/home/apps/n-search-tomcat/bin/"] *********
+changed: [indexer15]
+changed: [indexer11]
+changed: [indexer14]
+changed: [indexer13]
+changed: [indexer12]
+changed: [indexer18]
+changed: [indexer20]
+changed: [indexer19]
+changed: [indexer16]
+changed: [indexer17]
+
+TASK [Sleep for 240s to start tomcats completely] ******************************
+changed: [indexer15]
+changed: [indexer11]
+changed: [indexer12]
+changed: [indexer13]
+changed: [indexer17]
+changed: [indexer16]
+changed: [indexer14]
+changed: [indexer19]
+changed: [indexer18]
+changed: [indexer20]
+
+TASK [Curl query for test request] *********************************************
+ok: [indexer11]
+ok: [indexer17]
+ok: [indexer14]
+ok: [indexer16]
+ok: [indexer18]
+ok: [indexer12]
+ok: [indexer19]
+ok: [indexer15]
+ok: [indexer13]
+FAILED - RETRYING: Curl query for test request (720 retries left).
+ok: [indexer20]
+
+TASK [Start klevu-search-tomcat-6081] ******************************************
+ok: [indexer15]
+ok: [indexer20]
+ok: [indexer13]
+ok: [indexer11]
+ok: [indexer12]
+ok: [indexer17]
+ok: [indexer19]
+ok: [indexer18]
+ok: [indexer16]
+ok: [indexer14]
+
+TASK [Start klevu-search-tomcat-6082] ******************************************
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer12]
+ok: [indexer17]
+ok: [indexer16]
+ok: [indexer20]
+ok: [indexer14]
+ok: [indexer13]
+ok: [indexer18]
+ok: [indexer19]
+
+TASK [Start klevu-search-tomcat-6083] ******************************************
+ok: [indexer15]
+ok: [indexer11]
+ok: [indexer13]
+ok: [indexer12]
+ok: [indexer16]
+ok: [indexer19]
+ok: [indexer17]
+ok: [indexer20]
+ok: [indexer14]
+ok: [indexer18]
+
+PLAY [AllSeriesIndexerServers] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer22]
+ok: [indexer26]
+ok: [indexer27]
+ok: [indexer21]
+
+TASK [shell] *******************************************************************
+changed: [indexer21]
+changed: [indexer25]
+changed: [indexer26]
+changed: [indexer27]
+changed: [indexer22]
+changed: [indexer23]
+
+TASK [debug] *******************************************************************
+ok: [indexer21] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.014837", 
+        "end": "2022-06-04 02:54:46.386031", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:46.371194", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer22] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.014287", 
+        "end": "2022-06-04 02:54:43.335202", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:43.320915", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer23] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.043510", 
+        "end": "2022-06-04 02:50:35.233087", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:50:35.189577", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer25] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.042930", 
+        "end": "2022-06-04 02:56:32.373644", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:56:32.330714", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer26] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.038093", 
+        "end": "2022-06-04 02:54:46.404097", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:46.366004", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+ok: [indexer27] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.007902", 
+        "end": "2022-06-04 02:54:46.442663", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:46.434761", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [indexer21]
+changed: [indexer25]
+changed: [indexer22]
+changed: [indexer26]
+changed: [indexer23]
+changed: [indexer27]
+
+TASK [debug] *******************************************************************
+ok: [indexer21] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.015813", 
+        "end": "2022-06-04 02:54:48.001547", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:47.985734", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer22] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.014155", 
+        "end": "2022-06-04 02:54:44.963700", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:44.949545", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer23] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.043433", 
+        "end": "2022-06-04 02:50:36.971051", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:50:36.927618", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer25] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.042566", 
+        "end": "2022-06-04 02:56:34.131727", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:56:34.089161", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer26] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.038640", 
+        "end": "2022-06-04 02:54:48.255570", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:48.216930", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+ok: [indexer27] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.008456", 
+        "end": "2022-06-04 02:54:48.559868", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-04 02:54:48.551412", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [indexer21] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654311284", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:54:44Z", 
+        "iso8601_basic": "20220604T025444153406", 
+        "iso8601_basic_short": "20220604T025444", 
+        "iso8601_micro": "2022-06-04T02:54:44.153550Z", 
+        "minute": "54", 
+        "month": "06", 
+        "second": "44", 
+        "time": "02:54:44", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer22] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654311279", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:54:39Z", 
+        "iso8601_basic": "20220604T025439213906", 
+        "iso8601_basic_short": "20220604T025439", 
+        "iso8601_micro": "2022-06-04T02:54:39.214045Z", 
+        "minute": "54", 
+        "month": "06", 
+        "second": "39", 
+        "time": "02:54:39", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer23] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654311028", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:50:28Z", 
+        "iso8601_basic": "20220604T025028861603", 
+        "iso8601_basic_short": "20220604T025028", 
+        "iso8601_micro": "2022-06-04T02:50:28.861690Z", 
+        "minute": "50", 
+        "month": "06", 
+        "second": "28", 
+        "time": "02:50:28", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer25] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654311386", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:56:26Z", 
+        "iso8601_basic": "20220604T025626480332", 
+        "iso8601_basic_short": "20220604T025626", 
+        "iso8601_micro": "2022-06-04T02:56:26.480414Z", 
+        "minute": "56", 
+        "month": "06", 
+        "second": "26", 
+        "time": "02:56:26", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer26] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654311282", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:54:42Z", 
+        "iso8601_basic": "20220604T025442495040", 
+        "iso8601_basic_short": "20220604T025442", 
+        "iso8601_micro": "2022-06-04T02:54:42.495174Z", 
+        "minute": "54", 
+        "month": "06", 
+        "second": "42", 
+        "time": "02:54:42", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+ok: [indexer27] => {
+    "ansible_date_time": {
+        "date": "2022-06-04", 
+        "day": "04", 
+        "epoch": "1654311283", 
+        "hour": "02", 
+        "iso8601": "2022-06-04T02:54:43Z", 
+        "iso8601_basic": "20220604T025443794406", 
+        "iso8601_basic_short": "20220604T025443", 
+        "iso8601_micro": "2022-06-04T02:54:43.794502Z", 
+        "minute": "54", 
+        "month": "06", 
+        "second": "43", 
+        "time": "02:54:43", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Saturday", 
+        "weekday_number": "6", 
+        "weeknumber": "22", 
+        "year": "2022"
+    }
+}
+
+TASK [Backup of project.properties] ********************************************
+changed: [indexer22]
+changed: [indexer21]
+changed: [indexer26]
+changed: [indexer23]
+changed: [indexer27]
+changed: [indexer25]
+
+TASK [create Backup directories] ***********************************************
+changed: [indexer21] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer22] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer25] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer27] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer23] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer26] => (item=/home/uploads/backup.2022-06-04)
+changed: [indexer21] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer25] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer22] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer27] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer26] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+changed: [indexer23] => (item=/home/uploads/backup.2022-06-04/n-search-tomcat)
+
+TASK [Compress directory n-search-tomcat] **************************************
+ok: [indexer26]
+ok: [indexer22]
+ok: [indexer21]
+ok: [indexer25]
+ok: [indexer27]
+ok: [indexer23]
+
+TASK [Shutdown klevu-search-tomcat-6081 ,path = "/home/apps/klevu-search-tomcat-6081/bin/"] ***
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer22]
+ok: [indexer26]
+ok: [indexer21]
+ok: [indexer27]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer22]
+changed: [indexer21]
+changed: [indexer25]
+changed: [indexer27]
+changed: [indexer23]
+changed: [indexer26]
+
+TASK [Check if klevu-search-tomcat-6081 is running] ****************************
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer26]
+ok: [indexer27]
+
+TASK [kill process is klevu-search-tomcat-6081 is still running] ***************
+ok: [indexer22]
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer27]
+ok: [indexer25]
+ok: [indexer23]
+
+TASK [Shutdown klevu-search-tomcat-6082 ,path = "/home/apps/klevu-search-tomcat-6082/bin/"] ***
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer25]
+ok: [indexer23]
+ok: [indexer22]
+ok: [indexer27]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer21]
+changed: [indexer22]
+changed: [indexer27]
+changed: [indexer26]
+changed: [indexer23]
+changed: [indexer25]
+
+TASK [Check if klevu-search-tomcat-6082 is running] ****************************
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer22]
+ok: [indexer27]
+ok: [indexer23]
+ok: [indexer25]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer26]
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer27]
+
+TASK [Shutdown klevu-search-tomcat-6083 ,path = "/home/apps/klevu-search-tomcat-6083/bin/"] ***
+ok: [indexer25]
+ok: [indexer23]
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer27]
+ok: [indexer26]
+
+TASK [==> sleep 5s] ************************************************************
+changed: [indexer21]
+changed: [indexer22]
+changed: [indexer26]
+changed: [indexer25]
+changed: [indexer23]
+changed: [indexer27]
+
+TASK [Check if klevu-search-tomcat-6083 is running] ****************************
+ok: [indexer22]
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer27]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer26]
+ok: [indexer27]
+ok: [indexer23]
+ok: [indexer25]
+
+TASK [Shutdown n-search-tomcat ,path = "/home/apps/n-search-tomcat/bin/"] ******
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer25]
+ok: [indexer23]
+ok: [indexer26]
+ok: [indexer27]
+
+TASK [==> sleep 10s] ***********************************************************
+changed: [indexer26]
+changed: [indexer21]
+changed: [indexer22]
+changed: [indexer27]
+changed: [indexer25]
+changed: [indexer23]
+
+TASK [Check if n-search-tomcat is running] *************************************
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer22]
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer27]
+
+TASK [kill process is tomcat is still running] *********************************
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer26]
+ok: [indexer25]
+ok: [indexer23]
+ok: [indexer27]
+
+TASK [remove old solr.war and solr folder] *************************************
+changed: [indexer25]
+changed: [indexer23]
+changed: [indexer26]
+changed: [indexer21]
+changed: [indexer22]
+changed: [indexer27]
+
+TASK [Copy Softwares and files] ************************************************
+changed: [indexer25] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer23] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer21] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer22] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer26] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+changed: [indexer27] => (item={u'dest': u'/home/apps/n-search-tomcat/localhost-webapps/', u'source': u'/opt/ansiblescripts_live/solr-webapp/04062022/solr.war'})
+
+TASK [create directory logs and temp] ******************************************
+ok: [indexer21] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer26] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer25] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer23] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer22] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer27] => (item=/home/apps/n-search-tomcat/logs)
+ok: [indexer21] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer22] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer26] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer25] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer23] => (item=/home/apps/n-search-tomcat/temp)
+ok: [indexer27] => (item=/home/apps/n-search-tomcat/temp)
+
+TASK [Start n-search-tomcat ,path = "/home/apps/n-search-tomcat/bin/"] *********
+changed: [indexer22]
+changed: [indexer26]
+changed: [indexer21]
+changed: [indexer23]
+changed: [indexer25]
+changed: [indexer27]
+
+TASK [Sleep for 240s to start tomcats completely] ******************************
+changed: [indexer22]
+changed: [indexer26]
+changed: [indexer25]
+changed: [indexer23]
+changed: [indexer27]
+changed: [indexer21]
+
+TASK [Curl query for test request] *********************************************
+ok: [indexer23]
+ok: [indexer25]
+ok: [indexer22]
+ok: [indexer26]
+FAILED - RETRYING: Curl query for test request (720 retries left).
+FAILED - RETRYING: Curl query for test request (720 retries left).
+ok: [indexer21]
+FAILED - RETRYING: Curl query for test request (719 retries left).
+ok: [indexer27]
+
+TASK [Start klevu-search-tomcat-6081] ******************************************
+ok: [indexer27]
+ok: [indexer25]
+ok: [indexer23]
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer26]
+
+TASK [Start klevu-search-tomcat-6082] ******************************************
+ok: [indexer21]
+ok: [indexer22]
+ok: [indexer26]
+ok: [indexer25]
+ok: [indexer23]
+ok: [indexer27]
+
+TASK [Start klevu-search-tomcat-6083] ******************************************
+ok: [indexer22]
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer27]
+ok: [indexer25]
+ok: [indexer23]
+
+PLAY RECAP *********************************************************************
+indexer1                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer10                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer11                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer12                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer13                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer14                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer15                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer16                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer17                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer18                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer19                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer2                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer20                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer21                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer22                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer23                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer25                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer26                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer27                  : ok=34   changed=12   unreachable=0    failed=0   
+indexer3                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer4                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer5                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer6                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer7                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer8                   : ok=34   changed=12   unreachable=0    failed=0   
+indexer9                   : ok=34   changed=12   unreachable=0    failed=0   
+

@@ -1,0 +1,42 @@
+---
+ - hosts: DediServers
+   serial: 22
+   tasks:
+     - name: Transfer script to grep api keys from apache logs
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/final/search-api-apache-logs.sh', dest: '/opt/scripts/' }
+
+     - name: Run script
+       command: "bash /opt/scripts/search-api-apache-logs.sh &"
+       #       async: 5000
+       #       poll: 10
+      
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apache2logs_bckup
+
+     - name: Copy 1.txt
+       shell: 'cp -rf /home/apache2logs/1.txt /home/apache2logs_bckup/1.txt'
+
+     - name: Copy apache2-logs.txt
+       shell: 'cp -rf /home/apache2logs/apache2-logs.txt /home/apache2logs_bckup/apache2-logs.txt'
+
+     - name: delete multiple files
+       file:
+         path: "{{ item }}"
+         state: absent
+       with_items:
+         - /home/apache2logs/apache2-logs.txt
+         - /home/apache2logs/1.txt
+
+     - name: Pull file
+       synchronize:  src={{ item }} dest=~/apache2logs/ mode=pull
+       with_items:
+        - "/home/apache2logs/*.txt"

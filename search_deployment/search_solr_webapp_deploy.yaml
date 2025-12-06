@@ -1,0 +1,207 @@
+---
+ - hosts: "{{ target }}"
+   serial: 45 
+   vars:
+     tomcat_folder1: n-search-tomcat
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: cs-tomcat-4380
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: cs-tomcat-5380
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.date }}
+         - /home/uploads/backup.{{ ansible_date_time.date }}/n-search-tomcat
+         - /home/apps/repo/solr-webapp
+
+     - name: Check solr war file is exists
+       stat:
+         path: '/opt/data/solr-webapp/solr-{{ version }}.war'
+       register: file_result
+       delegate_to: localhost
+
+     - name: Download solr war file from Nexus if not exists
+       get_url:
+         url: 'https://wingnut.klevu.com/nexus/repository/klevu-raw/solr-webapp/war/solr-{{ version }}.war'
+         dest: '/opt/data/solr-webapp/solr-{{ version }}.war'
+         url_username: "{{ username }}"
+         url_password: "{{ password }}"
+       when: not file_result.stat.exists
+       delegate_to: localhost
+
+     - name: Compress directory n-search-tomcat
+       archive:
+         path: /home/apps/n-search-tomcat/*
+         dest: /home/uploads/backup.{{ ansible_date_time.date }}/n-search-tomcat/n-search-tomcat.tar.bz2
+         exclude_path:
+         - /home/apps/n-search-tomcat/temp
+         - /home/apps/n-search-tomcat/logs
+         format: bz2
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: Stop service apache2,
+       service:
+         name: apache2
+         state: stopped
+
+     - name: Shutdown cs-tomcat-4380 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-4380 is running
+       shell: "ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-4380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-4380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path3 }}/bin/"
+       command: sh {{ tomcat_path3 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown n-search-tomcat ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+     - name: Check if n-search-tomcat is running
+       shell: "ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: remove old solr.war and solr folder
+       shell: "rm -rf /home/apps/n-search-tomcat/localhost-webapps/solr /home/apps/n-search-tomcat/localhost-webapps/solr.war"
+
+     - name: Copy Softwares and files
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/solr-webapp/solr-{{ version }}.war', dest: '/home/apps/repo/solr-webapp/' }
+
+     - name: Create symbolic link for solr war file
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: '/home/apps/repo/solr-webapp/solr-{{ version }}.war', dest: '/home/apps/n-search-tomcat/localhost-webapps/solr.war' }
+
+     - name: Sleep for 5s
+       command: sleep 5s
+
+     - name: Start n-search-tomcat ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+         SOLR_HOME: /home/apps/solr-home
+
+
+     - name: Sleep for 240s to start n-search-tomcat completely
+       command: sleep 240s
+
+     - name: Curl query for n-search-tomcat test request
+       uri:
+         url: http://127.0.0.1:8081/solr/
+         method: GET
+       register: _result
+       until: _result.status == 200
+       retries: 5 
+       delay: 30
+
+     - name: Start cs-tomcat-4380 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"
+          
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path3 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path3 }}/bin/startup.sh"
+       
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+     - name: Curl query for cs-tomcat-4380 test request
+       uri:
+         url: http://{{ ansible_host + ':4380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 3
+       delay: 15
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Curl query for cs-tomcat-5380 test request
+       uri:
+         url: http://{{ ansible_host + ':5380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 3
+       delay: 15
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start service apache2,
+       service:
+         name: apache2
+         state: started

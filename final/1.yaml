@@ -1,0 +1,29 @@
+---
+ - hosts: SearchServers
+   tasks:
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apache2logs_bckup
+
+     - name: Copy 1.txt
+       shell: 'cp -rf /home/apache2logs/1.txt /home/apache2logs_bckup/1.txt'
+
+     - name: Copy apache2-logs.txt
+       shell: 'cp -rf /home/apache2logs/apache2-logs.txt /home/apache2logs_bckup/apache2-logs.txt'
+
+     - name: delete multiple files
+       file:
+         path: "{{ item }}"
+         state: absent
+       with_items:
+         - /home/apache2logs/apache2-logs.txt
+         - /home/apache2logs/1.txt
+
+     - name: Pull file
+       synchronize:  src={{ item }} dest=~/apache2logs/ mode=pull
+       with_items:
+        - "/home/apache2logs/*.txt"       

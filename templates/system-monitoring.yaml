@@ -1,0 +1,192 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+     - name: Transfer Package and sysctl.conf file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/system-monitoring/process-exporter_0.7.10_linux_amd64.deb', dest: '/root/' }               
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/system-monitoring/prometheus-node-exporter_0.18.1+ds-2_amd64.deb', dest: '/root/' }               
+
+     - name: Install prometheus-node-exporter
+       command: 'dpkg -i /root/prometheus-node-exporter_0.18.1+ds-2_amd64.deb'
+
+     - name: Install process-exporter
+       command: 'dpkg -i /root/process-exporter_0.7.10_linux_amd64.deb'
+
+     - name: Transfer all.yaml file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/system-monitoring/all.yaml', dest: '/etc/process-exporter/' }
+
+     - name: Install packages
+       apt: name={{item}} state=present
+       with_items:
+            - zip
+            - unzip
+       ignore_errors: yes
+       changed_when: false       
+
+
+     - name: Download consul
+       shell: 'cd /root; wget https://releases.hashicorp.com/consul/1.12.0/consul_1.12.0_linux_amd64.zip'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Unzip consul_1.12.0_linux_amd64.zip
+       shell: 'cd /root; unzip consul_1.12.0_linux_amd64.zip; mv /root/consul /usr/local/bin/'
+
+     - name: create consul user
+       shell: 'groupadd --system consul; useradd -s /sbin/nologin --system -g consul consul'
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /var/lib/consul
+         - /var/log/consul
+         - /etc/consul.d
+
+     - name: Transfer files for feed monitor servers
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul.json', dest: '/etc/consul.d/' }       
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul-acl.hcl', dest: '/etc/consul.d/' }       
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul.service', dest: '/etc/systemd/system/' }       
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/tomcat-feed-monitor.json', dest: '/etc/consul.d/' }
+       when: component == "fm-servers"
+
+     - name: Transfer files for indexer servers
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul-acl.hcl', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul.service', dest: '/etc/systemd/system/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/klevu-search-tomcat-6081.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/klevu-search-tomcat-6082.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/klevu-search-tomcat-6083.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/n-search-tomcat.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/solr-7.5.json', dest: '/etc/consul.d/' }
+       when: component == "indexer-servers"
+
+     - name: Transfer files for search servers
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul-acl.hcl', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/consul.service', dest: '/etc/systemd/system/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/n-search-tomcat.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/solr-7.5.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/cs-tomcat-4380.json', dest: '/etc/consul.d/' }
+         - { source: '/opt/ansiblescripts_live/klevu-servers/{{ component }}/consul/cs-tomcat-5380.json', dest: '/etc/consul.d/' }
+       when: component == "search-servers"
+
+     - name: Apply permissions
+       shell: 'chown -Rf consul:consul /var/log/consul /var/lib/consul /etc/consul.d; chmod -Rf 755 /var/lib/consul'
+
+     - name: replace node name in consul.json
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: serverX
+         replace: '{{ ansible_hostname }}'
+         backup: yes
+
+     - name: replace bind IP in consul.json
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: 0.0.0.0
+         replace: '{{ ansible_host }}'
+         backup: yes        
+
+     - name: replace series name
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: seriesX
+         replace: '{{ group_names[1] }}'
+         backup: yes
+
+     - name: replace RAM status
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: XGB
+         replace: '{{ ansible_memtotal_mb/1000 }}GB'
+         backup: yes         
+
+     - name: replace CPU Cores
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: XX
+         replace: '{{ ansible_processor_cores }}'
+         backup: yes       
+
+     - name: replace CPU Model Name
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: Intel
+         replace: '{{ ansible_processor[2] }}'
+         backup: yes
+
+     - name: replace storage status on cs<X> servers
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: 10GB
+         replace: '{{ ansible_devices.md3.size }}'
+         backup: yes
+       ignore_errors: yes
+       changed_when: false
+
+     - name: replace storage status on csc<X> servers
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: 10GB
+         replace: '{{ ansible_devices.sda.size }}'
+         backup: yes
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: enable consul, prometheus-node-exporter and process-exporter service
+       shell: |
+         systemctl enable consul
+         systemctl enable prometheus-node-exporter.service
+         systemctl enable process-exporter.service
+       ignore_errors: yes
+       changed_when: false
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - consul           
+            - prometheus-node-exporter.service
+            - process-exporter.service  
+
+     - name: diable ipv6
+       ansible.posix.sysctl:
+         name: net.ipv6.conf.all.disable_ipv6
+         value: '1'
+         sysctl_set: yes
+         state: present
+         reload: yes
+
+     - name: diable ipv6 conf
+       ansible.posix.sysctl:
+         name: net.ipv6.conf.default.disable_ipv6
+         value: '1'
+         sysctl_set: yes
+         state: present
+         reload: yes         

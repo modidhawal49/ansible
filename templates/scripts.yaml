@@ -1,0 +1,6 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: change dhawal.modi email's id to opsalerts
+       shell: "sed -i 's/dhawal.modi@klevu.com/opsalerts@klevu.com/g' /opt/scripts/*"

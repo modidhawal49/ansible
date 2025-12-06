@@ -1,0 +1,10 @@
+---
+ - hosts: eucs2new
+   serial: 1
+   tasks:
+
+     - name: Add LimitRequestLine
+       replace:
+         path: /etc/apache2/sites-available/cn-ksearchnet.conf
+         regexp: 'ServerAlias ".*"\n(?!LimitRequestLine 100000)' 
+         replace: 'LimitRequestLine 100000\n'

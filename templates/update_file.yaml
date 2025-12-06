@@ -1,0 +1,8 @@
+---
+ - hosts: uscs23b
+   serial: 1
+
+   tasks:
+     - name: upadte worker.properties file for 4380 tomcat
+       shell: 'sed -i "s/worker.csv2.balance_workers=csv21,csv22/worker.csv2.balance_workers=csv22/g" /etc/libapache2-mod-jk/workers.properties'
+   

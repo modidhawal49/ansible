@@ -1,0 +1,13 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+     - name: Transfer Package
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/prometheus-node-exporter_0.18.1+ds-2_amd64.deb', dest: '/root/' }               
+
+     - name: Install prometheus-node-exporter
+       command: 'dpkg -i /root/prometheus-node-exporter_0.18.1+ds-2_amd64.deb'

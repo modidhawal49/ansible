@@ -1,0 +1,18 @@
+---
+ - hosts: eucs22
+   serial: 1
+   vars:
+     tomcat_folder1: cs-tomcat-4380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+
+   tasks:
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/apiv2-backup
+
+     - name: Copy cs.war
+       shell: 'cp -rf /home/apps/cs-tomcat-4380/webapps/cs.war /home/apps/uploads/apiv2-backup/'       

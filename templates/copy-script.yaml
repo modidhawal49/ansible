@@ -1,0 +1,17 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+     - name: Transfer script
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/scripts/SOLR4-reload.sh', dest: '/opt/scripts/' }
+
+     - name: Executable permission to the script SOLR4-reload.sh
+       shell: 'chmod +x /opt/scripts/SOLR4-reload.sh'
+
+     - name: Fire the script in the background
+       shell: 'nohup /opt/scripts/SOLR4-reload.sh &'  
+       async: 1000
+       poll: 0

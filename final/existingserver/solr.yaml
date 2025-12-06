@@ -1,0 +1,5 @@
+---
+# Combine multiple playbooks
+  - import_playbook: stop-solr-01.yaml
+  - import_playbook: solr-indexer-02.yaml
+  - import_playbook: solr-search-03.yaml  

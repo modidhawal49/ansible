@@ -1,0 +1,107 @@
+---
+ - hosts: indexer16
+   serial: 1
+
+   vars:
+     tomcat_folder4: n-search-tomcat
+     tomcat_path4: "/home/apps/{{ tomcat_folder4 }}"
+     grep_string4: "/home/apps/{{ tomcat_folder4 }}"
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_25
+         PATH: /home/work/jdk1.7.0_25/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+       
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/n-search-tomcat
+
+
+     - name: Compress directory n-search-tomcat
+       archive:
+         path: /home/apps/n-search-tomcat/*
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/n-search-tomcat/n-search-tomcat.tar.bz2
+         exclude_path:
+         - /home/apps/n-search-tomcat/temp
+         - /home/apps/n-search-tomcat/logs
+         format: bz2
+
+
+#     - name: Stop service apache2, if started
+#       service:
+#         name: apache2
+#         state: stopped
+
+
+     - name: Shutdown n-search-tomcat ,path = "{{ tomcat_path4 }}/bin/"
+       command: sh {{ tomcat_path4 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 20s
+       command: sleep 20s
+
+     - name: Check if n-search-tomcat is running
+       shell: "ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')       
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: Copy Softwares and files
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/solr/indexer/fastutil-7.2.0.jar', dest: '/home/apps/n-search-tomcat/localhost-webapps/solr/WEB-INF/lib/' }
+         - { source: '/home/apps/solr/indexer/solr-redis-0.1.jar', dest: '/home/apps/n-search-tomcat/localhost-webapps/solr/WEB-INF/lib/' }
+
+     - name: create directory logs and temp
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/n-search-tomcat/logs
+         - /home/apps/n-search-tomcat/temp
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: Start n-search-tomcat ,path = "{{ tomcat_path4 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path4 }}/bin/startup.sh"
+
+
+     - name: Sleep for 20s to start tomcats completely
+       command: sleep 20s       
+
+       #     - name: Start service apache2,if stopped
+       #service:
+       #  name: apache2
+       #  state: restarted

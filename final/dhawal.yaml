@@ -1,0 +1,13 @@
+---
+ - hosts: SearchServers
+   serial: 24
+   tasks:
+     - name: Transfer script to grep api keys from apache logs
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/final/copy-apache2-other-vhost.sh', dest: '/opt/scripts/' }
+
+     - name: Run script
+       command: "bash /opt/scripts/copy-apache2-other-vhost.sh &"

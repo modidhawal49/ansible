@@ -1,0 +1,79 @@
+---
+ - hosts: shopifyslave2
+   serial: 1
+   tasks:
+     - name: Create writer user for Read/Write
+       user:
+         name: writer
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/writer
+         
+     - name: Set environment variables - /home/writer/.bashrc
+       lineinfile:
+         dest: /home/writer/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/home/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/home/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+
+     - name: Source the bashrc file
+       shell: . /home/writer/.bashrc       
+
+     - name: Create symbolic link for writer user
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: /home/work, dest: /home/writer/work }
+         - { src: /home/apps, dest: /home/writer/apps }
+      
+     - name: create directory .ssh
+       file:
+         path: /home/writer/.ssh
+         state: directory
+         recurse: yes
+         owner: writer
+         group: writer
+         mode: '0700'
+
+     - name: Create file authorized_keys2
+       file:
+         path: /home/writer/.ssh/authorized_keys2
+         state: touch
+         owner: writer
+         group: writer
+         mode: '0644'
+
+     - name: Copy contents at different path
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/keys/authorized_keys2', dest: '/home/writer/.ssh/' }
+
+     - name: Permission for authorized_keys2
+       file:
+         path: /home/writer/.ssh/authorized_keys2
+         state: touch
+         owner: writer
+         group: writer
+         mode: '0644'           
+
+     - name: Grant user Writer read/write access to /home/apps and /home/work
+       acl:
+         path: /home/apps
+         entity: writer
+         etype: user
+         recursive: yes
+         default: yes
+         permissions: rwX
+         state: present

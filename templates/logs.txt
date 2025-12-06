@@ -1,0 +1,87 @@
+
+PLAY [IndexerServers] *************************************************************************************************************************************************************************************
+
+TASK [Gathering Facts] ************************************************************************************************************************************************************************************
+ok: [indexer25]
+ok: [indexer22]
+ok: [indexer19]
+ok: [indexer6]
+ok: [indexer12]
+ok: [indexer23]
+ok: [indexer4]
+ok: [indexer16]
+ok: [indexer2]
+ok: [indexer24]
+ok: [indexer8]
+ok: [indexer11]
+ok: [indexer9]
+ok: [indexer21]
+ok: [indexer26]
+ok: [indexer20]
+ok: [indexer1]
+ok: [indexer13]
+ok: [indexer3]
+ok: [indexer14]
+ok: [indexer5]
+ok: [indexer15]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer17]
+fatal: [indexer18]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 51.25.92.86 port 13752: Connection timed out\r\n", "unreachable": true}
+
+TASK [Example from an Ansible Playbook] *******************************************************************************************************************************************************************
+ok: [indexer19]
+ok: [indexer22]
+ok: [indexer25]
+ok: [indexer12]
+ok: [indexer6]
+ok: [indexer2]
+ok: [indexer16]
+ok: [indexer4]
+ok: [indexer23]
+ok: [indexer24]
+ok: [indexer11]
+ok: [indexer9]
+ok: [indexer21]
+ok: [indexer20]
+ok: [indexer26]
+ok: [indexer8]
+ok: [indexer13]
+ok: [indexer3]
+ok: [indexer15]
+ok: [indexer14]
+ok: [indexer7]
+ok: [indexer10]
+ok: [indexer1]
+ok: [indexer5]
+ok: [indexer17]
+	to retry, use: --limit @/opt/ansiblescripts_live/templates/ping.retry
+
+PLAY RECAP ************************************************************************************************************************************************************************************************
+indexer1                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer10                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer11                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer12                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer13                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer14                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer15                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer16                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer17                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer18                  : ok=0    changed=0    unreachable=1    failed=0   
+indexer19                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer2                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer20                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer21                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer22                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer23                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer24                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer25                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer26                  : ok=2    changed=0    unreachable=0    failed=0   
+indexer3                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer4                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer5                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer6                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer7                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer8                   : ok=2    changed=0    unreachable=0    failed=0   
+indexer9                   : ok=2    changed=0    unreachable=0    failed=0   
+

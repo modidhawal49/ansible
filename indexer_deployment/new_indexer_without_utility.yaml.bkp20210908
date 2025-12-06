@@ -1,0 +1,191 @@
+---
+ - hosts: Series1
+   serial: 1
+   vars:
+     tomcat_folder1: n-search-tomcat
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: klevu-search-tomcat-6081
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+     tomcat_folder3: klevu-search-tomcat-6082
+     tomcat_path3: "/home/apps/{{ tomcat_folder3 }}"
+     grep_string3: "/home/apps/{{ tomcat_folder3 }}"
+     tomcat_folder4: klevu-search-tomcat-6083
+     tomcat_path4: "/home/apps/{{ tomcat_folder4 }}"
+     grep_string4: "/home/apps/{{ tomcat_folder4 }}"
+
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_25
+         PATH: /home/work/jdk1.7.0_25/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+#     - name: Execute utilities files to add this fields in all stores
+#       lineinfile:
+#         path: /root/.bashrc
+#         line: alias j8='export JAVA_HOME=/home/work/jdk1.8.0_202 && export PATH=$JAVA_HOME/bin:$PATH && export CLASSPATH=.:$JAVA_HOME/lib'
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time       
+
+#     - name: Transfer java utility
+#       synchronize:
+#         src: "{{ item.source}}"
+#         dest: "{{ item.dest }}"
+#       with_items:
+#         - { source: '/opt/data/indexerDeployment/30082021/utility/', dest: '/home/apps/uploads/solr_utility/' }         
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/backup.{{ ansible_date_time.date }}
+         - /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6081
+         - /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6082
+         - /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6083
+
+     - name: Copy WEB-INF foler to the backup path for 6081
+       shell: 'cp -rf /home/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6081/'
+
+     - name: Copy WEB-INF foler to the backup path for 6082
+       shell: 'cp -rf /home/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6082/'
+
+     - name: Copy WEB-INF foler to the backup path for 6083
+       shell: 'cp -rf /home/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF /home/uploads/backup.{{ ansible_date_time.date }}/klevu-search-tomcat-6083/'
+
+     - name: Shutdown klevu-search-tomcat-6081 ,path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6081 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6081/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is klevu-search-tomcat-6081 is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6081/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown klevu-search-tomcat-6082 ,path = "{{ tomcat_path3 }}/bin/"
+       command: sh {{ tomcat_path3 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6082 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6082/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6082/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Shutdown klevu-search-tomcat-6083 ,path = "{{ tomcat_path4 }}/bin/"
+       command: sh {{ tomcat_path4 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-search-tomcat-6083 is running
+       shell: "ps aux | grep 'klevu-search-tomcat-6083/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'klevu-search-tomcat-6083/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Remove lib folder
+       shell: 'rm -rf /home/apps/klevu-search-tomcat-608*/klevu-webapps/n-search/WEB-INF/lib'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove *.class files
+       shell: 'find ~/apps/klevu-search-tomcat-608*/klevu-webapps/n-search/WEB-INF/classes/* -type f -name "*.class" -exec rm -rf {} \;'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Sleep for 5s
+       command: sleep 5s
+
+     - name: Transfer LIB directory
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/indexerDeployment/30082021/WEB-INF/lib/', dest: '/home/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/opt/data/indexerDeployment/30082021/WEB-INF/lib/', dest: '/home/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF/lib/' }
+         - { source: '/opt/data/indexerDeployment/30082021/WEB-INF/lib/', dest: '/home/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF/lib/' }
+
+     - name: Transfer *.class files
+       synchronize:
+          src: "/opt/data/indexerDeployment/30082021/WEB-INF/classes/"
+          dest: "/home/apps/klevu-search-tomcat-6081/klevu-webapps/n-search/WEB-INF/classes/"
+          rsync_opts:
+            - "--include=*.class"
+            - "--exclude=*.*"
+
+     - name: Transfer *.class files for 6082
+       synchronize:
+         src: "/opt/data/indexerDeployment/30082021/WEB-INF/classes/"
+         dest: "/home/apps/klevu-search-tomcat-6082/klevu-webapps/n-search/WEB-INF/classes/"
+         rsync_opts:
+           - "--include=*.class"
+           - "--exclude=*.*"
+
+     - name: Transfer *.class for files for 6083
+       synchronize:
+         src: "/opt/data/indexerDeployment/30082021/WEB-INF/classes/"
+         dest: "/home/apps/klevu-search-tomcat-6083/klevu-webapps/n-search/WEB-INF/classes/"
+         rsync_opts:
+           - "--include=*.class"
+           - "--exclude=*.*"
+
+     - name: Start klevu-search-tomcat-6081
+       command: "nohup {{ tomcat_path2 }}/bin/startup.sh"
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Start klevu-search-tomcat-6082
+       command: "nohup {{ tomcat_path3 }}/bin/startup.sh"
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       ignore_errors: yes
+       changed_when: false
+
+     - name: klevu-search-tomcat-6083
+       command: "nohup {{ tomcat_path4 }}/bin/startup.sh"
+       environment:
+         SOLR_HOME: /home/apps/solr-home       
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Sleep for 20s to start tomcats completely
+       command: sleep 20s       
+

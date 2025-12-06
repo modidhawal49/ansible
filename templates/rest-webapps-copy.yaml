@@ -1,0 +1,20 @@
+---
+ - hosts: RestCloud2
+   serial: 1
+   vars:
+     tomcat_folder: klevu-rest-tomcat-7281
+     tomcat_path: "/home/apps/{{ tomcat_folder }}"
+   environment:
+     JAVA_HOME: /root/work/jdk1.7.0_11
+
+   tasks:
+     - name: Transfer rest.war
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/rest.war', dest: '/root/apps/klevu-rest-tomcat-7181/klevu-webapps/' }
+         - { source: '/opt/data/dipen/rest.war', dest: '/root/apps/klevu-rest-tomcat-7481/klevu-webapps/' }
+         - { source: '/opt/data/dipen/rest.war', dest: '/root/apps/klevu-rest-tomcat-7581/klevu-webapps/' }
+         - { source: '/opt/data/dipen/rest.war', dest: '/root/apps/klevu-rest-tomcat-7681/klevu-webapps/' }
+

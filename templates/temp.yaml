@@ -1,0 +1,39 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+     - name: Transfer Package
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/all.yaml', dest: '/etc/process-exporter/' }
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: allow ports for search servers monitoring grafana
+       command: 'sed -i "s/9256,4380,5380/9256,4380,5380,9100/g" /root/firewall-28-01-2020.sh'
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false           
+
+     - name: Apply firewall-28-01-2020.sh
+       command: 'sh /root/firewall-28-01-2020.sh && service netfilter-persistent save'       
+
+     - name: restart process exporter
+       command: 'service process-exporter restart'       
+
+
+     - name: restart prometheus
+       command: 'service prometheus-node-exporter restart'       

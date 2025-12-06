@@ -1,0 +1,11 @@
+- hosts: localhost
+  gather_facts: no
+  tasks:
+
+- name: Generate diff
+  command: diff  /tmp/abc.txt  /tmp/def.txt
+  register: diff_result
+
+- name: Show diff result
+  debug:
+    var: diff_result          

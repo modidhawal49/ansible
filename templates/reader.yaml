@@ -1,0 +1,28 @@
+---
+ - hosts: fm2fail
+   serial: 1
+   tasks:
+     - name: Create reader user for Read/Write
+       user:
+         name: reader
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/reader
+         
+     - name: Set environment variables - /home/reader/.bashrc
+       lineinfile:
+         dest: /home/reader/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/home/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/home/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+
+     - name: Source the bashrc file
+       shell: . /home/reader/.bashrc       

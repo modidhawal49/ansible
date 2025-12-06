@@ -1,0 +1,41 @@
+ - hosts: "{{ target }}"
+   serial: 29 
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+        - /home/apps/uploads/{{ ansible_date_time.date }}
+
+     - name: Transfer reloadallsolrcores.sh Script
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/cs-deployment/20220607/reloadallsolrcores.sh', dest: '/home/apps/uploads/{{ ansible_date_time.date }}/' }
+
+     - name : Change directory to /home/apps/uploads/{{ ansible_date_time.date }}/ and executing the reloadallsolrcores.sh script
+       shell:
+         cmd: sh reloadallsolrcores.sh
+         chdir: /home/apps/uploads/{{ ansible_date_time.date }}
+       changed_when: false
+       ignore_errors: no

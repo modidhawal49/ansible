@@ -1,0 +1,25 @@
+ - hosts: IndexerServers
+   serial: 2
+   tasks:
+
+     - name: create Backup of script folder
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/script_backup/
+
+     - name: Compress directory scripts
+       archive:
+         path: /opt/scripts
+         dest: /home/script_backup/scripts.tar.bz2
+         format: bz2
+       ignore_errors: yes
+       changed_when: false           
+
+     - name: "Add rsync command in pull-datasync.sh"
+       lineinfile:
+         dest: "/opt/scripts/pull-datasync.sh"
+         insertafter: "^nice" 
+         line: "nice -n 20 /usr/bin/rsync -axvz --delete-after --modify-window=1 -e 'ssh -p13752 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no' root@syncintermediate.klevu.com:/root/apps/solr-home/phrases-storage/src-storage/learning-files /root/apps/solr-home/phrases-storage/src-storage/ >> $status"
+         state: present    

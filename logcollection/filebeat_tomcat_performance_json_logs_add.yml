@@ -1,0 +1,24 @@
+---
+ - hosts: {{ target }}
+   serial: 50
+   tasks:
+     - name: insert the lines
+       blockinfile:
+         dest: /home/ubuntu/filebeat.yml
+         insertafter: 'filebeat.inputs:'
+         block: |
+             - type: log
+               enabled: true
+               paths:
+                 - "/root/apps/cs-tomcat-4380/logs/performance-debug.log"
+                 - "/root/apps/cs-tomcat-5380/logs/performance-debug.log"
+               json.keys_under_root: true
+               json.message_key: log
+               encoding: utf-8
+               index: "search-tomcat-performance-logs-%{+yyyy.MM.dd}"
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - filebeat

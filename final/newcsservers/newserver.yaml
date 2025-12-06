@@ -1,0 +1,337 @@
+---
+ - hosts: "{{ target }}" 
+   serial: 4
+   tasks:
+     - name: Disable Password Authentication
+       lineinfile:
+             dest=/etc/ssh/sshd_config
+             regexp='^PasswordAuthentication'
+             line="PasswordAuthentication no"
+             state=present
+             backup=yes
+
+     - name: Create klevu user
+       user:
+         name: klevu
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/klevu
+
+     - name: Create agent user for support
+       user:
+         name: agent
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/agent
+
+     - name: Create readonly user
+       user:
+         name: readonly
+         state: present
+         shell: /bin/bash
+         system: no
+         createhome: yes
+         home: /home/readonly
+
+     - name: "Allow klevu user with sudo access"
+       lineinfile:
+         dest: "/etc/sudoers"
+         state: "present"
+         regexp: "^klevu"
+         insertafter: '^root    ALL=(ALL:ALL) ALL'
+         line: "klevu  ALL=NOPASSWD: /usr/bin/crontab -e"
+
+     - name: apt update
+       shell: "sudo apt update"    
+
+     - name: Install packages
+       apt: name={{item}} state=present
+       with_items:
+            - apache2
+            - libapache2-mod-jk
+            - gcc
+            - make
+            - fail2ban
+            - apache2-utils
+            - nagios-plugins
+            - nagios-nrpe-server
+            - htop
+            - iptables-persistent
+            - nfs-common
+            - nfs-kernel-server
+            - mailutils
+            - logrotate
+            - zip
+            - unzip
+            - acl  
+            - ntp
+            - net-tools  
+         
+     - name: enabled mod_rewrite
+       apache2_module:
+         state: present
+         name: rewrite
+         force: True
+
+     - name: enabled ssl
+       apache2_module:
+         state: present
+         name: ssl
+         force: True
+
+     - name: enabled headers
+       apache2_module:
+         state: present
+         name: headers
+         force: True
+
+     - name: enabled expires
+       apache2_module:
+         state: present
+         name: expires
+         force: True
+
+     - name: enabled log_forensic
+       apache2_module:
+         state: present
+         name: log_forensic
+         force: True
+
+     - name: enabled dump_io
+       apache2_module:
+         state: present
+         name: dump_io
+         force: True
+         identifier: dumpio_module
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps
+         - /home/work
+         - /var/www/cloud-search/logs
+         - /var/www/tomcat/logs  
+
+     - name: Create symbolic link for root, klevu and agent users
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: /home/apps, dest: /root/apps }
+         - { src: /home/work, dest: /root/work }
+         - { src: /home/work, dest: /home/klevu/work }
+         - { src: /home/apps, dest: /home/klevu/apps }
+         - { src: /home/work, dest: /home/agent/work }
+         - { src: /home/apps, dest: /home/agent/apps }           
+         - { src: /home/work, dest: /home/readonly/work }
+         - { src: /home/apps, dest: /home/readonly/apps }
+           #         - { src: /etc/apache2/mods-available/httpd-jk.conf, dest: /etc/apache2/mods-enabled/httpd-jk.conf }  
+
+     - name: Set some security parameters - limits.conf
+       lineinfile:
+         dest: /etc/security/limits.conf
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^root soft nofile', line: 'root soft nofile 65535' }
+         - { regexp: '^root hard nofile', line: 'root hard nofile 65535' }
+         - { regexp: '^klevu soft nofile', line: 'klevu soft nofile 65535' }
+         - { regexp: '^klevu hard nofile', line: 'klevu hard nofile 65535' }
+         - { regexp: '^klevu hard nproc', line: 'klevu hard nproc 65535' }
+         - { regexp: '^klevu soft nproc', line: 'klevu soft nproc 65535' }
+
+     - name: Set some security parameters - pam_limits.so
+       lineinfile:
+         dest: /etc/pam.d/common-session
+         regexp: "^session required"
+         line: "session required pam_limits.so"
+
+     - name: Set environment variables - /root/.bashrc
+       lineinfile:
+         dest: /root/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/root/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/root/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/root/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/root/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="jps -v"' }
+
+     - name: Source the bashrc file
+       shell: . /root/.bashrc
+
+     - name: Set environment variables - /home/agent/.bashrc
+       lineinfile:
+         dest: /home/agent/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/home/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/home/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+         - { regexp: '^cd /home', line: 'cd /home/work/sshlogin; ./ssh-login.sh;cd' }  
+
+     - name: Source the bashrc file
+       shell: . /home/agent/.bashrc
+
+     - name: Set environment variables - /home/readonly/.bashrc
+       lineinfile:
+         dest: /home/readonly/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.7.0_25' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:$JAVA_HOME/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/home/apps/solr-home' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }
+
+     - name: Set environment variables - /etc/environment
+       lineinfile:
+         dest: /etc/environment
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/root/work/jdk1.7.0_11' }
+         - { regexp: '^export PATH', line: 'export PATH=/root/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/root/work/jdk1.7.0_11/lib:' }
+         - { regexp: '^export SOLR_HOME', line: 'export SOLR_HOME=/root/apps/solr-home' }
+         - { regexp: '^export KLEVU_CS_URL', line: 'export KLEVU_CS_URL=http://localhost:8081/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="jps -v"' }
+
+     - name: Source the environment file
+       shell: . /etc/environment
+
+     - name: Set environment variables - /home/klevu/.bashrc
+       lineinfile:
+         dest: /home/klevu/.bashrc
+         regexp: "{{ item.regexp }}"
+         line: "{{ item.line }}"
+       with_items:
+         - { regexp: '^export JAVA_HOME', line: 'export JAVA_HOME=/home/work/jdk1.8.0_202/' }
+         - { regexp: '^export PATH', line: 'export PATH=$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' }
+         - { regexp: '^export CLASSPATH', line: 'export CLASSPATH=.:/home/work/jdk1.8.0_202/lib:' }
+         - { regexp: '^export SOLR_SEVEN_HOME', line: 'export SOLR_SEVEN_HOME=/home/apps/solr-home-7.5/' }
+         - { regexp: '^export KLEVU_SOLR_SEVEN_URL', line: 'export KLEVU_SOLR_SEVEN_URL=http://localhost:8984/solr' }
+         - { regexp: '^alias alltom', line: 'alias alltom="ps -eF | grep "java""' }           
+
+     - name: Source the bashrc file - klevu user
+       shell: . /home/klevu/.bashrc         
+
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2
+            - ssh
+            - ntp
+            - nagios-nrpe-server
+
+     - name: apache hold
+       command: 'apt-mark hold apache2'              
+
+     - name: Transfer process exporter and prometheus node exporter
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/process-exporter_0.7.10_linux_amd64.deb', dest: '/root/' }
+         - { source: '/opt/data/prometheus-node-exporter_0.18.1+ds-2_amd64.deb', dest: '/root/' }
+
+     - name: Install prometheus-node-exporter
+       command: 'dpkg -i /root/prometheus-node-exporter_0.18.1+ds-2_amd64.deb'
+
+     - name: Install process-exporter
+       command: 'dpkg -i /root/process-exporter_0.7.10_linux_amd64.deb'
+
+     - name: create directories for filebeat
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /opt/binaries
+         - /var/log/apache2/apache_old_logs  
+
+     - name: fire curl command to download filebeat
+       shell: 'cd /opt/binaries; curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.15.0-amd64.deb'
+
+     - name: fire dpkg command to install filebeat
+       shell: 'cd /opt/binaries; sudo dpkg -i filebeat-7.15.0-amd64.deb'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /etc/filebeat/filebeat.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: enable filebeat apache module
+       shell: 'filebeat modules enable apache'
+
+     - name: move old apache logs to the backup directory
+       shell: 'mv /var/log/apache2/other_vhosts_access.log.* /var/log/apache2/apache_old_logs/; mv /var/log/apache2/error.log.* /var/log/apache2/apache_old_logs/'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer filebeat files
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/logcollection/apache.yml', dest: '/etc/filebeat/modules.d/' }       
+         - { source: '/opt/ansiblescripts_live/logcollection/filebeat.yml', dest: '/etc/filebeat/' }       
+         - { source: '/opt/ansiblescripts_live/logcollection/pipeline.yml', dest: '/usr/share/filebeat/module/apache/access/ingest/' }       
+
+     - replace:
+         dest: /etc/filebeat/filebeat.yml
+         regexp: Series1
+         replace: '{{ ansible_hostname }}'
+         backup: yes
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /etc/filebeat/filebeat.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /etc/filebeat/modules.d/apache.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /usr/share/filebeat/module/apache/access/ingest/pipeline.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: filebeat enable apache module
+       shell: 'filebeat setup --pipelines -modules="apache"'
+
+     - name: enable filebeat from boot
+       shell: 'sudo systemctl enable filebeat'
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - filebeat       

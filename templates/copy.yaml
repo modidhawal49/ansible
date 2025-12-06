@@ -1,0 +1,43 @@
+---
+ - hosts: BigCommerce
+   serial: 1
+   tasks:
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/ssl
+
+     - name: Compress directory ssl
+       archive:
+         path:
+         - /etc/ssl/*
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/ssl/ssl.tar.gz
+         format: bz2
+       ignore_errors: yes
+       changed_when: false
+
+
+     - name: Transfer apache2 file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/ssl/klevu.com_17072020/STAR_klevu_com.crt', dest: '/etc/ssl/certs/' }
+         - { source: '/opt/ansiblescripts_live/ssl/klevu.com_17072020/klevu.key', dest: '/etc/ssl/private/' }
+         - { source: '/opt/ansiblescripts_live/ssl/klevu.com_17072020/STAR_klevu_com.ca-bundle', dest: '/etc/ssl/certs/' }
+
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2

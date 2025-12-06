@@ -1,0 +1,86 @@
+
+PLAY [indexer30] ***************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [indexer30]
+
+TASK [shell] *******************************************************************
+changed: [indexer30]
+
+TASK [debug] *******************************************************************
+ok: [indexer30] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo JAVA_HOME is $JAVA_HOME", 
+        "delta": "0:00:00.011441", 
+        "end": "2022-06-09 05:31:29.240126", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 05:31:29.228685", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "JAVA_HOME is /home/work/jdk1.8.0_202", 
+        "stdout_lines": [
+            "JAVA_HOME is /home/work/jdk1.8.0_202"
+        ]
+    }
+}
+
+TASK [shell] *******************************************************************
+changed: [indexer30]
+
+TASK [debug] *******************************************************************
+ok: [indexer30] => {
+    "shellout": {
+        "changed": true, 
+        "cmd": "echo SOLR_HOME is $SOLR_HOME", 
+        "delta": "0:00:00.010093", 
+        "end": "2022-06-09 05:31:30.412262", 
+        "failed": false, 
+        "rc": 0, 
+        "start": "2022-06-09 05:31:30.402169", 
+        "stderr": "", 
+        "stderr_lines": [], 
+        "stdout": "SOLR_HOME is /home/apps/solr-home", 
+        "stdout_lines": [
+            "SOLR_HOME is /home/apps/solr-home"
+        ]
+    }
+}
+
+TASK [Display the current timestamp in YYYY-MM-DD] *****************************
+ok: [indexer30] => {
+    "ansible_date_time": {
+        "date": "2022-06-09", 
+        "day": "09", 
+        "epoch": "1654752685", 
+        "hour": "05", 
+        "iso8601": "2022-06-09T05:31:25Z", 
+        "iso8601_basic": "20220609T053125295175", 
+        "iso8601_basic_short": "20220609T053125", 
+        "iso8601_micro": "2022-06-09T05:31:25.295257Z", 
+        "minute": "31", 
+        "month": "06", 
+        "second": "25", 
+        "time": "05:31:25", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Thursday", 
+        "weekday_number": "4", 
+        "weeknumber": "23", 
+        "year": "2022"
+    }
+}
+
+TASK [create directories] ******************************************************
+changed: [indexer30] => (item=/home/apps/uploads/2022-06-09/backup)
+
+TASK [Transfer Script] *********************************************************
+changed: [indexer30] => (item={u'dest': u'/home/apps/uploads/2022-06-09/', u'source': u'/opt/data/indexerDeployment/indexer30/scripts'})
+
+TASK [Change directory to /home/apps/uploads/2022-06-09/scripts/ and executing the script] ***
+ok: [indexer30]
+
+PLAY RECAP *********************************************************************
+indexer30                  : ok=9    changed=4    unreachable=0    failed=0   
+

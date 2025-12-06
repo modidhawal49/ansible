@@ -1,0 +1,38 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: allow ports for openvas
+       lineinfile:
+         dest: "/root/firewall-28-01-2020.sh"
+         insertbefore: 'prevent ddos'
+         line: '{{ item }}'
+       with_items:
+         - '### allow port for openvas'
+         - 'sudo iptables -A INPUT -s 151.80.58.51 -p tcp -m multiport --dports 9392 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A OUTPUT -d 151.80.58.51 -p tcp -m multiport --sports 9392 -m state --state ESTABLISHED -j ACCEPT'
+         - ''
+         - '# outgoing'
+         - 'sudo iptables -A OUTPUT -p tcp -m multiport --dports 9392 -m state --state NEW,ESTABLISHED -j ACCEPT'
+         - 'sudo iptables -A INPUT -p tcp -m multiport --sports 9392 -m state --state ESTABLISHED -j ACCEPT'
+         - ''
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Apply firewall-28-01-2020.sh
+       command: 'sh /root/firewall-28-01-2020.sh && service netfilter-persistent save'

@@ -1,0 +1,24 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: "Add key"
+       lineinfile:
+         dest: "/root/.ssh/authorized_keys2"
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDA0cn8SxcC9E5NkxUa32YZqFX7salTR5UnT7f9Sw+EUEFiL4/N82L35WSVIywyNMFndTgV2pj5nehM5s3opF8AgUvhP9fAqQOWXJlUubKG9BlANS+FDtM35jIuPJl2MOax1mDgTyHWQhIKIr8f4ACWRd/EgrUBLGSjYukxawyBUQih6BzU5b6mw2qOcFy6cTjUmzrszVxGVnvB+zE3KbubZPvO1uM+O/JWZMogd4eegom1DMuVv4llvlQYAmW19nM7qRVjSnpLUhEWJwEuKkHy7vLqBJ6pHJ4MX9Yj0VeA1IkwBtOmL3U7RMPeR2aufkSekOUD/PYJ/97vXZmc2c1IFSNa5IaOcwjwMPyk1tmQoPGVBXA/nPUZTF6Vnkpul0WEwq29Zn9nP3h+mXm5pUB6nKnu0ihxSCNce9d3vv4xoiG8A2VfVi/qOfinkkZOyL57DpWvRKvYsfmwFjZJQcPN5yjdQsuCyv3S3l4iTxt8UeOUyLQPbSnPso824Dxxhek= divya@divya-klevu"
+         state: present
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+

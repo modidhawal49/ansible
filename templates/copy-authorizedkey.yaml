@@ -1,0 +1,31 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /home/agent/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: Transfer authorized_keys2
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/authorized_keys2', dest: '/home/agent/.ssh/' }
+
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /home/agent/.ssh/authorized_keys2
+         owner: agent
+         group: agent
+         mode: '0644'           
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /home/agent/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false

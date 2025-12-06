@@ -1,0 +1,61 @@
+---
+ - hosts: DediServers
+   serial: 1
+   vars:
+     tomcat_folder1: cs-tomcat-5380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+
+   tasks:  
+
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_11
+         PATH: /home/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is cs-tomcat-5380 is still running
+       shell: kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Backup server.xml
+       shell: 'mv /root/apps/cs-tomcat-5380/conf/server.xml /root/apps/cs-tomcat-5380/conf/server.xml_backup'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer updated server.xml
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/apacherequest/5380/server.xml', dest: '/root/apps/cs-tomcat-5380/conf/server.xml' }
+
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: Restart service apache2,
+       service:
+         name: apache2
+         state: restarted       

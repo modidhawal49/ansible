@@ -1,0 +1,27 @@
+---
+ - hosts: uscs15
+   tasks:
+
+     
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /home/readonly/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: "Add key"
+       lineinfile:
+         dest: "/home/readonly/.ssh/authorized_keys2"
+         line: "{{ pubkey }}"
+         state: present
+
+     - name: set readonly user permission
+       shell: 'chown -Rf readonly:readonly /home/readonly/.ssh'
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /home/readonly/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false

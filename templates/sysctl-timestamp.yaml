@@ -1,0 +1,14 @@
+---
+ - hosts: indexer19
+   tasks:
+     - name: Replace "net.ipv4.tcp_timestamps = 1" to "net.ipv4.tcp_timestamps = 0"
+       replace: 
+         path: /etc/sysctl.conf
+         regexp: 'net.ipv4.tcp_timestamps = 1'
+         replace: 'net.ipv4.tcp_timestamps = 0'
+         backup: yes 
+
+     - name: Run sysctl -p command
+       shell: sysctl -p --system
+       become: yes
+       when: result.changed    

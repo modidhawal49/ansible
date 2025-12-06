@@ -1,0 +1,15 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: "Allow klevu user with sudo access to view cron jobs"
+       lineinfile:
+         dest: "/etc/sudoers"
+         state: "present"
+         regexp: "^klevu"
+         insertafter: '^root    ALL=(ALL:ALL) ALL'
+         line: "klevu  ALL=NOPASSWD: /usr/bin/crontab -e"
+
+  
+     - name: "Set permission to klevu user"
+       shell: 'chown klevu:klevu /home/klevu/.bashrc && cd /home; chown -Rf klevu:klevu apps work; setfacl -R -m u:klevu:rwx /opt/scripts; setfacl -dR -m u:klevu:rwx /opt/scripts'

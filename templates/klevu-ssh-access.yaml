@@ -1,0 +1,52 @@
+---
+ - hosts: "{{ target }}"
+
+   tasks:
+     - name: add keys file in sshd_configs
+       lineinfile:
+         dest: "/etc/ssh/sshd_config"
+         insertafter: "#AuthorizedKeysFile     .ssh/authorized_keys .ssh/authorized_keys2"
+         line: "AuthorizedKeysFile      .ssh/authorized_keys .ssh/authorized_keys2 .ssh/klevu_users_keys .ssh/klevu_devops_keys .ssh/klevu_server_keys"
+         state: present       
+
+     - name: Transfer ssh keys file for root user
+       copy:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+         owner: "{{ user_name }}"
+         group: "{{ user_name }}"
+         mode: '0644'         
+       with_items:
+         - { source: '/opt/ansiblescripts_live/templates/ssh/servers{{ user_path }}klevu_users_keys', dest: '{{ user_path }}.ssh/' }         
+         - { source: '/opt/ansiblescripts_live/templates/ssh/servers{{ user_path }}klevu_devops_keys', dest: '{{ user_path }}.ssh/' }         
+         - { source: '/opt/ansiblescripts_live/templates/ssh/servers{{ user_path }}klevu_server_keys', dest: '{{ user_path }}.ssh/' }         
+       when: user_name == "root"
+
+     - name: Transfer ssh keys file for klevu user
+       copy:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+         owner: "{{ user_name }}"
+         group: "{{ user_name }}"
+         mode: '0644'
+       with_items:
+         - { source: '/opt/ansiblescripts_live/templates/ssh/servers{{ user_path }}klevu_users_keys', dest: '{{ user_path }}.ssh/' }
+       when: user_name == "klevu"
+
+     - name: Transfer ssh keys file for agent user
+       copy:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+         owner: "{{ user_name }}"
+         group: "{{ user_name }}"
+         mode: '0644'
+       with_items:
+         - { source: '/opt/ansiblescripts_live/templates/ssh/servers{{ user_path }}agent_users_keys', dest: '{{ user_path }}.ssh/' }
+       when: user_name == "agent"
+
+     - name: Restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - ssh         

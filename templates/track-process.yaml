@@ -1,0 +1,30 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   vars:
+     tomcat_folder1: tomcat-feed-monitor
+     tomcat_path1: "/home/work/{{ tomcat_folder1 }}"
+     grep_string1: "/home/work/{{ tomcat_folder1 }}"
+
+   tasks:
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: Track on demand threads
+       shell: 'tail -n 10000 "{{ tomcat_path1 }}"/logs/catalina.out | grep "onDemand-/home/work/feed-monitor/resources/stores" | egrep -o "klevu-[0-9]+" | sort -u| wc -l'
+       register: thread_result
+       changed_when: false
+
+     - name: check thread result
+       shell: 'tail -n 10000 "{{ tomcat_path1 }}"/logs/catalina.out | grep "onDemand-/home/work/feed-monitor/resources/stores" | egrep -o "klevu-[0-9]+" | sort -u > /root/work/on-demand-threads-{{ansible_date_time.date}}-fm2.txt'
+       failed_when: thread_result.stdout|int > 20
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/test.{{ ansible_date_time.date }}
+         - /home/uploads/test.{{ ansible_date_time.date }}/tomcat-feed-monitor       
+

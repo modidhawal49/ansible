@@ -1,0 +1,72 @@
+---
+ - hosts: dev
+   serial: 1
+   vars:
+     tomcat_folder1: tomcat-feed-monitor
+     tomcat_path1: "/home/work/{{ tomcat_folder1 }}"
+     grep_string1: "/home/work/{{ tomcat_folder1 }}"
+
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_11
+         PATH: /home/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time       
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.date }}
+         - /home/uploads/backup.{{ ansible_date_time.date }}/tomcat-feed-monitor
+
+     - name: Copy feed-monitor folder to the backup path for tomcat-feed-monitor
+       shell: 'cp -rf /home/work/tomcat-feed-monitor/webapps/feed-monitor /home/uploads/backup.{{ ansible_date_time.date }}/tomcat-feed-monitor/'
+
+     - name: Copy feed-monitor.war to the backup path for tomcat-feed-monitor
+       shell: 'cp -rf /home/work/tomcat-feed-monitor/webapps/feed-monitor.war /home/uploads/backup.{{ ansible_date_time.date }}/tomcat-feed-monitor/'       
+
+     - name: Shutdown tomcat-feed-monitor ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if tomcat-feed-monitor is running
+       shell: "ps aux | grep 'tomcat-feed-monitor/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat-feed-monitor is still running
+       shell: kill $(ps aux | grep 'tomcat-feed-monitor/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove feed-monitor folder
+       shell: 'rm -rf /home/work/tomcat-feed-monitor/webapps/feed-monitor'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove feed-monitor.war folder
+       shell: 'rm -rf /home/work/tomcat-feed-monitor/webapps/feed-monitor.war'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer feed-monitor folder and feed-monitor.war file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/feedmonitor/feed-monitor.war', dest: '/home/work/tomcat-feed-monitor/webapps/' }
+
+     - name: Start tomcat-feed-monitor
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"

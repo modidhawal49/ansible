@@ -1,0 +1,84 @@
+---
+ - hosts: "{{ target }}"
+   serial: 3
+   tasks:
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /opt/binaries
+         - /var/log/apache2/apache_old_logs  
+
+     - name: fire curl command to download filebeat
+       shell: 'cd /opt/binaries; curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.15.0-amd64.deb'
+
+     - name: fire dpkg command to install filebeat
+       shell: 'cd /opt/binaries; sudo dpkg -i filebeat-7.15.0-amd64.deb'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /etc/filebeat/filebeat.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: enable filebeat apache module
+       shell: 'filebeat modules enable apache'
+
+     - name: move old apache logs to the backup directory
+       shell: 'mv /var/log/apache2/other_vhosts_access.log.* /var/log/apache2/apache_old_logs/; mv /var/log/apache2/error.log.* /var/log/apache2/apache_old_logs/'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer files
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/logcollection/apache.yml', dest: '/etc/filebeat/modules.d/' }       
+         - { source: '/opt/ansiblescripts_live/logcollection/filebeat.yml', dest: '/etc/filebeat/' }       
+         - { source: '/opt/ansiblescripts_live/logcollection/pipeline.yml', dest: '/usr/share/filebeat/module/apache/access/ingest/' }       
+
+     - replace:
+         dest: /etc/filebeat/filebeat.yml
+         regexp: Series1
+         replace: '{{ group_names[1] }}'
+         backup: yes
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /etc/filebeat/filebeat.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /etc/filebeat/modules.d/apache.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /usr/share/filebeat/module/apache/access/ingest/pipeline.yml
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: filebeat enable apache module
+       shell: 'filebeat setup --pipelines -modules="apache"'
+
+     - name: enable filebeat from boot
+       shell: 'sudo systemctl enable filebeat'
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - filebeat       
+     
+          

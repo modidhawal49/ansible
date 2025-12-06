@@ -1,0 +1,91 @@
+---
+ - hosts: "{{ target }}"
+   serial: 45 
+   vars:
+     tomcat_folder1: cs-tomcat-5380
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+
+   tasks:
+     - name: "Update worker properties 5380"
+       lineinfile:
+         dest: "/etc/libapache2-mod-jk/workers.properties"
+         insertafter: "^worker.csv22.max_packet_size=65536"
+         line: "worker.csv22.activation=disabled"
+         state: present
+
+     - name: Reload service apache2,
+       service:
+         name: apache2
+         state: reloaded
+
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+     - name: Shutdown cs-tomcat-5380 ,path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 2s
+       command: sleep 2s
+
+     - name: Check if cs-tomcat-5380 is running
+       shell: "ps aux | grep '{{ tomcat_folder1 }}/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       register: tomcat_result
+       changed_when: false
+
+     - name: debug the output of tomcat_result register
+       debug: var=tomcat_result 
+
+     - name: kill process is cs-tomcat-5380 is still running
+       shell: kill $(ps aux | grep '{{ tomcat_folder1 }}/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       when: tomcat_result.stdout != ""
+       changed_when: false
+
+     - name: Remove cs directory from cs-tomcat-5380
+       file: 
+         path: "{{ item }}"
+         state: absent
+       with_items: 
+        - "{{ tomcat_path1 }}/webapps/cs"
+       ignore_errors: yes
+       changed_when: false          
+
+     - name: Copy cs.war from backup directory
+       shell: 'cp -rf /home/apps/uploads/apiv2-backup/cs_{{ansible_date_time.date}}.war {{ tomcat_path1 }}/webapps/cs.war'
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Start cs-tomcat-5380 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+     - name: ==> sleep 60s
+       command: sleep 60s
+
+     - name: Curl query for test request
+       uri:
+         url: http://{{ ansible_host + ':5380' }}{{ testing_url }}
+         follow_redirects: none
+         method: GET
+         return_content: yes
+       register: result
+       until: result.status == 200
+       retries: 3
+       delay: 15
+       ignore_errors: yes
+       changed_when: false
+
+     - name: "remove worker.csv22.activation=disabled for 5380"
+       lineinfile:
+          dest: "/etc/libapache2-mod-jk/workers.properties"
+          regexp: "worker.csv22.activation=disabled"
+          state: absent
+          backup: yes
+
+     - name: Reload service apache2,
+       service:
+         name: apache2
+         state: reloaded

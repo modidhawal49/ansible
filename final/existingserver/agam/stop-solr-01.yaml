@@ -1,0 +1,14 @@
+---
+ - hosts: Series16
+   serial: 4
+   tasks:
+     - name: Copy stopSolrReplication.sh on search servers
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/home/apps/solr/search/stopReplications.sh', dest: '/opt/scripts/' }
+
+
+     - name: Execute the script
+       command: sh /opt/scripts/stopReplications.sh

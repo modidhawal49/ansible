@@ -1,0 +1,38 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /home/agent/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: "Add Anmol's key"
+       lineinfile:
+         dest: "/home/agent/.ssh/authorized_keys2"
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCSHVzXUSE1TbETQpIqOeXPnLkJzHrzgFLhBs1q17pTUDN/X6AXKB7VfvyySPm9v1WKP8mlciRus/tzO/U6FPnbGPSXIELiFNK0CZ8cZ1zWdhlWp8Y2RrA6Gc1NyWIMIg02aOqcrL2uXEpNVkOav5bWniY+MltG5JxZqLlreV+rbpzlST9bJkv+Lv92HEorMgKiueOZTALmUybkBFzU+oZXo27/XdjO/5LC6Fz2UlzFXogKisU2k5jv/8zZf/BNq2hqa35i2W9qwEjkOOMq2Uwssek4GrG+bU3+dQ9SESb9rRr5/Y/4CdQsJW7fctA/OpI5aadhPCRtqU2/Kr+r5eff82MXJ1vcGQBVgMRaiQUFlHpjpBRRAR14bSwSUwj4jkmQl+OGGQRDmAmBOcdwblJqSwTTTqkk63SAqD/I9LIw8GR7y9KE/wgAbQMKh2bd0lNgVjfP2CJzLDFREOGT2wd7rPZneRCcZV4Q5gyJgajSpvc5oZ3etMEwWrrGjWB3x9k= anmol@anmol-klevu"
+         state: present
+
+     - name: "Add Jeet's key"
+       lineinfile:
+         dest: "/home/agent/.ssh/authorized_keys2"
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDD7+LDh0J+v5t2mv9CnaOascarRahhPVCDPcTLQIulGq5Yl3WUOahTICdwb3/zmOQtNK2d1eLrbfK7BI/77MMJUCHQ9XBs+P+Gop4ybdqzA8zw49anNwJWIp9QtaXNo3YqXZRbuPvqMvyOmyjM6hCVEsenxQYj+h9LDPppU4YLloN8VcJ9UPgbn+4/5sdBDSDu1EgwoPQfTMVeYDe2aUJnyi3fhVw/jqujKHkGvoOhZmufuc42rNnqXbj62W8GDQ7zBo5urP+JNzmettmc829jKJ0jOKBES+nu1Dhi/q8GxFEPhW3cHLIzIPFU+VHuTfAOB840N9+tvHB67I3UQEMhjA6LW1nSYqalrZ82dKb02n7xn4NpVilXOrXnuU+5lYyoRvpnFjJoxtpY3gnhxLYW9BKAle1HfMSqvLbjPPtaIwIvg2afdF/nC1PZZwxZPMOJfW4MYdnrcy/6gJlN5SA5v/hJa+OIkYz3aSMBL6Qjg33KjpDVuYVWwSL2Iov7pRk= jeet@jeet-klevu"
+         state: present
+
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /home/agent/.ssh/authorized_keys2
+         owner: agent
+         group: agent
+         mode: '0644'
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /home/agent/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+

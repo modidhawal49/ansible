@@ -1,0 +1,8 @@
+---
+ - hosts: localhost
+
+   tasks:
+
+     - name: debug var
+       shell: echo dhawal
+       when: "{{ user_name }}" is 'root'

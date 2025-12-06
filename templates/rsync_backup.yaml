@@ -1,0 +1,29 @@
+---
+ - hosts: infra
+   serial: 1
+
+   tasks:
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}
+         - /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/klevu-search-tomcat-6081
+
+
+     - name: Backup klevu-search-tomcat-6081
+       synchronize:
+         src: /home/apps/klevu-search-tomcat-6081
+         dest: /home/uploads/backup.{{ ansible_date_time.iso8601_basic }}/klevu-search-tomcat-6081/
+         rsync_opts:
+            - "--exclude=logs"
+            - "--exclude=temp"
+            - "--exclude=downloads"
+       delegate_to: "{{ inventory_hostname }}"
+           

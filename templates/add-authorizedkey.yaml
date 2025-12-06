@@ -1,0 +1,51 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: "Add key"
+       lineinfile:
+         dest: "/root/.ssh/authorized_keys"
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCtZK3YDRYvUmtxE2C/oShb/kiS8YWD+QvninugAR5Oqk/65gd0cabogA6NMpDboVyLJ8eJUXaTy2VL51xfE1MVTJ5t3MUKD02LlInd61as93hzUeRAwejjXwPR6Hku85z0wuyZ2ZEYTc+bpD6Ayg6ej3ytfMN+Zy3vs5NNkA4Z293a/o1hlhSJIA8yxW5vgHPhy+Ja5BTsKtHTxT9qrP1O9RdH8+Y/iTQhegqY1Si30ioPi8lsaajBWjMrSXxchRTqs1Qd5i4OUEAlFHbiD+2U2Doyf5SHNgqvDofzh0vVIizptAKl01tMK3vZtu46I4ptFnTF69MA1gNVNNHH89CVu4QIhEHk7Dg1PinZCJJX4n5QbiSV6XMDCVgON7vUdSXxd2fnVOylBuEgvXGeG6iDi62CR/UDt5dEmvENJaisECt9hrL4TOjmGnAw86yCaYccDG965kgPmjJHOzChsr8sXrPYQd3DNNPqubSPvjdqiT6WdltFQZceX8nIdf1I/SJ4yxcYy77y4dSrZKnxMH6nKzuTM3LyWP3P2G10jS2cj/+xiWRn8Wh5thBDry/Dxy0eQOkEI19GJVc7oU4JiBGLx3QpVz7tcvzpaT09NRhXKZQJ+pqljYWn0hv4looI8OQLnwqw03Rr+bxFNokItD/Eol/L0soH16EBtM5Gh/+PQQ== pulkit.pancholi@klevu.com"
+         state: present
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove immutable from authorized_keys2.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys2
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: "Add key"
+       lineinfile:
+         dest: "/root/.ssh/authorized_keys2"
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCtZK3YDRYvUmtxE2C/oShb/kiS8YWD+QvninugAR5Oqk/65gd0cabogA6NMpDboVyLJ8eJUXaTy2VL51xfE1MVTJ5t3MUKD02LlInd61as93hzUeRAwejjXwPR6Hku85z0wuyZ2ZEYTc+bpD6Ayg6ej3ytfMN+Zy3vs5NNkA4Z293a/o1hlhSJIA8yxW5vgHPhy+Ja5BTsKtHTxT9qrP1O9RdH8+Y/iTQhegqY1Si30ioPi8lsaajBWjMrSXxchRTqs1Qd5i4OUEAlFHbiD+2U2Doyf5SHNgqvDofzh0vVIizptAKl01tMK3vZtu46I4ptFnTF69MA1gNVNNHH89CVu4QIhEHk7Dg1PinZCJJX4n5QbiSV6XMDCVgON7vUdSXxd2fnVOylBuEgvXGeG6iDi62CR/UDt5dEmvENJaisECt9hrL4TOjmGnAw86yCaYccDG965kgPmjJHOzChsr8sXrPYQd3DNNPqubSPvjdqiT6WdltFQZceX8nIdf1I/SJ4yxcYy77y4dSrZKnxMH6nKzuTM3LyWP3P2G10jS2cj/+xiWRn8Wh5thBDry/Dxy0eQOkEI19GJVc7oU4JiBGLx3QpVz7tcvzpaT09NRhXKZQJ+pqljYWn0hv4looI8OQLnwqw03Rr+bxFNokItD/Eol/L0soH16EBtM5Gh/+PQQ== pulkit.pancholi@klevu.com"
+         state: present
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Add immutable authorized_keys2.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false       

@@ -1,0 +1,46 @@
+---
+ - hosts: fm3
+   #   serial: 4
+   tasks:
+
+     - name: create directory sshlogin
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/work/sshlogin
+
+     - name: Transfer ssh login files
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/sshlogin/ssh-login.jar', dest: '/home/work/sshlogin/' }
+         - { source: '/opt/ansiblescripts_live/sshlogin/ssh-login.sh', dest: '/home/work/sshlogin/' }
+         - { source: '/opt/ansiblescripts_live/sshlogin/userData.csv', dest: '/home/work/sshlogin/' }
+         - { source: '/opt/ansiblescripts_live/sshlogin/users.log', dest: '/home/work/sshlogin/' }
+         - { source: '/opt/ansiblescripts_live/sshlogin/email.jar', dest: '/home/work/sshlogin/' }
+         - { source: '/opt/ansiblescripts_live/sshlogin/answer', dest: '/home/work/sshlogin/' }
+         - { source: '/opt/ansiblescripts_live/sshlogin/jdk1.8.0_271', dest: '/home/work/sshlogin/' }
+
+     - name: line insert in agent's .bashrc
+       lineinfile:
+         path: /home/agent/.bashrc
+         line: 'cd /home/work/sshlogin; ./ssh-login.sh;cd'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /home/work/sshlogin
+         owner: root
+         group: root
+         mode: '0755'
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /home/agent/.bashrc
+         owner: agent
+         group: agent
+         mode: '0644'
+
+     - name: set sshlogin folder permission
+       shell: 'setfacl -R -m u:agent:rwx /home/work/sshlogin; setfacl -dR -m u:agent:rwx /home/work/sshlogin'

@@ -1,0 +1,5482 @@
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs24c]
+ok: [eucs24]
+ok: [eucs20]
+ok: [uscs24b]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs24]
+ok: [eucs20c]
+ok: [eucs20]
+ok: [uscs20]
+ok: [uscs24]
+ok: [uscs20b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs20] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449163", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:12:43Z", 
+        "iso8601_basic": "20211109T091243406423", 
+        "iso8601_basic_short": "20211109T091243", 
+        "iso8601_micro": "2021-11-09T09:12:43.406557Z", 
+        "minute": "12", 
+        "month": "11", 
+        "second": "43", 
+        "time": "09:12:43", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs20] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449166", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:12:46Z", 
+        "iso8601_basic": "20211109T091246590865", 
+        "iso8601_basic_short": "20211109T091246", 
+        "iso8601_micro": "2021-11-09T09:12:46.590928Z", 
+        "minute": "12", 
+        "month": "11", 
+        "second": "46", 
+        "time": "09:12:46", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs20b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449169", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:12:49Z", 
+        "iso8601_basic": "20211109T091249081328", 
+        "iso8601_basic_short": "20211109T091249", 
+        "iso8601_micro": "2021-11-09T09:12:49.081449Z", 
+        "minute": "12", 
+        "month": "11", 
+        "second": "49", 
+        "time": "09:12:49", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs20c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449365", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:16:05Z", 
+        "iso8601_basic": "20211109T091605528036", 
+        "iso8601_basic_short": "20211109T091605", 
+        "iso8601_micro": "2021-11-09T09:16:05.528117Z", 
+        "minute": "16", 
+        "month": "11", 
+        "second": "05", 
+        "time": "09:16:05", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs24] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449163", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:12:43Z", 
+        "iso8601_basic": "20211109T091243567318", 
+        "iso8601_basic_short": "20211109T091243", 
+        "iso8601_micro": "2021-11-09T09:12:43.567446Z", 
+        "minute": "12", 
+        "month": "11", 
+        "second": "43", 
+        "time": "09:12:43", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs24] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449166", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:12:46Z", 
+        "iso8601_basic": "20211109T091246032892", 
+        "iso8601_basic_short": "20211109T091246", 
+        "iso8601_micro": "2021-11-09T09:12:46.032989Z", 
+        "minute": "12", 
+        "month": "11", 
+        "second": "46", 
+        "time": "09:12:46", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs20c]
+changed: [eucs24]
+changed: [eucs20]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs24]
+changed: [eucs20]
+changed: [eucs20c]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs20]
+changed: [eucs24]
+changed: [eucs20c]
+changed: [uscs20b]
+changed: [uscs20]
+changed: [uscs24]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs20]
+ok: [eucs20c]
+ok: [eucs24]
+ok: [uscs20]
+ok: [uscs20b]
+ok: [uscs24]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs24]
+changed: [eucs20]
+changed: [eucs20c]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs20]
+ok: [eucs24]
+ok: [eucs20c]
+ok: [uscs20]
+ok: [uscs20b]
+ok: [uscs24]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs20]
+ok: [eucs24]
+ok: [eucs20c]
+ok: [uscs20]
+ok: [uscs20b]
+ok: [uscs24]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs24] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs20c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs20] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs20b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs20] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs24] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs20c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs20] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs24] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs20] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs20b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs24] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs24]
+changed: [eucs20]
+changed: [eucs20c]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs20]
+changed: [eucs24]
+changed: [eucs20c]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs20c]
+ok: [eucs24]
+ok: [eucs20]
+ok: [uscs20]
+ok: [uscs20b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs24]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs20]
+changed: [eucs24]
+changed: [eucs20c]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs20c]
+changed: [eucs20]
+changed: [eucs24]
+changed: [uscs20]
+changed: [uscs20b]
+changed: [uscs24]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs24c]
+ok: [eucs21c]
+ok: [eucs21]
+ok: [uscs24b]
+ok: [uscs21]
+ok: [uscs21b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [uscs24b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449492", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:18:12Z", 
+        "iso8601_basic": "20211109T091812402344", 
+        "iso8601_basic_short": "20211109T091812", 
+        "iso8601_micro": "2021-11-09T09:18:12.402484Z", 
+        "minute": "18", 
+        "month": "11", 
+        "second": "12", 
+        "time": "09:18:12", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs24c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449198", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:13:18Z", 
+        "iso8601_basic": "20211109T091318937884", 
+        "iso8601_basic_short": "20211109T091318", 
+        "iso8601_micro": "2021-11-09T09:13:18.937955Z", 
+        "minute": "13", 
+        "month": "11", 
+        "second": "18", 
+        "time": "09:13:18", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs21] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449488", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:18:08Z", 
+        "iso8601_basic": "20211109T091808646247", 
+        "iso8601_basic_short": "20211109T091808", 
+        "iso8601_micro": "2021-11-09T09:18:08.646395Z", 
+        "minute": "18", 
+        "month": "11", 
+        "second": "08", 
+        "time": "09:18:08", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs21b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449382", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:16:22Z", 
+        "iso8601_basic": "20211109T091622443483", 
+        "iso8601_basic_short": "20211109T091622", 
+        "iso8601_micro": "2021-11-09T09:16:22.443570Z", 
+        "minute": "16", 
+        "month": "11", 
+        "second": "22", 
+        "time": "09:16:22", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs21] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449495", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:18:15Z", 
+        "iso8601_basic": "20211109T091815845171", 
+        "iso8601_basic_short": "20211109T091815", 
+        "iso8601_micro": "2021-11-09T09:18:15.845259Z", 
+        "minute": "18", 
+        "month": "11", 
+        "second": "15", 
+        "time": "09:18:15", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs21c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449494", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:18:14Z", 
+        "iso8601_basic": "20211109T091814832280", 
+        "iso8601_basic_short": "20211109T091814", 
+        "iso8601_micro": "2021-11-09T09:18:14.832354Z", 
+        "minute": "18", 
+        "month": "11", 
+        "second": "14", 
+        "time": "09:18:14", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs24c]
+changed: [eucs21]
+changed: [eucs21c]
+changed: [uscs24b]
+changed: [uscs21b]
+changed: [uscs21]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs24c]
+changed: [eucs21c]
+changed: [eucs21]
+changed: [uscs24b]
+changed: [uscs21]
+changed: [uscs21b]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs21]
+changed: [eucs24c]
+changed: [uscs24b]
+changed: [uscs21]
+changed: [uscs21b]
+changed: [eucs21c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs24c]
+ok: [eucs21]
+ok: [eucs21c]
+ok: [uscs24b]
+ok: [uscs21]
+ok: [uscs21b]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs21]
+changed: [eucs24c]
+changed: [uscs24b]
+changed: [uscs21b]
+changed: [uscs21]
+changed: [eucs21c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs21]
+ok: [eucs24c]
+ok: [eucs21c]
+ok: [uscs24b]
+ok: [uscs21b]
+ok: [uscs21]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs21]
+ok: [eucs24c]
+ok: [eucs21c]
+ok: [uscs24b]
+ok: [uscs21b]
+ok: [uscs21]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs21] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs24c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs21c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs24b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs21b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs21] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs24c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs21] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs24b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs21] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs21c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs21b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs21]
+changed: [eucs24c]
+changed: [eucs21c]
+changed: [uscs24b]
+changed: [uscs21b]
+changed: [uscs21]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs24c]
+changed: [eucs21]
+changed: [uscs24b]
+changed: [uscs21]
+changed: [uscs21b]
+changed: [eucs21c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs21]
+ok: [eucs24c]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs21]
+ok: [uscs21b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs24b]
+ok: [eucs21c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs21]
+changed: [eucs24c]
+changed: [eucs21c]
+changed: [uscs24b]
+changed: [uscs21]
+changed: [uscs21b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs24c]
+changed: [eucs21]
+changed: [eucs21c]
+changed: [uscs24b]
+changed: [uscs21b]
+changed: [uscs21]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs19c]
+ok: [eucs16c]
+ok: [uscs19b]
+ok: [uscs19]
+ok: [uscs19c]
+ok: [eucs19]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs19] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449808", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:23:28Z", 
+        "iso8601_basic": "20211109T092328875544", 
+        "iso8601_basic_short": "20211109T092328", 
+        "iso8601_micro": "2021-11-09T09:23:28.875628Z", 
+        "minute": "23", 
+        "month": "11", 
+        "second": "28", 
+        "time": "09:23:28", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs19] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449800", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:23:20Z", 
+        "iso8601_basic": "20211109T092320426675", 
+        "iso8601_basic_short": "20211109T092320", 
+        "iso8601_micro": "2021-11-09T09:23:20.426750Z", 
+        "minute": "23", 
+        "month": "11", 
+        "second": "20", 
+        "time": "09:23:20", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs19b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449800", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:23:20Z", 
+        "iso8601_basic": "20211109T092320175156", 
+        "iso8601_basic_short": "20211109T092320", 
+        "iso8601_micro": "2021-11-09T09:23:20.175286Z", 
+        "minute": "23", 
+        "month": "11", 
+        "second": "20", 
+        "time": "09:23:20", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs19c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449698", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:21:38Z", 
+        "iso8601_basic": "20211109T092138744231", 
+        "iso8601_basic_short": "20211109T092138", 
+        "iso8601_micro": "2021-11-09T09:21:38.744364Z", 
+        "minute": "21", 
+        "month": "11", 
+        "second": "38", 
+        "time": "09:21:38", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs19c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449794", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:23:14Z", 
+        "iso8601_basic": "20211109T092314562795", 
+        "iso8601_basic_short": "20211109T092314", 
+        "iso8601_micro": "2021-11-09T09:23:14.562917Z", 
+        "minute": "23", 
+        "month": "11", 
+        "second": "14", 
+        "time": "09:23:14", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs16c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636449767", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:22:47Z", 
+        "iso8601_basic": "20211109T092247197979", 
+        "iso8601_basic_short": "20211109T092247", 
+        "iso8601_micro": "2021-11-09T09:22:47.198113Z", 
+        "minute": "22", 
+        "month": "11", 
+        "second": "47", 
+        "time": "09:22:47", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [eucs16c]
+changed: [uscs19b]
+changed: [uscs19]
+changed: [uscs19c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs19c]
+changed: [eucs19]
+changed: [eucs16c]
+changed: [uscs19]
+changed: [uscs19b]
+changed: [uscs19c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [uscs19]
+changed: [uscs19b]
+changed: [uscs19c]
+changed: [eucs16c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs19c]
+ok: [eucs16c]
+ok: [eucs19]
+ok: [uscs19b]
+ok: [uscs19]
+ok: [uscs19c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [uscs19b]
+changed: [uscs19]
+changed: [eucs16c]
+changed: [uscs19c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs19]
+ok: [eucs19c]
+ok: [eucs16c]
+ok: [uscs19]
+ok: [uscs19b]
+ok: [uscs19c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs19]
+ok: [eucs19c]
+ok: [eucs16c]
+ok: [uscs19]
+ok: [uscs19b]
+fatal: [uscs19c]: FAILED! => {"changed": false, "cmd": "kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')", "delta": "0:00:00.079753", "end": "2021-11-09 09:24:21.305934", "msg": "non-zero return code", "rc": 2, "start": "2021-11-09 09:24:21.226181", "stderr": "/bin/sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or\nkill -l [exitstatus]", "stderr_lines": ["/bin/sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or", "kill -l [exitstatus]"], "stdout": "", "stdout_lines": []}
+...ignoring
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs19] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs19c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs16c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs19b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs19] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs19c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs19c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs19] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs19] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs16c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs19c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs19b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [eucs16c]
+changed: [uscs19b]
+changed: [uscs19]
+changed: [uscs19c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [uscs19b]
+changed: [uscs19]
+changed: [uscs19c]
+changed: [eucs16c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs19c]
+ok: [eucs19]
+ok: [uscs19]
+ok: [uscs19b]
+ok: [uscs19c]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs16c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [eucs16c]
+changed: [uscs19]
+changed: [uscs19b]
+changed: [uscs19c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs19]
+changed: [eucs19c]
+changed: [eucs16c]
+changed: [uscs19b]
+changed: [uscs19]
+changed: [uscs19c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs16]
+ok: [uscs16c]
+ok: [uscs16]
+ok: [uscs16b]
+ok: [eucs28c]
+ok: [eucs28]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs16] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450074", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:27:54Z", 
+        "iso8601_basic": "20211109T092754264832", 
+        "iso8601_basic_short": "20211109T092754", 
+        "iso8601_micro": "2021-11-09T09:27:54.264965Z", 
+        "minute": "27", 
+        "month": "11", 
+        "second": "54", 
+        "time": "09:27:54", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs16] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450077", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:27:57Z", 
+        "iso8601_basic": "20211109T092757519343", 
+        "iso8601_basic_short": "20211109T092757", 
+        "iso8601_micro": "2021-11-09T09:27:57.519456Z", 
+        "minute": "27", 
+        "month": "11", 
+        "second": "57", 
+        "time": "09:27:57", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs16b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450044", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:27:24Z", 
+        "iso8601_basic": "20211109T092724729359", 
+        "iso8601_basic_short": "20211109T092724", 
+        "iso8601_micro": "2021-11-09T09:27:24.729472Z", 
+        "minute": "27", 
+        "month": "11", 
+        "second": "24", 
+        "time": "09:27:24", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs16c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450042", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:27:22Z", 
+        "iso8601_basic": "20211109T092722922493", 
+        "iso8601_basic_short": "20211109T092722", 
+        "iso8601_micro": "2021-11-09T09:27:22.922581Z", 
+        "minute": "27", 
+        "month": "11", 
+        "second": "22", 
+        "time": "09:27:22", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs28] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450079", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:27:59Z", 
+        "iso8601_basic": "20211109T092759269635", 
+        "iso8601_basic_short": "20211109T092759", 
+        "iso8601_micro": "2021-11-09T09:27:59.269763Z", 
+        "minute": "27", 
+        "month": "11", 
+        "second": "59", 
+        "time": "09:27:59", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs28c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450085", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:28:05Z", 
+        "iso8601_basic": "20211109T092805482055", 
+        "iso8601_basic_short": "20211109T092805", 
+        "iso8601_micro": "2021-11-09T09:28:05.482192Z", 
+        "minute": "28", 
+        "month": "11", 
+        "second": "05", 
+        "time": "09:28:05", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [eucs28c]
+changed: [uscs16b]
+changed: [uscs16]
+changed: [uscs16c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [eucs28c]
+changed: [uscs16b]
+changed: [uscs16]
+changed: [uscs16c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [uscs16b]
+changed: [uscs16]
+changed: [uscs16c]
+changed: [eucs28c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs16]
+ok: [eucs28]
+ok: [eucs28c]
+ok: [uscs16c]
+ok: [uscs16b]
+ok: [uscs16]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs28]
+changed: [eucs16]
+changed: [uscs16]
+changed: [uscs16b]
+changed: [uscs16c]
+changed: [eucs28c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs16]
+ok: [eucs28]
+ok: [eucs28c]
+ok: [uscs16b]
+ok: [uscs16c]
+ok: [uscs16]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs16]
+ok: [eucs28]
+ok: [eucs28c]
+ok: [uscs16b]
+ok: [uscs16]
+ok: [uscs16c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs16] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs28] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs28c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs16b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs16] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs16c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs16] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs28] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs16c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs16] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs16b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs28c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [eucs28c]
+changed: [uscs16b]
+changed: [uscs16c]
+changed: [uscs16]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [uscs16b]
+changed: [uscs16]
+changed: [uscs16c]
+changed: [eucs28c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [uscs16]
+ok: [uscs16b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs16]
+ok: [eucs28]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs16c]
+ok: [eucs28c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [eucs28c]
+changed: [uscs16b]
+changed: [uscs16]
+changed: [uscs16c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs16]
+changed: [eucs28]
+changed: [eucs28c]
+changed: [uscs16b]
+changed: [uscs16]
+changed: [uscs16c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [uscs28c]
+ok: [uscs28]
+ok: [uscs28b]
+ok: [eucs22]
+ok: [uscs22]
+ok: [uscs22b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [uscs28] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450392", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:33:12Z", 
+        "iso8601_basic": "20211109T093312988309", 
+        "iso8601_basic_short": "20211109T093312", 
+        "iso8601_micro": "2021-11-09T09:33:12.988382Z", 
+        "minute": "33", 
+        "month": "11", 
+        "second": "12", 
+        "time": "09:33:12", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs28b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450374", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:32:54Z", 
+        "iso8601_basic": "20211109T093254221954", 
+        "iso8601_basic_short": "20211109T093254", 
+        "iso8601_micro": "2021-11-09T09:32:54.222093Z", 
+        "minute": "32", 
+        "month": "11", 
+        "second": "54", 
+        "time": "09:32:54", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs22] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450350", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:32:30Z", 
+        "iso8601_basic": "20211109T093230785541", 
+        "iso8601_basic_short": "20211109T093230", 
+        "iso8601_micro": "2021-11-09T09:32:30.785674Z", 
+        "minute": "32", 
+        "month": "11", 
+        "second": "30", 
+        "time": "09:32:30", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs22] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450356", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:32:36Z", 
+        "iso8601_basic": "20211109T093236523289", 
+        "iso8601_basic_short": "20211109T093236", 
+        "iso8601_micro": "2021-11-09T09:32:36.523404Z", 
+        "minute": "32", 
+        "month": "11", 
+        "second": "36", 
+        "time": "09:32:36", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs28c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450344", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:32:24Z", 
+        "iso8601_basic": "20211109T093224961244", 
+        "iso8601_basic_short": "20211109T093224", 
+        "iso8601_micro": "2021-11-09T09:32:24.961318Z", 
+        "minute": "32", 
+        "month": "11", 
+        "second": "24", 
+        "time": "09:32:24", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs22b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450357", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:32:37Z", 
+        "iso8601_basic": "20211109T093237612911", 
+        "iso8601_basic_short": "20211109T093237", 
+        "iso8601_micro": "2021-11-09T09:32:37.613040Z", 
+        "minute": "32", 
+        "month": "11", 
+        "second": "37", 
+        "time": "09:32:37", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs28b]
+changed: [uscs28c]
+changed: [uscs22]
+changed: [uscs22b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs22]
+changed: [uscs28c]
+changed: [uscs28b]
+changed: [uscs28]
+changed: [uscs22]
+changed: [uscs22b]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs28c]
+changed: [uscs28b]
+changed: [uscs22]
+changed: [uscs22b]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs22]
+ok: [uscs28c]
+ok: [uscs28]
+ok: [uscs28b]
+ok: [uscs22]
+ok: [uscs22b]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs22]
+changed: [uscs28b]
+changed: [uscs28c]
+changed: [uscs22b]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs22]
+ok: [uscs28c]
+ok: [uscs28]
+ok: [uscs28b]
+ok: [uscs22]
+ok: [uscs22b]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs22]
+ok: [uscs28]
+ok: [uscs28b]
+ok: [uscs22]
+ok: [uscs28c]
+ok: [uscs22b]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs22] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs28] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs28b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs22] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs28c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs22b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs22] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs28c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs28b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs28] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs22] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs22b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs28b]
+changed: [uscs22]
+changed: [uscs28c]
+changed: [uscs22b]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs28c]
+changed: [uscs22]
+changed: [uscs28b]
+changed: [uscs22b]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs28c]
+ok: [uscs28b]
+ok: [eucs22]
+ok: [uscs28]
+ok: [uscs22]
+ok: [uscs22b]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs28c]
+changed: [uscs28b]
+changed: [uscs22]
+changed: [uscs22b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs22]
+changed: [uscs28]
+changed: [uscs28b]
+changed: [uscs28c]
+changed: [uscs22b]
+changed: [uscs22]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs26c]
+ok: [eucs22c]
+ok: [eucs26]
+ok: [eucs23]
+ok: [uscs26]
+ok: [uscs26b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs22c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450427", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:33:47Z", 
+        "iso8601_basic": "20211109T093347472349", 
+        "iso8601_basic_short": "20211109T093347", 
+        "iso8601_micro": "2021-11-09T09:33:47.472479Z", 
+        "minute": "33", 
+        "month": "11", 
+        "second": "47", 
+        "time": "09:33:47", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs26] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450655", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:37:35Z", 
+        "iso8601_basic": "20211109T093735190486", 
+        "iso8601_basic_short": "20211109T093735", 
+        "iso8601_micro": "2021-11-09T09:37:35.190562Z", 
+        "minute": "37", 
+        "month": "11", 
+        "second": "35", 
+        "time": "09:37:35", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs26c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450628", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:37:08Z", 
+        "iso8601_basic": "20211109T093708419056", 
+        "iso8601_basic_short": "20211109T093708", 
+        "iso8601_micro": "2021-11-09T09:37:08.419148Z", 
+        "minute": "37", 
+        "month": "11", 
+        "second": "08", 
+        "time": "09:37:08", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs26] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450661", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:37:41Z", 
+        "iso8601_basic": "20211109T093741388573", 
+        "iso8601_basic_short": "20211109T093741", 
+        "iso8601_micro": "2021-11-09T09:37:41.388658Z", 
+        "minute": "37", 
+        "month": "11", 
+        "second": "41", 
+        "time": "09:37:41", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs23] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450658", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:37:38Z", 
+        "iso8601_basic": "20211109T093738722077", 
+        "iso8601_basic_short": "20211109T093738", 
+        "iso8601_micro": "2021-11-09T09:37:38.722217Z", 
+        "minute": "37", 
+        "month": "11", 
+        "second": "38", 
+        "time": "09:37:38", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs26b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450661", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:37:41Z", 
+        "iso8601_basic": "20211109T093741567957", 
+        "iso8601_basic_short": "20211109T093741", 
+        "iso8601_micro": "2021-11-09T09:37:41.568045Z", 
+        "minute": "37", 
+        "month": "11", 
+        "second": "41", 
+        "time": "09:37:41", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs22c]
+changed: [eucs26c]
+changed: [eucs26]
+changed: [eucs23]
+changed: [uscs26]
+changed: [uscs26b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs22c]
+changed: [eucs26c]
+changed: [eucs26]
+changed: [eucs23]
+changed: [uscs26]
+changed: [uscs26b]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs26]
+changed: [eucs22c]
+changed: [eucs26c]
+changed: [uscs26]
+changed: [uscs26b]
+changed: [eucs23]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs22c]
+ok: [eucs26c]
+ok: [eucs26]
+ok: [eucs23]
+ok: [uscs26]
+ok: [uscs26b]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs26]
+changed: [eucs22c]
+changed: [eucs26c]
+changed: [uscs26b]
+changed: [eucs23]
+changed: [uscs26]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs26]
+ok: [eucs26c]
+ok: [eucs22c]
+ok: [eucs23]
+ok: [uscs26]
+ok: [uscs26b]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs22c]
+ok: [eucs26]
+ok: [eucs26c]
+ok: [eucs23]
+ok: [uscs26b]
+ok: [uscs26]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs22c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs26] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs26c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs23] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs26b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs26] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs22c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs26c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs23] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs26] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs26b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs26] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs22c]
+changed: [eucs26]
+changed: [eucs26c]
+changed: [eucs23]
+changed: [uscs26b]
+changed: [uscs26]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs26c]
+changed: [eucs26]
+changed: [eucs22c]
+changed: [uscs26b]
+changed: [uscs26]
+changed: [eucs23]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs26]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs26]
+ok: [uscs26b]
+ok: [eucs22c]
+ok: [eucs26c]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs23]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs22c]
+changed: [eucs26]
+changed: [eucs26c]
+changed: [eucs23]
+changed: [uscs26b]
+changed: [uscs26]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs22c]
+changed: [eucs26c]
+changed: [eucs26]
+changed: [eucs23]
+changed: [uscs26b]
+changed: [uscs26]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs18c]
+ok: [eucs23c1]
+ok: [eucs18]
+ok: [uscs18]
+ok: [uscs23]
+ok: [uscs23b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs23c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450665", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:37:45Z", 
+        "iso8601_basic": "20211109T093745665597", 
+        "iso8601_basic_short": "20211109T093745", 
+        "iso8601_micro": "2021-11-09T09:37:45.665662Z", 
+        "minute": "37", 
+        "month": "11", 
+        "second": "45", 
+        "time": "09:37:45", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs23] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450957", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:42:37Z", 
+        "iso8601_basic": "20211109T094237222785", 
+        "iso8601_basic_short": "20211109T094237", 
+        "iso8601_micro": "2021-11-09T09:42:37.222911Z", 
+        "minute": "42", 
+        "month": "11", 
+        "second": "37", 
+        "time": "09:42:37", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs18c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450894", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:41:34Z", 
+        "iso8601_basic": "20211109T094134581997", 
+        "iso8601_basic_short": "20211109T094134", 
+        "iso8601_micro": "2021-11-09T09:41:34.582126Z", 
+        "minute": "41", 
+        "month": "11", 
+        "second": "34", 
+        "time": "09:41:34", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs23b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450958", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:42:38Z", 
+        "iso8601_basic": "20211109T094238333734", 
+        "iso8601_basic_short": "20211109T094238", 
+        "iso8601_micro": "2021-11-09T09:42:38.333875Z", 
+        "minute": "42", 
+        "month": "11", 
+        "second": "38", 
+        "time": "09:42:38", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs18] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450949", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:42:29Z", 
+        "iso8601_basic": "20211109T094229452534", 
+        "iso8601_basic_short": "20211109T094229", 
+        "iso8601_micro": "2021-11-09T09:42:29.452660Z", 
+        "minute": "42", 
+        "month": "11", 
+        "second": "29", 
+        "time": "09:42:29", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs18] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636450873", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:41:13Z", 
+        "iso8601_basic": "20211109T094113490004", 
+        "iso8601_basic_short": "20211109T094113", 
+        "iso8601_micro": "2021-11-09T09:41:13.490150Z", 
+        "minute": "41", 
+        "month": "11", 
+        "second": "13", 
+        "time": "09:41:13", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs23c1]
+changed: [eucs18c]
+changed: [eucs18]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs23c1]
+changed: [eucs18]
+changed: [eucs18c]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs18]
+changed: [eucs23c1]
+changed: [eucs18c]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs23c1]
+ok: [eucs18]
+ok: [eucs18c]
+ok: [uscs23]
+ok: [uscs23b]
+ok: [uscs18]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs23c1]
+changed: [eucs18c]
+changed: [eucs18]
+changed: [uscs23b]
+changed: [uscs23]
+changed: [uscs18]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs18]
+ok: [eucs18c]
+ok: [eucs23c1]
+ok: [uscs23]
+ok: [uscs23b]
+ok: [uscs18]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs23c1]
+ok: [eucs18]
+ok: [eucs18c]
+ok: [uscs23]
+ok: [uscs23b]
+ok: [uscs18]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs23c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs18] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs18c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs23] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs23b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs18] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs23c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs18c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs18] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs23] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs23b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs18] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs23c1]
+changed: [eucs18]
+changed: [eucs18c]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs23c1]
+changed: [eucs18c]
+changed: [eucs18]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs18]
+ok: [eucs18c]
+ok: [uscs18]
+ok: [eucs23c1]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs23]
+ok: [uscs23b]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs23c1]
+changed: [eucs18c]
+changed: [eucs18]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs23c1]
+changed: [eucs18]
+changed: [eucs18c]
+changed: [uscs23]
+changed: [uscs23b]
+changed: [uscs18]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs25c1]
+ok: [uscs18c]
+ok: [uscs18b]
+ok: [eucs25]
+ok: [uscs25]
+ok: [uscs25b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [uscs18b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451253", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:47:33Z", 
+        "iso8601_basic": "20211109T094733084327", 
+        "iso8601_basic_short": "20211109T094733", 
+        "iso8601_micro": "2021-11-09T09:47:33.084441Z", 
+        "minute": "47", 
+        "month": "11", 
+        "second": "33", 
+        "time": "09:47:33", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs18c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451252", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:47:32Z", 
+        "iso8601_basic": "20211109T094732144739", 
+        "iso8601_basic_short": "20211109T094732", 
+        "iso8601_micro": "2021-11-09T09:47:32.144813Z", 
+        "minute": "47", 
+        "month": "11", 
+        "second": "32", 
+        "time": "09:47:32", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs25] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451266", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:47:46Z", 
+        "iso8601_basic": "20211109T094746464097", 
+        "iso8601_basic_short": "20211109T094746", 
+        "iso8601_micro": "2021-11-09T09:47:46.464241Z", 
+        "minute": "47", 
+        "month": "11", 
+        "second": "46", 
+        "time": "09:47:46", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs25c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451021", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:43:41Z", 
+        "iso8601_basic": "20211109T094341292722", 
+        "iso8601_basic_short": "20211109T094341", 
+        "iso8601_micro": "2021-11-09T09:43:41.292844Z", 
+        "minute": "43", 
+        "month": "11", 
+        "second": "41", 
+        "time": "09:43:41", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs25] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451271", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:47:51Z", 
+        "iso8601_basic": "20211109T094751537882", 
+        "iso8601_basic_short": "20211109T094751", 
+        "iso8601_micro": "2021-11-09T09:47:51.537984Z", 
+        "minute": "47", 
+        "month": "11", 
+        "second": "51", 
+        "time": "09:47:51", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs25b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451271", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:47:51Z", 
+        "iso8601_basic": "20211109T094751600640", 
+        "iso8601_basic_short": "20211109T094751", 
+        "iso8601_micro": "2021-11-09T09:47:51.600715Z", 
+        "minute": "47", 
+        "month": "11", 
+        "second": "51", 
+        "time": "09:47:51", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs25c1]
+changed: [eucs25]
+changed: [uscs18b]
+changed: [uscs18c]
+changed: [uscs25]
+changed: [uscs25b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs25c1]
+changed: [eucs25]
+changed: [uscs18c]
+changed: [uscs18b]
+changed: [uscs25]
+changed: [uscs25b]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs25c1]
+changed: [eucs25]
+changed: [uscs18b]
+changed: [uscs18c]
+changed: [uscs25]
+changed: [uscs25b]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs25c1]
+ok: [eucs25]
+ok: [uscs18c]
+ok: [uscs18b]
+ok: [uscs25]
+ok: [uscs25b]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs25]
+changed: [eucs25c1]
+changed: [uscs18b]
+changed: [uscs25]
+changed: [uscs18c]
+changed: [uscs25b]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs25]
+ok: [eucs25c1]
+ok: [uscs18b]
+ok: [uscs18c]
+ok: [uscs25]
+ok: [uscs25b]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs25]
+ok: [eucs25c1]
+ok: [uscs18b]
+ok: [uscs25]
+ok: [uscs18c]
+ok: [uscs25b]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs25] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs25c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs18b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs25] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs18c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs25b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs25c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs18c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs25] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs18b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs25] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs25b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs25]
+changed: [eucs25c1]
+changed: [uscs18b]
+changed: [uscs18c]
+changed: [uscs25]
+changed: [uscs25b]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs25c1]
+changed: [eucs25]
+changed: [uscs18b]
+changed: [uscs25]
+changed: [uscs18c]
+changed: [uscs25b]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [uscs18c]
+ok: [uscs18b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs25c1]
+ok: [eucs25]
+ok: [uscs25]
+ok: [uscs25b]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs25c1]
+changed: [eucs25]
+changed: [uscs25]
+changed: [uscs18b]
+changed: [uscs18c]
+changed: [uscs25b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs25]
+changed: [eucs25c1]
+changed: [uscs18b]
+changed: [uscs18c]
+changed: [uscs25]
+changed: [uscs25b]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs17c1]
+ok: [eucs17c]
+ok: [uscs17c]
+ok: [uscs17]
+ok: [uscs17b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs17c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451496", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:51:36Z", 
+        "iso8601_basic": "20211109T095136695277", 
+        "iso8601_basic_short": "20211109T095136", 
+        "iso8601_micro": "2021-11-09T09:51:36.695413Z", 
+        "minute": "51", 
+        "month": "11", 
+        "second": "36", 
+        "time": "09:51:36", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs17c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451326", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:48:46Z", 
+        "iso8601_basic": "20211109T094846282601", 
+        "iso8601_basic_short": "20211109T094846", 
+        "iso8601_micro": "2021-11-09T09:48:46.282660Z", 
+        "minute": "48", 
+        "month": "11", 
+        "second": "46", 
+        "time": "09:48:46", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs17] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451535", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:52:15Z", 
+        "iso8601_basic": "20211109T095215113539", 
+        "iso8601_basic_short": "20211109T095215", 
+        "iso8601_micro": "2021-11-09T09:52:15.113757Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "15", 
+        "time": "09:52:15", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs17c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451522", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:52:02Z", 
+        "iso8601_basic": "20211109T095202036220", 
+        "iso8601_basic_short": "20211109T095202", 
+        "iso8601_micro": "2021-11-09T09:52:02.036354Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "02", 
+        "time": "09:52:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs17b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636451535", 
+        "hour": "09", 
+        "iso8601": "2021-11-09T09:52:15Z", 
+        "iso8601_basic": "20211109T095215177742", 
+        "iso8601_basic_short": "20211109T095215", 
+        "iso8601_micro": "2021-11-09T09:52:15.177865Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "15", 
+        "time": "09:52:15", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs17c1]
+changed: [eucs17c]
+changed: [uscs17c]
+changed: [uscs17b]
+changed: [uscs17]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs17c1]
+changed: [eucs17c]
+changed: [uscs17b]
+changed: [uscs17]
+changed: [uscs17c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs17c]
+changed: [eucs17c1]
+changed: [uscs17c]
+changed: [uscs17b]
+changed: [uscs17]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs17c1]
+ok: [eucs17c]
+ok: [uscs17c]
+ok: [uscs17b]
+ok: [uscs17]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs17c1]
+changed: [eucs17c]
+changed: [uscs17b]
+changed: [uscs17]
+changed: [uscs17c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs17c1]
+ok: [eucs17c]
+ok: [uscs17c]
+ok: [uscs17]
+ok: [uscs17b]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs17c]
+ok: [eucs17c1]
+ok: [uscs17]
+ok: [uscs17b]
+ok: [uscs17c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs17c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs17c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs17c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs17] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs17b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs17c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs17c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs17c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs17b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs17] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs17c1]
+changed: [eucs17c]
+changed: [uscs17b]
+changed: [uscs17]
+changed: [uscs17c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs17c]
+changed: [eucs17c1]
+changed: [uscs17c]
+changed: [uscs17b]
+changed: [uscs17]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs17c1]
+ok: [eucs17c]
+ok: [uscs17b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs17c]
+ok: [uscs17]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs17c1]
+changed: [eucs17c]
+changed: [uscs17b]
+changed: [uscs17c]
+changed: [uscs17]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs17c]
+changed: [eucs17c1]
+changed: [uscs17c]
+changed: [uscs17b]
+changed: [uscs17]
+
+PLAY RECAP ***********************************************************************************************************************************
+eucs16                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs16c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs17c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs17c1                   : ok=16   changed=9    unreachable=0    failed=0   
+eucs18                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs18c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs19                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs19c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs20                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs20c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs21                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs21c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs22                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs22c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs23                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs23c1                   : ok=16   changed=9    unreachable=0    failed=0   
+eucs24                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs24c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs25                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs25c1                   : ok=16   changed=9    unreachable=0    failed=0   
+eucs26                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs26c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs28                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs28c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs16                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs16b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs16c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs17                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs17b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs17c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs18                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs18b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs18c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs19                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs19b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs19c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs20                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs20b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs21                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs21b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs22                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs22b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs23                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs23b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs24                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs24b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs25                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs25b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs26                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs26b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs28                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs28b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs28c                    : ok=16   changed=9    unreachable=0    failed=0   
+
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs3c]
+ok: [eucs13c]
+ok: [uscs3c]
+ok: [eucs13c1]
+ok: [eucs3]
+ok: [uscs13]
+ok: [uscs13b]
+ok: [uscs3b]
+ok: [uscs3]
+ok: [uscs13c]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs3] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454809", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:49Z", 
+        "iso8601_basic": "20211109T104649367068", 
+        "iso8601_basic_short": "20211109T104649", 
+        "iso8601_micro": "2021-11-09T10:46:49.367141Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "49", 
+        "time": "10:46:49", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs3] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454814", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:54Z", 
+        "iso8601_basic": "20211109T104654969022", 
+        "iso8601_basic_short": "20211109T104654", 
+        "iso8601_micro": "2021-11-09T10:46:54.969156Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "54", 
+        "time": "10:46:54", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs3b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454815", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:55Z", 
+        "iso8601_basic": "20211109T104655160799", 
+        "iso8601_basic_short": "20211109T104655", 
+        "iso8601_micro": "2021-11-09T10:46:55.160873Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "55", 
+        "time": "10:46:55", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs3c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454999", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:49:59Z", 
+        "iso8601_basic": "20211109T104959508502", 
+        "iso8601_basic_short": "20211109T104959", 
+        "iso8601_micro": "2021-11-09T10:49:59.508585Z", 
+        "minute": "49", 
+        "month": "11", 
+        "second": "59", 
+        "time": "10:49:59", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs3c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454802", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:42Z", 
+        "iso8601_basic": "20211109T104642453231", 
+        "iso8601_basic_short": "20211109T104642", 
+        "iso8601_micro": "2021-11-09T10:46:42.453292Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "42", 
+        "time": "10:46:42", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs13c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454690", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:44:50Z", 
+        "iso8601_basic": "20211109T104450763475", 
+        "iso8601_basic_short": "20211109T104450", 
+        "iso8601_micro": "2021-11-09T10:44:50.763544Z", 
+        "minute": "44", 
+        "month": "11", 
+        "second": "50", 
+        "time": "10:44:50", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs13c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454826", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:47:06Z", 
+        "iso8601_basic": "20211109T104706543347", 
+        "iso8601_basic_short": "20211109T104706", 
+        "iso8601_micro": "2021-11-09T10:47:06.543468Z", 
+        "minute": "47", 
+        "month": "11", 
+        "second": "06", 
+        "time": "10:47:06", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs13] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454813", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:53Z", 
+        "iso8601_basic": "20211109T104653437120", 
+        "iso8601_basic_short": "20211109T104653", 
+        "iso8601_micro": "2021-11-09T10:46:53.437239Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "53", 
+        "time": "10:46:53", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs13b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454814", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:54Z", 
+        "iso8601_basic": "20211109T104654228022", 
+        "iso8601_basic_short": "20211109T104654", 
+        "iso8601_micro": "2021-11-09T10:46:54.228154Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "54", 
+        "time": "10:46:54", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs13c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454798", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:38Z", 
+        "iso8601_basic": "20211109T104638880630", 
+        "iso8601_basic_short": "20211109T104638", 
+        "iso8601_micro": "2021-11-09T10:46:38.880702Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "38", 
+        "time": "10:46:38", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [eucs13c]
+changed: [eucs13c1]
+changed: [uscs3c]
+changed: [uscs3b]
+changed: [uscs3]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs3c]
+changed: [eucs13c]
+changed: [eucs3]
+changed: [eucs13c1]
+changed: [uscs3c]
+changed: [uscs3]
+changed: [uscs3b]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [uscs3]
+changed: [uscs3c]
+changed: [uscs3b]
+changed: [eucs13c]
+changed: [eucs13c1]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs3c]
+ok: [eucs3]
+ok: [eucs13c]
+ok: [eucs13c1]
+ok: [uscs3c]
+ok: [uscs3b]
+ok: [uscs3]
+ok: [uscs13]
+ok: [uscs13b]
+ok: [uscs13c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [uscs3]
+changed: [uscs3b]
+changed: [eucs13c]
+changed: [uscs3c]
+changed: [eucs13c1]
+changed: [uscs13b]
+changed: [uscs13]
+changed: [uscs13c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs3]
+ok: [eucs3c]
+ok: [eucs13c]
+ok: [eucs13c1]
+ok: [uscs3b]
+ok: [uscs3c]
+ok: [uscs3]
+ok: [uscs13]
+ok: [uscs13b]
+ok: [uscs13c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs3]
+ok: [eucs3c]
+ok: [eucs13c]
+ok: [eucs13c1]
+ok: [uscs3]
+ok: [uscs3c]
+ok: [uscs3b]
+ok: [uscs13b]
+ok: [uscs13]
+ok: [uscs13c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs3] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs3c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs13c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs13c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs3b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs3c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs3] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs13] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs13b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs13c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs3c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs3c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs3] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs3b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs3] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs13c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs13c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs13] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs13b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs13c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [eucs13c]
+changed: [eucs13c1]
+changed: [uscs3b]
+changed: [uscs3c]
+changed: [uscs3]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [uscs3b]
+changed: [uscs3]
+changed: [uscs3c]
+changed: [eucs13c1]
+changed: [eucs13c]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs3c]
+ok: [eucs3]
+ok: [uscs3c]
+ok: [uscs3b]
+ok: [uscs3]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs13c]
+ok: [eucs13c1]
+ok: [uscs13]
+ok: [uscs13b]
+ok: [uscs13c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [eucs13c]
+changed: [eucs13c1]
+changed: [uscs3c]
+changed: [uscs3]
+changed: [uscs3b]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs3]
+changed: [eucs3c]
+changed: [eucs13c]
+changed: [eucs13c1]
+changed: [uscs3]
+changed: [uscs3c]
+changed: [uscs3b]
+changed: [uscs13]
+changed: [uscs13b]
+changed: [uscs13c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs14c]
+ok: [eucs14]
+ok: [eucs15c]
+ok: [uscs14c]
+ok: [eucs15c1]
+ok: [uscs14b]
+ok: [uscs14]
+ok: [uscs15]
+ok: [uscs15b]
+ok: [uscs15c]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs14c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454772", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:46:12Z", 
+        "iso8601_basic": "20211109T104612347292", 
+        "iso8601_basic_short": "20211109T104612", 
+        "iso8601_micro": "2021-11-09T10:46:12.347366Z", 
+        "minute": "46", 
+        "month": "11", 
+        "second": "12", 
+        "time": "10:46:12", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs14] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455129", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:52:09Z", 
+        "iso8601_basic": "20211109T105209559314", 
+        "iso8601_basic_short": "20211109T105209", 
+        "iso8601_micro": "2021-11-09T10:52:09.559453Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "09", 
+        "time": "10:52:09", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs14] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455074", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:51:14Z", 
+        "iso8601_basic": "20211109T105114184134", 
+        "iso8601_basic_short": "20211109T105114", 
+        "iso8601_micro": "2021-11-09T10:51:14.184263Z", 
+        "minute": "51", 
+        "month": "11", 
+        "second": "14", 
+        "time": "10:51:14", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs14c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455138", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:52:18Z", 
+        "iso8601_basic": "20211109T105218910571", 
+        "iso8601_basic_short": "20211109T105218", 
+        "iso8601_micro": "2021-11-09T10:52:18.910691Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "18", 
+        "time": "10:52:18", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs14b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455132", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:52:12Z", 
+        "iso8601_basic": "20211109T105212641998", 
+        "iso8601_basic_short": "20211109T105212", 
+        "iso8601_micro": "2021-11-09T10:52:12.642120Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "12", 
+        "time": "10:52:12", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs15c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454990", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:49:50Z", 
+        "iso8601_basic": "20211109T104950671775", 
+        "iso8601_basic_short": "20211109T104950", 
+        "iso8601_micro": "2021-11-09T10:49:50.671849Z", 
+        "minute": "49", 
+        "month": "11", 
+        "second": "50", 
+        "time": "10:49:50", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs15c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636454949", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:49:09Z", 
+        "iso8601_basic": "20211109T104909656660", 
+        "iso8601_basic_short": "20211109T104909", 
+        "iso8601_micro": "2021-11-09T10:49:09.656771Z", 
+        "minute": "49", 
+        "month": "11", 
+        "second": "09", 
+        "time": "10:49:09", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs15] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455137", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:52:17Z", 
+        "iso8601_basic": "20211109T105217454330", 
+        "iso8601_basic_short": "20211109T105217", 
+        "iso8601_micro": "2021-11-09T10:52:17.454469Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "17", 
+        "time": "10:52:17", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs15c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455124", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:52:04Z", 
+        "iso8601_basic": "20211109T105204723294", 
+        "iso8601_basic_short": "20211109T105204", 
+        "iso8601_micro": "2021-11-09T10:52:04.723453Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "04", 
+        "time": "10:52:04", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs15b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455138", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:52:18Z", 
+        "iso8601_basic": "20211109T105218139429", 
+        "iso8601_basic_short": "20211109T105218", 
+        "iso8601_micro": "2021-11-09T10:52:18.139544Z", 
+        "minute": "52", 
+        "month": "11", 
+        "second": "18", 
+        "time": "10:52:18", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs14]
+changed: [eucs14c]
+changed: [eucs15c]
+changed: [eucs15c1]
+changed: [uscs14]
+changed: [uscs14b]
+changed: [uscs14c]
+changed: [uscs15]
+changed: [uscs15b]
+changed: [uscs15c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs14c]
+changed: [eucs14]
+changed: [eucs15c]
+changed: [eucs15c1]
+changed: [uscs14c]
+changed: [uscs14b]
+changed: [uscs14]
+changed: [uscs15]
+changed: [uscs15b]
+changed: [uscs15c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs14c]
+changed: [eucs14]
+changed: [uscs14]
+changed: [uscs14b]
+changed: [uscs14c]
+changed: [eucs15c]
+changed: [eucs15c1]
+changed: [uscs15]
+changed: [uscs15b]
+changed: [uscs15c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs14]
+ok: [eucs14c]
+ok: [eucs15c]
+ok: [eucs15c1]
+ok: [uscs14c]
+ok: [uscs14]
+ok: [uscs14b]
+ok: [uscs15]
+ok: [uscs15b]
+ok: [uscs15c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs14]
+changed: [eucs14c]
+changed: [uscs14]
+changed: [uscs14b]
+changed: [uscs14c]
+changed: [eucs15c1]
+changed: [eucs15c]
+changed: [uscs15]
+changed: [uscs15b]
+changed: [uscs15c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs14c]
+ok: [eucs14]
+ok: [eucs15c]
+ok: [eucs15c1]
+ok: [uscs14]
+ok: [uscs14b]
+ok: [uscs14c]
+ok: [uscs15]
+ok: [uscs15b]
+ok: [uscs15c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs14]
+ok: [eucs14c]
+ok: [eucs15c1]
+ok: [eucs15c]
+ok: [uscs14]
+ok: [uscs14c]
+ok: [uscs14b]
+ok: [uscs15]
+ok: [uscs15b]
+ok: [uscs15c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs14c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs14] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs15c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs15c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs14b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs14] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs14c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs15] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs15b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs15c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs14c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs14] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs14c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs14] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs14b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs15c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs15c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs15] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs15b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs15c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs14]
+changed: [eucs14c]
+changed: [eucs15c1]
+changed: [eucs15c]
+changed: [uscs14c]
+changed: [uscs14]
+changed: [uscs14b]
+changed: [uscs15b]
+changed: [uscs15]
+changed: [uscs15c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs14c]
+changed: [eucs14]
+changed: [uscs14]
+changed: [uscs14b]
+changed: [uscs14c]
+changed: [eucs15c]
+changed: [eucs15c1]
+changed: [uscs15]
+changed: [uscs15b]
+changed: [uscs15c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs14]
+ok: [eucs14c]
+ok: [uscs14]
+ok: [uscs14b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs14c]
+ok: [eucs15c1]
+ok: [uscs15b]
+ok: [uscs15]
+ok: [eucs15c]
+ok: [uscs15c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs14c]
+changed: [eucs14]
+changed: [eucs15c]
+changed: [eucs15c1]
+changed: [uscs14b]
+changed: [uscs14c]
+changed: [uscs14]
+changed: [uscs15]
+changed: [uscs15b]
+changed: [uscs15c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs14]
+changed: [eucs14c]
+changed: [eucs15c]
+changed: [eucs15c1]
+changed: [uscs14b]
+changed: [uscs14]
+changed: [uscs14c]
+changed: [uscs15b]
+changed: [uscs15]
+changed: [uscs15c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs11c]
+ok: [eucs11]
+ok: [eucs5c]
+ok: [eucs5c1]
+ok: [uscs11c]
+ok: [uscs11b]
+ok: [uscs11]
+ok: [uscs5c]
+ok: [uscs2]
+ok: [uscs5b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs11c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455851", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:04:11Z", 
+        "iso8601_basic": "20211109T110411285237", 
+        "iso8601_basic_short": "20211109T110411", 
+        "iso8601_micro": "2021-11-09T11:04:11.285314Z", 
+        "minute": "04", 
+        "month": "11", 
+        "second": "11", 
+        "time": "11:04:11", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs11] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455478", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:57:58Z", 
+        "iso8601_basic": "20211109T105758336540", 
+        "iso8601_basic_short": "20211109T105758", 
+        "iso8601_micro": "2021-11-09T10:57:58.336652Z", 
+        "minute": "57", 
+        "month": "11", 
+        "second": "58", 
+        "time": "10:57:58", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs11] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455481", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:58:01Z", 
+        "iso8601_basic": "20211109T105801633702", 
+        "iso8601_basic_short": "20211109T105801", 
+        "iso8601_micro": "2021-11-09T10:58:01.633816Z", 
+        "minute": "58", 
+        "month": "11", 
+        "second": "01", 
+        "time": "10:58:01", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs11b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455447", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:57:27Z", 
+        "iso8601_basic": "20211109T105727752359", 
+        "iso8601_basic_short": "20211109T105727", 
+        "iso8601_micro": "2021-11-09T10:57:27.752469Z", 
+        "minute": "57", 
+        "month": "11", 
+        "second": "27", 
+        "time": "10:57:27", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs11c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455482", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:58:02Z", 
+        "iso8601_basic": "20211109T105802230423", 
+        "iso8601_basic_short": "20211109T105802", 
+        "iso8601_micro": "2021-11-09T10:58:02.230558Z", 
+        "minute": "58", 
+        "month": "11", 
+        "second": "02", 
+        "time": "10:58:02", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs5c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455260", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:54:20Z", 
+        "iso8601_basic": "20211109T105420110462", 
+        "iso8601_basic_short": "20211109T105420", 
+        "iso8601_micro": "2021-11-09T10:54:20.110535Z", 
+        "minute": "54", 
+        "month": "11", 
+        "second": "20", 
+        "time": "10:54:20", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs5c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455090", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:51:30Z", 
+        "iso8601_basic": "20211109T105130699075", 
+        "iso8601_basic_short": "20211109T105130", 
+        "iso8601_micro": "2021-11-09T10:51:30.699157Z", 
+        "minute": "51", 
+        "month": "11", 
+        "second": "30", 
+        "time": "10:51:30", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs5b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455493", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:58:13Z", 
+        "iso8601_basic": "20211109T105813520921", 
+        "iso8601_basic_short": "20211109T105813", 
+        "iso8601_micro": "2021-11-09T10:58:13.521063Z", 
+        "minute": "58", 
+        "month": "11", 
+        "second": "13", 
+        "time": "10:58:13", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs5c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455446", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:57:26Z", 
+        "iso8601_basic": "20211109T105726466611", 
+        "iso8601_basic_short": "20211109T105726", 
+        "iso8601_micro": "2021-11-09T10:57:26.466710Z", 
+        "minute": "57", 
+        "month": "11", 
+        "second": "26", 
+        "time": "10:57:26", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs2] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455488", 
+        "hour": "10", 
+        "iso8601": "2021-11-09T10:58:08Z", 
+        "iso8601_basic": "20211109T105808200329", 
+        "iso8601_basic_short": "20211109T105808", 
+        "iso8601_micro": "2021-11-09T10:58:08.200455Z", 
+        "minute": "58", 
+        "month": "11", 
+        "second": "08", 
+        "time": "10:58:08", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs11c]
+changed: [eucs11]
+changed: [eucs5c]
+changed: [eucs5c1]
+changed: [uscs11c]
+changed: [uscs11b]
+changed: [uscs11]
+changed: [uscs5b]
+changed: [uscs5c]
+changed: [uscs2]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs11]
+changed: [eucs11c]
+changed: [eucs5c]
+changed: [eucs5c1]
+changed: [uscs11]
+changed: [uscs11b]
+changed: [uscs11c]
+changed: [uscs5b]
+changed: [uscs5c]
+changed: [uscs2]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs11]
+changed: [eucs11c]
+changed: [uscs11b]
+changed: [uscs11c]
+changed: [uscs11]
+changed: [eucs5c]
+changed: [eucs5c1]
+changed: [uscs5c]
+changed: [uscs5b]
+changed: [uscs2]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs11c]
+ok: [eucs11]
+ok: [eucs5c]
+ok: [eucs5c1]
+ok: [uscs11b]
+ok: [uscs11]
+ok: [uscs11c]
+ok: [uscs5b]
+ok: [uscs5c]
+ok: [uscs2]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs11c]
+changed: [eucs11]
+changed: [uscs11c]
+changed: [uscs11b]
+changed: [uscs11]
+changed: [eucs5c]
+changed: [eucs5c1]
+changed: [uscs5b]
+changed: [uscs5c]
+changed: [uscs2]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs11]
+ok: [eucs11c]
+ok: [eucs5c]
+ok: [eucs5c1]
+ok: [uscs11c]
+ok: [uscs11b]
+ok: [uscs11]
+ok: [uscs5b]
+ok: [uscs5c]
+ok: [uscs2]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs11c]
+ok: [eucs11]
+ok: [eucs5c]
+ok: [eucs5c1]
+ok: [uscs11c]
+ok: [uscs11b]
+ok: [uscs11]
+ok: [uscs5c]
+ok: [uscs5b]
+ok: [uscs2]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs11] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs11c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs5c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs5c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs11] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs11b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs11c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs5b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs5c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs2] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs11c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs11] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs11c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs11] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs11b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs5c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs5c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs5c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs5b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs2] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs11]
+changed: [eucs11c]
+changed: [eucs5c1]
+changed: [eucs5c]
+changed: [uscs11b]
+changed: [uscs11]
+changed: [uscs11c]
+changed: [uscs5b]
+changed: [uscs5c]
+changed: [uscs2]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs11c]
+changed: [eucs11]
+changed: [uscs11]
+changed: [uscs11c]
+changed: [uscs11b]
+changed: [eucs5c]
+changed: [eucs5c1]
+changed: [uscs5c]
+changed: [uscs5b]
+changed: [uscs2]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs11]
+ok: [eucs11c]
+ok: [uscs11c]
+ok: [uscs11]
+ok: [uscs11b]
+ok: [uscs2]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs5c]
+ok: [eucs5c1]
+ok: [uscs5c]
+ok: [uscs5b]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs11]
+changed: [eucs11c]
+changed: [eucs5c1]
+changed: [eucs5c]
+changed: [uscs11c]
+changed: [uscs11b]
+changed: [uscs11]
+changed: [uscs5b]
+changed: [uscs5c]
+changed: [uscs2]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs11]
+changed: [eucs11c]
+changed: [eucs5c]
+changed: [eucs5c1]
+changed: [uscs11b]
+changed: [uscs11]
+changed: [uscs11c]
+changed: [uscs5b]
+changed: [uscs5c]
+changed: [uscs2]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs2c]
+ok: [eucs4c]
+ok: [uscs2c]
+ok: [eucs2]
+ok: [uscs2b]
+ok: [eucs4]
+ok: [yamahacs]
+ok: [uscs4]
+ok: [uscs4c]
+ok: [uscs4b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [uscs2b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455835", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:55Z", 
+        "iso8601_basic": "20211109T110355099466", 
+        "iso8601_basic_short": "20211109T110355", 
+        "iso8601_micro": "2021-11-09T11:03:55.099563Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "55", 
+        "time": "11:03:55", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [yamahacs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455836", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:56Z", 
+        "iso8601_basic": "20211109T110356850262", 
+        "iso8601_basic_short": "20211109T110356", 
+        "iso8601_micro": "2021-11-09T11:03:56.850326Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "56", 
+        "time": "11:03:56", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs2c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455838", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:58Z", 
+        "iso8601_basic": "20211109T110358195294", 
+        "iso8601_basic_short": "20211109T110358", 
+        "iso8601_micro": "2021-11-09T11:03:58.195368Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "58", 
+        "time": "11:03:58", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs2] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455832", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:52Z", 
+        "iso8601_basic": "20211109T110352767642", 
+        "iso8601_basic_short": "20211109T110352", 
+        "iso8601_micro": "2021-11-09T11:03:52.767790Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "52", 
+        "time": "11:03:52", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs2c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455829", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:49Z", 
+        "iso8601_basic": "20211109T110349511569", 
+        "iso8601_basic_short": "20211109T110349", 
+        "iso8601_micro": "2021-11-09T11:03:49.511707Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "49", 
+        "time": "11:03:49", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs4c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456032", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:07:12Z", 
+        "iso8601_basic": "20211109T110712641615", 
+        "iso8601_basic_short": "20211109T110712", 
+        "iso8601_micro": "2021-11-09T11:07:12.641676Z", 
+        "minute": "07", 
+        "month": "11", 
+        "second": "12", 
+        "time": "11:07:12", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs4] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455835", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:55Z", 
+        "iso8601_basic": "20211109T110355575681", 
+        "iso8601_basic_short": "20211109T110355", 
+        "iso8601_micro": "2021-11-09T11:03:55.575802Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "55", 
+        "time": "11:03:55", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs4] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455843", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:04:03Z", 
+        "iso8601_basic": "20211109T110403276155", 
+        "iso8601_basic_short": "20211109T110403", 
+        "iso8601_micro": "2021-11-09T11:04:03.276231Z", 
+        "minute": "04", 
+        "month": "11", 
+        "second": "03", 
+        "time": "11:04:03", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs4b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455844", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:04:04Z", 
+        "iso8601_basic": "20211109T110404787475", 
+        "iso8601_basic_short": "20211109T110404", 
+        "iso8601_micro": "2021-11-09T11:04:04.787615Z", 
+        "minute": "04", 
+        "month": "11", 
+        "second": "04", 
+        "time": "11:04:04", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs4c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636455838", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:03:58Z", 
+        "iso8601_basic": "20211109T110358431283", 
+        "iso8601_basic_short": "20211109T110358", 
+        "iso8601_micro": "2021-11-09T11:03:58.431355Z", 
+        "minute": "03", 
+        "month": "11", 
+        "second": "58", 
+        "time": "11:03:58", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs2]
+changed: [eucs2c]
+changed: [eucs4]
+changed: [eucs4c]
+changed: [yamahacs]
+changed: [uscs2b]
+changed: [uscs2c]
+changed: [uscs4]
+changed: [uscs4b]
+changed: [uscs4c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs2c]
+changed: [eucs2]
+changed: [eucs4c]
+changed: [eucs4]
+changed: [uscs2c]
+changed: [yamahacs]
+changed: [uscs2b]
+changed: [uscs4]
+changed: [uscs4b]
+changed: [uscs4c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs2]
+changed: [eucs2c]
+changed: [yamahacs]
+changed: [uscs2b]
+changed: [uscs2c]
+changed: [eucs4]
+changed: [eucs4c]
+changed: [uscs4]
+changed: [uscs4b]
+changed: [uscs4c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs2c]
+ok: [eucs2]
+ok: [eucs4c]
+ok: [yamahacs]
+ok: [eucs4]
+ok: [uscs2c]
+ok: [uscs2b]
+ok: [uscs4]
+ok: [uscs4b]
+ok: [uscs4c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs2]
+changed: [eucs2c]
+changed: [uscs2b]
+changed: [yamahacs]
+changed: [uscs2c]
+changed: [eucs4]
+changed: [eucs4c]
+changed: [uscs4]
+changed: [uscs4b]
+changed: [uscs4c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs2]
+ok: [eucs2c]
+ok: [eucs4]
+ok: [eucs4c]
+ok: [uscs2b]
+ok: [yamahacs]
+ok: [uscs2c]
+ok: [uscs4b]
+ok: [uscs4]
+ok: [uscs4c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs2]
+ok: [eucs2c]
+ok: [eucs4]
+ok: [eucs4c]
+ok: [uscs2b]
+ok: [yamahacs]
+ok: [uscs2c]
+ok: [uscs4]
+ok: [uscs4b]
+ok: [uscs4c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs2] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs2c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs4c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs4] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [yamahacs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs2b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs2c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs4] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs4b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs4c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs2c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs2c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs2] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [yamahacs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs2b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs4c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs4] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs4] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs4b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs4c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs2]
+changed: [eucs2c]
+changed: [eucs4]
+changed: [eucs4c]
+changed: [uscs2b]
+changed: [yamahacs]
+changed: [uscs2c]
+changed: [uscs4]
+changed: [uscs4b]
+changed: [uscs4c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs2]
+changed: [eucs2c]
+changed: [uscs2b]
+changed: [yamahacs]
+changed: [uscs2c]
+changed: [eucs4c]
+changed: [eucs4]
+changed: [uscs4]
+changed: [uscs4b]
+changed: [uscs4c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs2c]
+ok: [eucs2]
+ok: [uscs2c]
+ok: [yamahacs]
+ok: [uscs2b]
+ok: [eucs4]
+ok: [eucs4c]
+ok: [uscs4]
+ok: [uscs4b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs4c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs2c]
+changed: [eucs2]
+changed: [eucs4c]
+changed: [eucs4]
+changed: [uscs2b]
+changed: [uscs2c]
+changed: [yamahacs]
+changed: [uscs4b]
+changed: [uscs4]
+changed: [uscs4c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs2]
+changed: [eucs2c]
+changed: [eucs4c]
+changed: [eucs4]
+changed: [uscs2b]
+changed: [yamahacs]
+changed: [uscs2c]
+changed: [uscs4b]
+changed: [uscs4]
+changed: [uscs4c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs10c]
+ok: [eucs10c1]
+ok: [eucs9c]
+ok: [uscs10c]
+ok: [eucs9]
+ok: [uscs10]
+ok: [uscs10b]
+ok: [uscs9c]
+ok: [uscs9b]
+ok: [uscs9]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs10c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456015", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:06:55Z", 
+        "iso8601_basic": "20211109T110655986384", 
+        "iso8601_basic_short": "20211109T110655", 
+        "iso8601_micro": "2021-11-09T11:06:55.986474Z", 
+        "minute": "06", 
+        "month": "11", 
+        "second": "55", 
+        "time": "11:06:55", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs10c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456206", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:10:06Z", 
+        "iso8601_basic": "20211109T111006244545", 
+        "iso8601_basic_short": "20211109T111006", 
+        "iso8601_micro": "2021-11-09T11:10:06.244665Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "06", 
+        "time": "11:10:06", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs10] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456180", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:09:40Z", 
+        "iso8601_basic": "20211109T110940504144", 
+        "iso8601_basic_short": "20211109T110940", 
+        "iso8601_micro": "2021-11-09T11:09:40.504215Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "40", 
+        "time": "11:09:40", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs10c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456165", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:09:25Z", 
+        "iso8601_basic": "20211109T110925423368", 
+        "iso8601_basic_short": "20211109T110925", 
+        "iso8601_micro": "2021-11-09T11:09:25.423453Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "25", 
+        "time": "11:09:25", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs10b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456180", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:09:40Z", 
+        "iso8601_basic": "20211109T110940793058", 
+        "iso8601_basic_short": "20211109T110940", 
+        "iso8601_micro": "2021-11-09T11:09:40.793149Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "40", 
+        "time": "11:09:40", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs9c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456243", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:10:43Z", 
+        "iso8601_basic": "20211109T111043863917", 
+        "iso8601_basic_short": "20211109T111043", 
+        "iso8601_micro": "2021-11-09T11:10:43.864030Z", 
+        "minute": "10", 
+        "month": "11", 
+        "second": "43", 
+        "time": "11:10:43", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs9] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456180", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:09:40Z", 
+        "iso8601_basic": "20211109T110940376861", 
+        "iso8601_basic_short": "20211109T110940", 
+        "iso8601_micro": "2021-11-09T11:09:40.377001Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "40", 
+        "time": "11:09:40", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs9] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456026", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:07:06Z", 
+        "iso8601_basic": "20211109T110706493577", 
+        "iso8601_basic_short": "20211109T110706", 
+        "iso8601_micro": "2021-11-09T11:07:06.493646Z", 
+        "minute": "07", 
+        "month": "11", 
+        "second": "06", 
+        "time": "11:07:06", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs9b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456191", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:09:51Z", 
+        "iso8601_basic": "20211109T110951920953", 
+        "iso8601_basic_short": "20211109T110951", 
+        "iso8601_micro": "2021-11-09T11:09:51.921017Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "51", 
+        "time": "11:09:51", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs9c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456171", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:09:31Z", 
+        "iso8601_basic": "20211109T110931064646", 
+        "iso8601_basic_short": "20211109T110931", 
+        "iso8601_micro": "2021-11-09T11:09:31.064719Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "31", 
+        "time": "11:09:31", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [eucs9c]
+changed: [eucs9]
+changed: [uscs10]
+changed: [uscs10c]
+changed: [uscs10b]
+changed: [uscs9]
+changed: [uscs9b]
+changed: [uscs9c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [eucs9]
+changed: [eucs9c]
+changed: [uscs10]
+changed: [uscs10b]
+changed: [uscs10c]
+changed: [uscs9]
+changed: [uscs9b]
+changed: [uscs9c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [uscs10]
+changed: [uscs10c]
+changed: [uscs10b]
+changed: [eucs9]
+changed: [eucs9c]
+changed: [uscs9]
+changed: [uscs9b]
+changed: [uscs9c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs10c1]
+ok: [eucs10c]
+ok: [eucs9]
+ok: [eucs9c]
+ok: [uscs10b]
+ok: [uscs10c]
+ok: [uscs10]
+ok: [uscs9b]
+ok: [uscs9]
+ok: [uscs9c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [uscs10]
+changed: [uscs10b]
+changed: [uscs10c]
+changed: [eucs9]
+changed: [eucs9c]
+changed: [uscs9]
+changed: [uscs9b]
+changed: [uscs9c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs10c]
+ok: [eucs10c1]
+ok: [eucs9]
+ok: [eucs9c]
+ok: [uscs10b]
+ok: [uscs10]
+ok: [uscs10c]
+ok: [uscs9b]
+ok: [uscs9]
+ok: [uscs9c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs10c1]
+ok: [eucs10c]
+ok: [eucs9]
+ok: [eucs9c]
+fatal: [uscs10]: FAILED! => {"changed": false, "cmd": "kill $(ps aux | grep 'cs-tomcat-5380/conf/logging.properties' | grep -v grep | awk '{print $2}')", "delta": "0:00:00.078846", "end": "2021-11-09 11:11:04.713185", "msg": "non-zero return code", "rc": 2, "start": "2021-11-09 11:11:04.634339", "stderr": "/bin/sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or\nkill -l [exitstatus]", "stderr_lines": ["/bin/sh: 1: kill: Usage: kill [-s sigspec | -signum | -sigspec] [pid | job]... or", "kill -l [exitstatus]"], "stdout": "", "stdout_lines": []}
+...ignoring
+ok: [uscs10c]
+ok: [uscs10b]
+ok: [uscs9]
+ok: [uscs9b]
+ok: [uscs9c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs10c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs10c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs9] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs9c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs10] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs10b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs10c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs9b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs9] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs9c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs10c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs10c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs10c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs10b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs10] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs9c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs9] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs9c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs9] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs9b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [eucs9]
+changed: [eucs9c]
+changed: [uscs10]
+changed: [uscs10b]
+changed: [uscs10c]
+changed: [uscs9]
+changed: [uscs9b]
+changed: [uscs9c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [uscs10]
+changed: [uscs10c]
+changed: [uscs10b]
+changed: [eucs9c]
+changed: [eucs9]
+changed: [uscs9c]
+changed: [uscs9b]
+changed: [uscs9]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs10c1]
+ok: [uscs10]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs10c]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs10c]
+ok: [uscs10b]
+ok: [eucs9c]
+ok: [eucs9]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs9]
+ok: [uscs9b]
+ok: [uscs9c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [eucs9c]
+changed: [eucs9]
+changed: [uscs10b]
+changed: [uscs10]
+changed: [uscs10c]
+changed: [uscs9]
+changed: [uscs9c]
+changed: [uscs9b]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs10c]
+changed: [eucs10c1]
+changed: [eucs9c]
+changed: [eucs9]
+changed: [uscs10b]
+changed: [uscs10c]
+changed: [uscs10]
+changed: [uscs9]
+changed: [uscs9b]
+changed: [uscs9c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs8c1]
+ok: [eucs8c]
+ok: [eucs6c]
+ok: [uscs8c]
+ok: [eucs6c1]
+ok: [uscs6]
+ok: [uscs6c]
+ok: [eucs8]
+ok: [uscs8b]
+ok: [uscs6b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs8c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456559", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:59Z", 
+        "iso8601_basic": "20211109T111559516915", 
+        "iso8601_basic_short": "20211109T111559", 
+        "iso8601_micro": "2021-11-09T11:15:59.516993Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "59", 
+        "time": "11:15:59", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs8c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456561", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:16:01Z", 
+        "iso8601_basic": "20211109T111601196305", 
+        "iso8601_basic_short": "20211109T111601", 
+        "iso8601_micro": "2021-11-09T11:16:01.196444Z", 
+        "minute": "16", 
+        "month": "11", 
+        "second": "01", 
+        "time": "11:16:01", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs8b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456537", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:37Z", 
+        "iso8601_basic": "20211109T111537221735", 
+        "iso8601_basic_short": "20211109T111537", 
+        "iso8601_micro": "2021-11-09T11:15:37.221807Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "37", 
+        "time": "11:15:37", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs8] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456533", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:33Z", 
+        "iso8601_basic": "20211109T111533810651", 
+        "iso8601_basic_short": "20211109T111533", 
+        "iso8601_micro": "2021-11-09T11:15:33.810773Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "33", 
+        "time": "11:15:33", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs8c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456509", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:09Z", 
+        "iso8601_basic": "20211109T111509833079", 
+        "iso8601_basic_short": "20211109T111509", 
+        "iso8601_micro": "2021-11-09T11:15:09.833210Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "09", 
+        "time": "11:15:09", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs6c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456681", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:18:01Z", 
+        "iso8601_basic": "20211109T111801828893", 
+        "iso8601_basic_short": "20211109T111801", 
+        "iso8601_micro": "2021-11-09T11:18:01.828967Z", 
+        "minute": "18", 
+        "month": "11", 
+        "second": "01", 
+        "time": "11:18:01", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs6] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456358", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:12:38Z", 
+        "iso8601_basic": "20211109T111238788982", 
+        "iso8601_basic_short": "20211109T111238", 
+        "iso8601_micro": "2021-11-09T11:12:38.789060Z", 
+        "minute": "12", 
+        "month": "11", 
+        "second": "38", 
+        "time": "11:12:38", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs6b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456540", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:40Z", 
+        "iso8601_basic": "20211109T111540061489", 
+        "iso8601_basic_short": "20211109T111540", 
+        "iso8601_micro": "2021-11-09T11:15:40.061574Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "40", 
+        "time": "11:15:40", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs6c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456303", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:11:43Z", 
+        "iso8601_basic": "20211109T111143848233", 
+        "iso8601_basic_short": "20211109T111143", 
+        "iso8601_micro": "2021-11-09T11:11:43.848340Z", 
+        "minute": "11", 
+        "month": "11", 
+        "second": "43", 
+        "time": "11:11:43", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs6c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456533", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:33Z", 
+        "iso8601_basic": "20211109T111533956609", 
+        "iso8601_basic_short": "20211109T111533", 
+        "iso8601_micro": "2021-11-09T11:15:33.956697Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "33", 
+        "time": "11:15:33", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs8c]
+changed: [eucs8c1]
+changed: [eucs8]
+changed: [eucs6c]
+changed: [eucs6c1]
+changed: [uscs8c]
+changed: [uscs8b]
+changed: [uscs6]
+changed: [uscs6b]
+changed: [uscs6c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs8c1]
+changed: [eucs8c]
+changed: [eucs8]
+changed: [eucs6c]
+changed: [eucs6c1]
+changed: [uscs8c]
+changed: [uscs8b]
+changed: [uscs6]
+changed: [uscs6b]
+changed: [uscs6c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs8c]
+changed: [eucs8c1]
+changed: [eucs8]
+changed: [uscs8c]
+changed: [uscs8b]
+changed: [eucs6c]
+changed: [uscs6]
+changed: [uscs6b]
+changed: [eucs6c1]
+changed: [uscs6c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs8c1]
+ok: [eucs8c]
+ok: [eucs8]
+ok: [eucs6c]
+ok: [uscs8c]
+ok: [eucs6c1]
+ok: [uscs8b]
+ok: [uscs6b]
+ok: [uscs6]
+ok: [uscs6c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs8]
+changed: [eucs8c]
+changed: [eucs8c1]
+changed: [uscs8b]
+changed: [uscs8c]
+changed: [eucs6c]
+changed: [uscs6]
+changed: [eucs6c1]
+changed: [uscs6b]
+changed: [uscs6c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs8]
+ok: [eucs8c]
+ok: [eucs8c1]
+ok: [eucs6c]
+ok: [eucs6c1]
+ok: [uscs8c]
+ok: [uscs8b]
+ok: [uscs6]
+ok: [uscs6b]
+ok: [uscs6c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs8]
+ok: [eucs8c1]
+ok: [eucs8c]
+ok: [eucs6c]
+ok: [eucs6c1]
+ok: [uscs8b]
+ok: [uscs8c]
+ok: [uscs6]
+ok: [uscs6b]
+ok: [uscs6c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs8c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs8] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs8c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs6c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs6c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs8b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs8c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs6] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs6b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs6c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs8c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs8c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs8] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs8c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs8b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs6c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs6c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs6] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs6b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs6c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs8]
+changed: [eucs8c]
+changed: [eucs8c1]
+changed: [eucs6c]
+changed: [eucs6c1]
+changed: [uscs8b]
+changed: [uscs8c]
+changed: [uscs6]
+changed: [uscs6b]
+changed: [uscs6c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs8c]
+changed: [eucs8c1]
+changed: [eucs8]
+changed: [uscs8c]
+changed: [uscs8b]
+changed: [eucs6c]
+changed: [eucs6c1]
+changed: [uscs6b]
+changed: [uscs6c]
+changed: [uscs6]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs8c]
+ok: [eucs8c1]
+ok: [eucs8]
+ok: [eucs6c]
+ok: [eucs6c1]
+ok: [uscs8c]
+ok: [uscs6]
+ok: [uscs8b]
+ok: [uscs6b]
+ok: [uscs6c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs8]
+changed: [eucs8c1]
+changed: [eucs8c]
+changed: [eucs6c]
+changed: [uscs8c]
+changed: [uscs8b]
+changed: [eucs6c1]
+changed: [uscs6b]
+changed: [uscs6]
+changed: [uscs6c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs8c1]
+changed: [eucs8c]
+changed: [eucs8]
+changed: [eucs6c]
+changed: [eucs6c1]
+changed: [uscs8c]
+changed: [uscs8b]
+changed: [uscs6b]
+changed: [uscs6]
+changed: [uscs6c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs7c]
+ok: [eucs1c]
+ok: [eucs1c1]
+ok: [uscs1c]
+ok: [uscs7c]
+ok: [eucs7]
+ok: [uscs]
+ok: [eucs12c]
+ok: [uscs7]
+ok: [uscs7b]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [uscs] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636459761", 
+        "hour": "07", 
+        "iso8601": "2021-11-09T12:09:21Z", 
+        "iso8601_basic": "20211109T070921820290", 
+        "iso8601_basic_short": "20211109T070921", 
+        "iso8601_micro": "2021-11-09T12:09:21.820357Z", 
+        "minute": "09", 
+        "month": "11", 
+        "second": "21", 
+        "time": "07:09:21", 
+        "tz": "EST", 
+        "tz_offset": "-0500", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs1c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456540", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:15:40Z", 
+        "iso8601_basic": "20211109T111540384780", 
+        "iso8601_basic_short": "20211109T111540", 
+        "iso8601_micro": "2021-11-09T11:15:40.384875Z", 
+        "minute": "15", 
+        "month": "11", 
+        "second": "40", 
+        "time": "11:15:40", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs1c1] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456948", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:22:28Z", 
+        "iso8601_basic": "20211109T112228504454", 
+        "iso8601_basic_short": "20211109T112228", 
+        "iso8601_micro": "2021-11-09T11:22:28.504507Z", 
+        "minute": "22", 
+        "month": "11", 
+        "second": "28", 
+        "time": "11:22:28", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs1c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456822", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:20:22Z", 
+        "iso8601_basic": "20211109T112022174973", 
+        "iso8601_basic_short": "20211109T112022", 
+        "iso8601_micro": "2021-11-09T11:20:22.175087Z", 
+        "minute": "20", 
+        "month": "11", 
+        "second": "22", 
+        "time": "11:20:22", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs7c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456583", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:16:23Z", 
+        "iso8601_basic": "20211109T111623790095", 
+        "iso8601_basic_short": "20211109T111623", 
+        "iso8601_micro": "2021-11-09T11:16:23.790183Z", 
+        "minute": "16", 
+        "month": "11", 
+        "second": "23", 
+        "time": "11:16:23", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs7] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456837", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:20:37Z", 
+        "iso8601_basic": "20211109T112037972425", 
+        "iso8601_basic_short": "20211109T112037", 
+        "iso8601_micro": "2021-11-09T11:20:37.972500Z", 
+        "minute": "20", 
+        "month": "11", 
+        "second": "37", 
+        "time": "11:20:37", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs7] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456835", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:20:35Z", 
+        "iso8601_basic": "20211109T112035283771", 
+        "iso8601_basic_short": "20211109T112035", 
+        "iso8601_micro": "2021-11-09T11:20:35.283889Z", 
+        "minute": "20", 
+        "month": "11", 
+        "second": "35", 
+        "time": "11:20:35", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs7c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456825", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:20:25Z", 
+        "iso8601_basic": "20211109T112025337007", 
+        "iso8601_basic_short": "20211109T112025", 
+        "iso8601_micro": "2021-11-09T11:20:25.337083Z", 
+        "minute": "20", 
+        "month": "11", 
+        "second": "25", 
+        "time": "11:20:25", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs7b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456838", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:20:38Z", 
+        "iso8601_basic": "20211109T112038230811", 
+        "iso8601_basic_short": "20211109T112038", 
+        "iso8601_micro": "2021-11-09T11:20:38.230950Z", 
+        "minute": "20", 
+        "month": "11", 
+        "second": "38", 
+        "time": "11:20:38", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [eucs12c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636456659", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:17:39Z", 
+        "iso8601_basic": "20211109T111739141282", 
+        "iso8601_basic_short": "20211109T111739", 
+        "iso8601_micro": "2021-11-09T11:17:39.141352Z", 
+        "minute": "17", 
+        "month": "11", 
+        "second": "39", 
+        "time": "11:17:39", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs1c]
+changed: [eucs1c1]
+changed: [eucs7c]
+changed: [eucs7]
+changed: [uscs1c]
+changed: [uscs]
+changed: [uscs7]
+changed: [eucs12c]
+changed: [uscs7b]
+changed: [uscs7c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs7c]
+changed: [eucs1c1]
+changed: [eucs1c]
+changed: [eucs7]
+changed: [uscs]
+changed: [uscs1c]
+changed: [eucs12c]
+changed: [uscs7]
+changed: [uscs7b]
+changed: [uscs7c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs1c1]
+changed: [eucs1c]
+changed: [eucs7c]
+changed: [uscs]
+changed: [uscs1c]
+changed: [eucs7]
+changed: [eucs12c]
+changed: [uscs7b]
+changed: [uscs7]
+changed: [uscs7c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs1c1]
+ok: [eucs7c]
+ok: [eucs1c]
+ok: [eucs7]
+ok: [uscs1c]
+ok: [uscs]
+ok: [eucs12c]
+ok: [uscs7]
+ok: [uscs7b]
+ok: [uscs7c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs1c]
+changed: [eucs1c1]
+changed: [eucs7c]
+changed: [uscs]
+changed: [uscs1c]
+changed: [eucs7]
+changed: [eucs12c]
+changed: [uscs7]
+changed: [uscs7b]
+changed: [uscs7c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs1c]
+ok: [eucs1c1]
+ok: [eucs7c]
+ok: [eucs7]
+ok: [uscs]
+ok: [uscs1c]
+ok: [eucs12c]
+ok: [uscs7]
+ok: [uscs7b]
+ok: [uscs7c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs1c1]
+ok: [eucs1c]
+ok: [eucs7c]
+ok: [eucs7]
+ok: [uscs]
+ok: [uscs1c]
+ok: [eucs12c]
+ok: [uscs7]
+ok: [uscs7b]
+ok: [uscs7c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs1c1] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs1c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs7c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs7] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs1c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [eucs12c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs7] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs7b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs7c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs1c1] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs1c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs7c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs1c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs12c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [eucs7] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs7c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs7] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs7b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs1c]
+changed: [eucs7c]
+changed: [eucs1c1]
+changed: [eucs7]
+changed: [uscs]
+changed: [uscs1c]
+changed: [eucs12c]
+changed: [uscs7]
+changed: [uscs7b]
+changed: [uscs7c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs1c1]
+changed: [eucs7c]
+changed: [eucs1c]
+changed: [uscs1c]
+changed: [uscs]
+changed: [eucs7]
+changed: [eucs12c]
+changed: [uscs7]
+changed: [uscs7b]
+changed: [uscs7c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs1c]
+ok: [eucs1c1]
+ok: [uscs]
+ok: [uscs1c]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs7c]
+ok: [eucs7]
+ok: [uscs7]
+ok: [uscs7b]
+ok: [uscs7c]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [eucs12c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs7c]
+changed: [eucs1c1]
+changed: [eucs1c]
+changed: [eucs7]
+changed: [uscs]
+changed: [uscs1c]
+changed: [uscs7]
+changed: [uscs7b]
+changed: [eucs12c]
+changed: [uscs7c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs1c]
+changed: [eucs1c1]
+changed: [eucs7c]
+changed: [eucs7]
+changed: [uscs]
+changed: [uscs1c]
+changed: [eucs12c]
+changed: [uscs7]
+changed: [uscs7b]
+changed: [uscs7c]
+
+PLAY [SearchServers] *************************************************************************************************************************
+
+TASK [Gathering Facts] ***********************************************************************************************************************
+ok: [eucs12]
+ok: [uscs12]
+ok: [uscs12b]
+ok: [uscs12c]
+
+TASK [Display the current timestamp in YYYY-MM-DD] *******************************************************************************************
+ok: [eucs12] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636457147", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:25:47Z", 
+        "iso8601_basic": "20211109T112547976654", 
+        "iso8601_basic_short": "20211109T112547", 
+        "iso8601_micro": "2021-11-09T11:25:47.976728Z", 
+        "minute": "25", 
+        "month": "11", 
+        "second": "47", 
+        "time": "11:25:47", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs12] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636457151", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:25:51Z", 
+        "iso8601_basic": "20211109T112551124344", 
+        "iso8601_basic_short": "20211109T112551", 
+        "iso8601_micro": "2021-11-09T11:25:51.124468Z", 
+        "minute": "25", 
+        "month": "11", 
+        "second": "51", 
+        "time": "11:25:51", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs12b] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636457151", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:25:51Z", 
+        "iso8601_basic": "20211109T112551424451", 
+        "iso8601_basic_short": "20211109T112551", 
+        "iso8601_micro": "2021-11-09T11:25:51.424572Z", 
+        "minute": "25", 
+        "month": "11", 
+        "second": "51", 
+        "time": "11:25:51", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+ok: [uscs12c] => {
+    "ansible_date_time": {
+        "date": "2021-11-09", 
+        "day": "09", 
+        "epoch": "1636457145", 
+        "hour": "11", 
+        "iso8601": "2021-11-09T11:25:45Z", 
+        "iso8601_basic": "20211109T112545662388", 
+        "iso8601_basic_short": "20211109T112545", 
+        "iso8601_micro": "2021-11-09T11:25:45.662513Z", 
+        "minute": "25", 
+        "month": "11", 
+        "second": "45", 
+        "time": "11:25:45", 
+        "tz": "UTC", 
+        "tz_offset": "+0000", 
+        "weekday": "Tuesday", 
+        "weekday_number": "2", 
+        "weeknumber": "45", 
+        "year": "2021"
+    }
+}
+
+TASK [Update worker properties 5380] *********************************************************************************************************
+changed: [eucs12]
+changed: [uscs12b]
+changed: [uscs12]
+changed: [uscs12c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs12]
+changed: [uscs12b]
+changed: [uscs12]
+changed: [uscs12c]
+
+TASK [==> sleep 10s] *************************************************************************************************************************
+changed: [eucs12]
+changed: [uscs12]
+changed: [uscs12b]
+changed: [uscs12c]
+
+TASK [Shutdown cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] **********************************************************************
+ok: [eucs12]
+ok: [uscs12]
+ok: [uscs12b]
+ok: [uscs12c]
+
+TASK [==> sleep 2s] **************************************************************************************************************************
+changed: [eucs12]
+changed: [uscs12]
+changed: [uscs12b]
+changed: [uscs12c]
+
+TASK [Check if cs-tomcat-5380 is running] ****************************************************************************************************
+ok: [eucs12]
+ok: [uscs12b]
+ok: [uscs12]
+ok: [uscs12c]
+
+TASK [kill process is cs-tomcat-5380 is still running] ***************************************************************************************
+ok: [eucs12]
+ok: [uscs12b]
+ok: [uscs12]
+ok: [uscs12c]
+
+TASK [Remove cs directory from cs-tomcat-5380] ***********************************************************************************************
+ok: [eucs12] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs12b] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs12] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+ok: [uscs12c] => (item=/home/apps/cs-tomcat-5380/webapps/cs)
+
+TASK [Transfer cs.war for apiv2 tomcats] *****************************************************************************************************
+changed: [eucs12] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs12] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs12b] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+changed: [uscs12c] => (item={u'dest': u'/root/apps/cs-tomcat-5380/webapps/', u'source': u'/opt/data/cs-deployment/cs.war'})
+
+TASK [Start cs-tomcat-5380 ,path = "/home/apps/cs-tomcat-5380/bin/"] *************************************************************************
+changed: [eucs12]
+changed: [uscs12]
+changed: [uscs12b]
+changed: [uscs12c]
+
+TASK [==> sleep 60s] *************************************************************************************************************************
+changed: [eucs12]
+changed: [uscs12]
+changed: [uscs12b]
+changed: [uscs12c]
+
+TASK [Curl query for test request] ***********************************************************************************************************
+ok: [eucs12]
+ok: [uscs12b]
+FAILED - RETRYING: Curl query for test request (3 retries left).
+FAILED - RETRYING: Curl query for test request (3 retries left).
+ok: [uscs12]
+ok: [uscs12c]
+
+TASK [remove worker.csv22.activation=disabled for 5380] **************************************************************************************
+changed: [eucs12]
+changed: [uscs12b]
+changed: [uscs12]
+changed: [uscs12c]
+
+TASK [Reload service apache2,] ***************************************************************************************************************
+changed: [eucs12]
+changed: [uscs12]
+changed: [uscs12b]
+changed: [uscs12c]
+
+PLAY RECAP ***********************************************************************************************************************************
+eucs10c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs10c1                   : ok=16   changed=9    unreachable=0    failed=0   
+eucs11                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs11c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs12                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs12c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs13c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs13c1                   : ok=16   changed=9    unreachable=0    failed=0   
+eucs14                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs14c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs15c                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs15c1                   : ok=16   changed=9    unreachable=0    failed=0   
+eucs1c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs1c1                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs2                      : ok=16   changed=9    unreachable=0    failed=0   
+eucs2c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs3                      : ok=16   changed=9    unreachable=0    failed=0   
+eucs3c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs4                      : ok=16   changed=9    unreachable=0    failed=0   
+eucs4c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs5c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs5c1                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs6c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs6c1                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs7                      : ok=16   changed=9    unreachable=0    failed=0   
+eucs7c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs8                      : ok=16   changed=9    unreachable=0    failed=0   
+eucs8c                     : ok=16   changed=9    unreachable=0    failed=0   
+eucs8c1                    : ok=16   changed=9    unreachable=0    failed=0   
+eucs9                      : ok=16   changed=9    unreachable=0    failed=0   
+eucs9c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs                       : ok=16   changed=9    unreachable=0    failed=0   
+uscs10                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs10b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs10c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs11                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs11b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs11c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs12                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs12b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs12c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs13                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs13b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs13c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs14                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs14b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs14c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs15                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs15b                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs15c                    : ok=16   changed=9    unreachable=0    failed=0   
+uscs1c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs2                      : ok=16   changed=9    unreachable=0    failed=0   
+uscs2b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs2c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs3                      : ok=16   changed=9    unreachable=0    failed=0   
+uscs3b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs3c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs4                      : ok=16   changed=9    unreachable=0    failed=0   
+uscs4b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs4c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs5b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs5c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs6                      : ok=16   changed=9    unreachable=0    failed=0   
+uscs6b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs6c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs7                      : ok=16   changed=9    unreachable=0    failed=0   
+uscs7b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs7c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs8b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs8c                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs9                      : ok=16   changed=9    unreachable=0    failed=0   
+uscs9b                     : ok=16   changed=9    unreachable=0    failed=0   
+uscs9c                     : ok=16   changed=9    unreachable=0    failed=0   
+yamahacs                   : ok=16   changed=9    unreachable=0    failed=0   
+

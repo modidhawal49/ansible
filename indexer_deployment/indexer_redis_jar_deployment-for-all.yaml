@@ -1,0 +1,175 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: check if old customer sh file exists
+       stat:
+         path: /opt/scripts/reload-suggestions-for-old-customers.sh
+       register: check_file_old
+
+     - name: Verifying if old customer sh file exists
+       debug:
+         msg: "A '/opt/scripts/reload-suggestions-for-old-customers.sh' file is missing"
+       when: not check_file_old.stat.exists
+       failed_when: not check_file_old.stat.exists
+
+     - name: check if new customer sh file exists
+       stat:
+         path: /opt/scripts/reload-suggestions-for-new-customers.sh
+       register: check_file_new
+
+     - name: Verifying if new customer sh file exists
+       debug:
+         msg: "A '/opt/scripts/reload-suggestions-for-new-customers.sh' file is missing"
+       when: not check_file_new.stat.exists
+       failed_when: not check_file_new.stat.exists
+
+     - name: check if specific customer sh file exists
+       stat:
+         path: /opt/scripts/reload-suggestions-for-specific-customers.sh
+       register: check_file_specific
+
+     - name: Verifying if specific customer sh file exists
+       debug:
+         msg: "A '/opt/scripts/reload-suggestions-for-specific-customers.sh' file is missing"
+       when: not check_file_specific.stat.exists
+       failed_when: not check_file_specific.stat.exists
+
+#    - name: "Searching for a String klevu-redis-1.1.9.jar in old customer sh file"
+#      lineinfile:
+#         path: /opt/scripts/reload-suggestions-for-old-customers.sh
+#         line: "klevu-redis-1.1.9.jar"
+#         state: present
+#       check_mode: yes
+#       register: presence
+#       failed_when: presence is changed
+
+#    - name: "Searching for a String klevu-redis-1.1.9.jar in new customer sh file"
+#      lineinfile:
+#        path: /opt/scripts/reload-suggestions-for-new-customers.sh
+#        line: "klevu-redis-1.1.9.jar"
+#        state: present
+#      check_mode: yes
+#      register: presence
+#      failed_when: presence is changed
+
+     - name: Searching for a String for the old customers
+       shell: "cat /opt/scripts/reload-suggestions-for-old-customers.sh"
+       register: presence_old
+
+     - name: Debuging is string present in the file for old customers
+       debug: msg="'klevu-redis-1.1.9.jar' is not exist in '/opt/scripts/reload-suggestions-for-old-customers.sh' file"
+       when: '"klevu-redis-1.1.9.jar" not in presence_old.stdout'
+       failed_when: '"klevu-redis-1.1.9.jar" not in presence_old.stdout'
+
+     - name: Searching for a String for new customers
+       shell: "cat /opt/scripts/reload-suggestions-for-new-customers.sh"
+       register: presence_new
+
+     - name: Debuging is string present in the file for new customers
+       debug: msg="'klevu-redis-1.1.9.jar' is not exist in '/opt/scripts/reload-suggestions-for-new-customers.sh' file"
+       when: '"klevu-redis-1.1.9.jar" not in presence_new.stdout'
+       failed_when: '"klevu-redis-1.1.9.jar" not in presence_new.stdout'
+
+     - name: Searching for a String for specific customers
+       shell: "cat /opt/scripts/reload-suggestions-for-specific-customers.sh"
+       register: presence_specific
+
+     - name: Debuging is string present in the file for specific customers
+       debug: msg="'klevu-redis-1.1.7.jar' is not exist in '/opt/scripts/reload-suggestions-for-specific-customers.sh' file"
+       when: '"klevu-redis-1.1.7.jar" not in presence_specific.stdout'
+       failed_when: '"klevu-redis-1.1.7.jar" not in presence_specific.stdout'	   
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time
+
+     - name: create backup directory
+       file:
+         path: "/home/apps/uploads/redis-jar-backup.{{ ansible_date_time.date }}"
+         state: directory
+
+     - name: Backing Old Redis Jar file
+       shell: 'cp /home/apps/files-for-solr-autosuggest/redisGenerateDictionary/klevu-redis-1.1.9.jar /home/apps/uploads/redis-jar-backup.{{ ansible_date_time.date }}/'
+
+     - name: Copy New Redis jar file
+       synchronize:
+         src: "/opt/data/indexerDeployment/10122021/klevu-redis-1.1.10.jar"
+         dest: "/home/apps/files-for-solr-autosuggest/redisGenerateDictionary/klevu-redis-1.1.10.jar"
+         rsync_opts:
+           - "--chown=klevu:klevu"
+           - "--chmod=664"
+
+     - name: Get old customers running processes
+       shell: "/bin/ps -ef | grep -v grep | grep -w '/opt/scripts/reload-suggestions-for-old-customers.sh' | awk '{print $2}'"
+       register: old_running_processes
+
+     - name: Kill old customers running processes
+       shell: "/bin/kill {{ item }}"
+       with_items: "{{ old_running_processes.stdout_lines }}"
+
+     - wait_for:
+         path: "/proc/{{ item }}/status"
+         state: absent
+       with_items: "{{ old_running_processes.stdout_lines }}"
+       ignore_errors: yes
+       register: old_killed_processes
+
+     - name: Force kill old customers stuck processes
+       shell: "/bin/kill -9 {{ item }}"
+       with_items: "{{ old_killed_processes.results | select('failed') | map(attribute='item') | list }}"
+
+     - name: Replace the Redis jar file version in old cutomers shell scripts
+       shell: sed -i 's/klevu-redis-1.1.9.jar/klevu-redis-1.1.10.jar/g' /opt/scripts/reload-suggestions-for-old-customers.sh
+
+     - name: Removing lock file for old customers processes if it has already exist
+       file:
+         path: /tmp/.build-suggestion-for-old-stores.lock
+         state: absent
+       when: old_running_processes.stdout != ""
+
+     - name: Starting Old customers process with new Redis jar if it was already running
+       shell: "/usr/bin/nohup /opt/scripts/reload-suggestions-for-old-customers.sh >/dev/null 2>&1 &"
+       when: old_running_processes.stdout != ""
+       register: new_process_status
+
+     - name: Grep new PID for the Old customer process
+       shell: "/bin/ps -ef | grep -v grep | grep -w '/opt/scripts/reload-suggestions-for-old-customers.sh' | awk '{print $2}'"
+       register: old_process_new_pid
+       when: new_process_status.changed == True
+
+     - name: Tell the Old customer process's new PID
+       debug:
+         msg: "Old customer process's New PID is {{ old_process_new_pid.stdout_lines }}"
+       when: new_process_status.changed == True
+
+     - name: Get new customers running processes
+       shell: "/bin/ps -ef | grep -v grep | grep -w '/opt/scripts/reload-suggestions-for-new-customers.sh' | awk '{print $2}'"
+       register: new_running_processes
+
+     - name: Kill new customers running processes
+       shell: "/bin/kill {{ item }}"
+       with_items: "{{ new_running_processes.stdout_lines }}"
+
+     - wait_for:
+         path: "/proc/{{ item }}/status"
+         state: absent
+       with_items: "{{ new_running_processes.stdout_lines }}"
+       ignore_errors: yes
+       register: new_killed_processes
+
+     - name: Force kill new customers stuck processes
+       shell: "/bin/kill -9 {{ item }}"
+       with_items: "{{ new_killed_processes.results | select('failed') | map(attribute='item') | list }}"
+
+     - name: Removing lock file for new customers processes if it has already exist       
+       file:
+         path: /tmp/.build-suggestion-for-new-stores.lock"
+         state: absent
+       when: new_running_processes.stdout != ""
+
+     - name: Replace the Redis jar file version in new cutomers shell scripts
+       shell: sed -i 's/klevu-redis-1.1.9.jar/klevu-redis-1.1.10.jar/g' /opt/scripts/reload-suggestions-for-new-customers.sh
+
+     - name: Replace the Redis jar file version in specific cutomers shell scripts
+       shell: sed -i 's/klevu-redis-1.1.7.jar/klevu-redis-1.1.10.jar/g' /opt/scripts/reload-suggestions-for-specific-customers.sh

@@ -1,0 +1,55 @@
+---
+ - hosts: "{{ target }}"
+   become: yes
+   become_user: klevu
+   vars:
+     solr_folder: "/home/apps/solr-7.5.0"
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Display the current timestamp in YYYY-MM-DD
+       debug:
+         var=ansible_date_time       
+
+     - name: create directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/klevu/apps/backup.{{ ansible_date_time.date }}
+         - /home/klevu/apps/backup.{{ ansible_date_time.date }}/solr-7.5
+
+     - name: Copy backup path for solr-7.5
+       shell: 'cp -rf /home/apps/solr-7.5.0/bin/solr.in.sh /home/klevu/apps/backup.{{ ansible_date_time.date }}/solr-7.5/'
+
+     - name: Update solr.in.sh
+       shell: sed -i 's+#SOLR_OPTS="$SOLR_OPTS -Dsolr.clustering.enabled=true"+SOLR_OPTS="-Dlog4j2.formatMsgNoLookups=true"+g' /home/apps/solr-7.5.0/bin/solr.in.sh
+
+     - name: Restart SOLR-7.5"
+       shell: 'cd {{ solr_folder }}/bin/;./solr restart'
+
+     - name: ==> sleep 10s
+       command: sleep 10s  
+
+     - name: Curl query for test request
+       uri:
+         url: "http://127.0.0.1:8984/solr"
+         method: GET
+       register: result
+       until: result.status == 200
+       retries: 10
+       delay: 10
+       ignore_errors: yes
+       changed_when: false

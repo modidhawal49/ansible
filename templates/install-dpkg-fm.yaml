@@ -1,0 +1,56 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+     - name: Transfer Package
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/process-exporter_0.7.10_linux_amd64.deb', dest: '/root/' }               
+         - { source: '/opt/data/prometheus-node-exporter_0.18.1+ds-2_amd64.deb', dest: '/root/' }               
+
+     - name: Install prometheus-node-exporter
+       command: 'dpkg -i /root/prometheus-node-exporter_0.18.1+ds-2_amd64.deb'
+
+     - name: Install process-exporter
+       command: 'dpkg -i /root/process-exporter_0.7.10_linux_amd64.deb'
+
+     - name: Transfer Package
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/all.yaml', dest: '/etc/process-exporter/' }
+
+     - name: Start prometheus-node-exporter
+       command: 'systemctl enable prometheus-node-exporter.service'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: start process-exporter
+       command: 'systemctl restart process-exporter.service && systemctl enable process-exporter.service'       
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'e'
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: add ports
+       shell: "sed -i 's/9100,9256/9100,9256,6024/g' /root/firewall-28-01-2020.sh"
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false           
+
+     - name: Apply firewall-28-01-2020.sh
+       command: 'sh /root/firewall-28-01-2020.sh && service netfilter-persistent save'       

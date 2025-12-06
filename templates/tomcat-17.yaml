@@ -1,0 +1,11 @@
+---
+ - hosts: mecs1
+   serial: 1
+   tasks:
+     - name: Transfer tomcats
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/cs-tomcat-4380', dest: '/home/apps/' }
+         - { source: '/opt/ansiblescripts_live/cs-tomcat-5380', dest: '/home/apps/' }

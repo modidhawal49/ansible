@@ -1,0 +1,26 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: diable ipv6
+       ansible.posix.sysctl:
+         name: net.ipv6.conf.all.disable_ipv6
+         value: '1'
+         sysctl_set: yes
+         state: present
+         reload: yes
+
+     - name: diable ipv6 conf
+       ansible.posix.sysctl:
+         name: net.ipv6.conf.default.disable_ipv6
+         value: '1'
+         sysctl_set: yes
+         state: present
+         reload: yes
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - apache2

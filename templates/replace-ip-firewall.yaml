@@ -1,0 +1,24 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'e'
+
+     - name: add worker6 IP
+       shell: "sed -i 's/54.36.173.177/54.36.173.177,51.83.37.31/g' firewall-28-01-2020.sh"
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: apply firewall
+       shell: 'sh /root/firewall-28-01-2020.sh && service netfilter-persistent save'    

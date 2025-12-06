@@ -1,0 +1,94 @@
+---
+ - hosts: Rest2
+   serial: 1
+   vars:
+     tomcat_folder1: klevu-rest-tomcat-7281
+     tomcat_path1: "/home/apps/{{ tomcat_folder1 }}"
+     grep_string1: "/home/apps/{{ tomcat_folder1 }}"
+     tomcat_folder2: klevu-rest-tomcat-7381
+     tomcat_path2: "/home/apps/{{ tomcat_folder2 }}"
+     grep_string2: "/home/apps/{{ tomcat_folder2 }}"
+
+   environment:
+     JAVA_HOME: /root/work/jdk1.7.0_11
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.7.0_11
+         PATH: /home/work/jdk1.7.0_11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - name: create Backup directories
+       file:
+         path: "{{ item }}"
+         state: directory
+       with_items:
+         - /home/apps/uploads/restwebapps-backup
+
+     - name: Shutdown klevu-rest-tomcat-7281, path = "{{ tomcat_path1 }}/bin/"
+       command: sh {{ tomcat_path1 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-rest-tomcat-7281 is running
+       shell: "ps aux | grep 'klevu-rest-tomcat-7281/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is klevu-rest-tomcat-7281 is still running
+       shell: kill $(ps aux | grep 'klevu-rest-tomcat-7281/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Copy rest.war to backup directory
+       shell: 'cp -rf /root/apps/klevu-rest-tomcat-7281/klevu-webapps/rest/WEB-INF/lib/klevu-mongodb-1-jar-with-dependencies.jar /home/apps/uploads/restwebapps-backup/klevu-mongodb-1-jar-with-dependencies.jar_24052021'
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer rest.war on 7281 tomcat
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/klevu-mongodb-1-jar-with-dependencies.jar', dest: '/root/apps/klevu-rest-tomcat-7281/klevu-webapps/rest/WEB-INF/lib/' }
+
+     - name: Start klevu-rest-tomcat-7281 ,path = "{{ tomcat_path1 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path1 }}/bin/startup.sh"
+
+
+     - name: ==> sleep 10s
+       command: sleep 10s
+
+
+     - name: Shutdown klevu-rest-tomcat-7381, path = "{{ tomcat_path2 }}/bin/"
+       command: sh {{ tomcat_path2 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 5s
+       command: sleep 5s
+
+     - name: Check if klevu-rest-tomcat-7381 is running
+       shell: "ps aux | grep 'klevu-rest-tomcat-7381/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is klevu-rest-tomcat-7381 is still running
+       shell: kill $(ps aux | grep 'klevu-rest-tomcat-7381/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Transfer rest.war on 7281 tomcat
+       synchronize:
+         src: "{{ item.source }}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/data/dipen/klevu-mongodb-1-jar-with-dependencies.jar', dest: '/root/apps/klevu-rest-tomcat-7381/klevu-webapps/rest/WEB-INF/lib/' }
+
+     - name: Start klevu-rest-tomcat-7381 ,path = "{{ tomcat_path2 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path2 }}/bin/startup.sh"       

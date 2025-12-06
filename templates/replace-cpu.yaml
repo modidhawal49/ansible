@@ -1,0 +1,17 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: replace cpu_model status
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: 8
+         replace: '{{ ansible_processor_vcpus }}'
+         backup: yes
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - consul         

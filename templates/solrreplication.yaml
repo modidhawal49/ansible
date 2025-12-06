@@ -1,0 +1,14 @@
+---
+ - hosts: SearchServers
+   #   serial: 22
+   tasks:
+
+     - name: Run script
+       command: "bash /opt/scripts/startSolrReplication.sh &"
+       #       async: 5000
+       #       poll: 10
+
+     - name: Run script
+       command: "bash /opt/scripts/startSolrReplicationSOLR7.sh &"
+       #       async: 5000
+       #       poll: 10       

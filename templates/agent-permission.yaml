@@ -1,0 +1,6 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: apply agent permission
+       shell: "chown -Rf agent:agent /home/agent/.ssh && cd /home; setfacl -R -m u:agent:rwx apps work /var/log/apache2 && cd /home; setfacl -dR -m u:agent:rwx apps work /var/log/apache2"

@@ -1,0 +1,13 @@
+---
+ - hosts: SearchServers
+   tasks:
+     - name: "fetch apiv2 stores from other_vhosts_access.log file" 
+       shell: 'cat /var/log/apache2/other_vhosts_access.log | grep "/cs/v2/search" | egrep -o "(klevu-[0-9]+)|(http(s)?://?[^/]+)" | sort -u > /home/apiv2_stores_{{ inventory_hostname }}.txt'
+
+     - name: Pull file
+       fetch:
+         src: /home/apiv2_stores_{{ inventory_hostname }}.txt
+         dest: ~/apiv2stores/
+
+     - name: remove apiv2_stores_{{ inventory_hostname }}.txt from the server
+       shell: 'rm /home/apiv2_stores_{{ inventory_hostname }}.txt'    

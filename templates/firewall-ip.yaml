@@ -1,0 +1,10 @@
+---
+ - hosts: Series21
+   tasks:
+
+     - name: change firewall IP
+       command: "sed -i 's/51.83.97.239/54.39.184.125/g' /root/firewall-28-01-2020.sh"
+
+
+     - name: Iptables save
+       command: "sh /root/firewall-28-01-2020.sh && service netfilter-persistent save"       

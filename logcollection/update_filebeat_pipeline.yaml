@@ -1,0 +1,23 @@
+---
+- hosts: "{{ target }}"
+  tasks:
+    - name: Transfer files
+      synchronize:
+        src: "{{ item.source }}"
+        dest: "{{ item.dest }}"
+      with_items:
+           - { source: '/opt/ansiblescripts_live/logcollection/pipeline.yml', dest: '/usr/share/filebeat/module/apache/access/ingest/' }
+    - name: Change file ownership, group and permissions
+      file:
+        path: /usr/share/filebeat/module/apache/access/ingest/pipeline.yml
+        owner: root
+        group: root
+        mode: '0755'
+    - name: ingest apache pipeline
+      shell: 'filebeat setup --pipelines -modules="apache"'
+    - name: restart services
+      service:
+        name: "{{ item }}"
+        state: restarted
+      with_items:
+           - filebeat

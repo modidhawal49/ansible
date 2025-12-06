@@ -1,0 +1,11 @@
+--
+ - hosts: SearchServers
+   tasks:
+     - name: Transfer apache2 file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+#         - { source: '/opt/ansiblescripts_live/dipen/klevuSuggestionJarsV2', dest: '/home/work/' }
+         - { source: '/opt/ansiblescripts_live/dipen/cs.war', dest: '/root/apps/cs-tomcat-4380/webapps/' }           
+#	 - { source: '/opt/ansiblescripts_live/dipen/cs.war', dest: '/root/apps/cs-tomcat-5380/webapps/' }

@@ -1,0 +1,33 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Remove immutable.
+       become: yes
+       file: 
+        path: /var/spool/cron/crontabs/root
+        attributes: 'e'
+
+     - cron:
+         name: "klevu-disk-storage-6083-delete for every hour check for 6083-delete"
+         job: "/opt/scripts/check-index-cnt-hour-6083-delete.sh"
+         minute: "*/30"
+         hour: "*"
+         state: present
+         disabled: True
+         backup: yes
+
+     - cron:
+         name: "klevu-disk-storage-6083-inprogress for every hour check for 6083-inprogress"
+         job: "/opt/scripts/check-index-cnt-hour-6083-inprogress.sh"
+         minute: "*/30"
+         hour: "*"
+         state: present
+         disabled: True
+         backup: yes
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'i'         

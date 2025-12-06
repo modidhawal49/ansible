@@ -1,0 +1,20 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: replace Group status
+       replace:
+         dest: /etc/consul.d/consul.json
+         regexp: klevu-all-servers
+         replace: '{{ group_names[0] }}'
+         backup: yes
+       ignore_errors: yes
+       changed_when: false
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: restarted
+       with_items:
+            - consul
+       

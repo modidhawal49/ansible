@@ -1,0 +1,44 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Transfer ssh login files
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/sshlogin/userData.csv', dest: '/home/work/sshlogin/' }
+
+
+     - name: set sshlogin folder permission
+       shell: 'setfacl -R -m u:agent:rwx /home/work/sshlogin; setfacl -dR -m u:agent:rwx /home/work/sshlogin'           
+
+
+     - name: Remove immutable.
+       become: yes
+       file:
+        path: /home/agent/.ssh/authorized_keys2
+        attributes: 'e'
+
+     - name: delete key from authorized_keys
+       lineinfile: 
+         dest: "/home/agent/.ssh/authorized_keys2"
+         state: absent
+         line: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC6EYrvoe8pk2Dn7loZlXkqWxjytyxL4qvN1UIPUj6VM8j1XF7cJIzbrLnGCf5dv3yOWQxbzjmEPFE4yLHI0pp7vjeQQFTlcgxD8FL+QIGsQPzvlVYMYXXsZmH7cTvR6izdrknpQtFMDGPrzu+FK3dSuu+8bA40tD8FYkVVIxGS7U+Bjdwy5T+aR05T383RQs8Na7IgOi8Vpdf154pBHA7PW7HjyJ790G8XhXUlz74DhxOR3NYNWtBWVoFzylyAt9+7pNzf9BnS7qx/LEZmTTxnDbALuI4Vfr3tgVi2sNotEaOl/lOJP+GA330PYxS4L/6I7HYiOPMox9OGkRiUt0c6c9N0Ng+YcN1UqXAFR6fOT5d/YKSwY3Ahs0xoe2LaKZFVLFkKOBJVGugIg5OwBuRT3kOMu5Sz+tHkRP9XDiQKGUyh7dv+wWoTGOaUCjE6m0kFGgOv+VF0MOCV6Z/yceyc7UMSxbwYOgk0+kGcT+wzrASo6RV5OamLNyuA1CymW9Y96fQoBWtgjmN/OW5p4AHbO6ac1xKxTjo8iYrseEKMzVwPcaOezTA2SrVfs/TskRoIAzXZ98DHIFuqFmhx2ZUQTKNygO3qK6lc9fM5dHWOXqH+eUqJ2g6C9OYETNUg2Rg6yOSkjdEDpEFnC4MV5uTsJzxLB6hGwgSBxC2AuhhZzw== meghna.sharma@klevu.com"         
+       ignore_errors: yes
+       changed_when: false         
+
+     - name: Change file ownership, group and permissions
+       file:
+         path: /home/agent/.ssh/authorized_keys2
+         owner: agent
+         group: agent
+         mode: '0644'
+
+     - name: Add immutable.
+       become: yes
+       file:
+        path: /home/agent/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false

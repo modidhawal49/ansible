@@ -1,0 +1,10 @@
+---
+ - hosts: DediServers
+   tasks:
+     - name: list nlp files
+       shell: 'cd /root/apps/n-search-tomcat/localhost-webapps/solr/WEB-INF/lib; ls *.jar > /home/{{ inventory_hostname }}.txt'
+
+     - name: Pull file
+       fetch:
+         src: /home/{{ inventory_hostname }}.txt
+         dest: ~/nlp

@@ -1,0 +1,10 @@
+---
+ - hosts: "{{ target }}" 
+   serial : 50
+   tasks:
+     - name: stop services
+       service:
+         name: "{{ item }}"
+         state: stopped
+       with_items:
+            - filebeat

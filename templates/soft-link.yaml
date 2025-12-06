@@ -1,0 +1,19 @@
+---
+ - hosts: fm3
+   serial: 3
+   tasks:
+
+     - name: Create symbolic link for root, klevu and agent users
+       file:
+         src: '{{ item.src }}'
+         dest: '{{ item.dest }}'
+         state: link
+       with_items:
+         - { src: /home/apps, dest: /root/apps }
+         - { src: /home/work, dest: /root/work }
+         - { src: /home/work, dest: /home/klevu/work }
+         - { src: /home/apps, dest: /home/klevu/apps }
+         - { src: /home/work, dest: /home/agent/work }
+         - { src: /home/apps, dest: /home/agent/apps }
+         - { src: /home/work, dest: /home/readonly/work }
+         - { src: /home/apps, dest: /home/readonly/apps }

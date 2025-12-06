@@ -1,0 +1,6 @@
+---
+ - hosts: "{{ target }}"
+   #   serial: 1
+   tasks:
+     - name: apache hold
+       command: 'apt-mark hold apache2'       

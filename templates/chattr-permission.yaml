@@ -1,0 +1,45 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Add immutable for authorized_keys2.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys2
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: Add immutable for authorized_keys.
+       become: yes
+       file:
+        path: /root/.ssh/authorized_keys
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+       
+
+     - name: Add immutable for crontab file.
+       become: yes
+       file:
+        path: /var/spool/cron/crontabs/root
+        attributes: 'i'         
+       ignore_errors: yes
+       changed_when: false
+       
+     - name: Add immutable for firewall-28-01-2020.sh file.
+       become: yes
+       file:
+        path: /root/firewall-28-01-2020.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false       
+
+     - name: Add immutable for firewall.sh file.
+       become: yes
+       file:
+        path: /root/firewall.sh
+        attributes: 'i'
+       ignore_errors: yes
+       changed_when: false
+       

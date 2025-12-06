@@ -1,0 +1,6 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: change parameter
+       shell: "sed -i 's/-Djava.awt.headless=true/-Djava.awt.headless=true -Dlog4j2.formatMsgNoLookups=true/g' /home/apps/n-search-tomcat/bin/catalina.sh"           

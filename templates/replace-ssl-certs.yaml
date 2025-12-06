@@ -1,0 +1,20 @@
+---
+ - hosts: "{{ target }}"
+   tasks:
+
+     - name: Transfer apache2 file
+       synchronize:
+         src: "{{ item.source}}"
+         dest: "{{ item.dest }}"
+       with_items:
+         - { source: '/opt/ansiblescripts_live/ssl/ksearchmisc-ssl-17082022/STAR_ksearchmisc_com.crt', dest: '/etc/ssl/certs/' }
+         - { source: '/opt/ansiblescripts_live/ssl/ksearchmisc-ssl-17082022/ksearchmisc.key', dest: '/etc/ssl/private/' }
+         - { source: '/opt/ansiblescripts_live/ssl/ksearchmisc-ssl-17082022/STAR_ksearchmisc_com.ca-bundle', dest: '/etc/ssl/certs/' }
+
+
+     - name: restart services
+       service:
+         name: "{{ item }}"
+         state: reloaded
+       with_items:
+            - apache2

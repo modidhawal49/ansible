@@ -1,0 +1,12 @@
+---
+ - hosts: DediServers
+   tasks:
+
+     - name: stop services redis_6479
+       service:
+         name: "{{ item }}"
+         state: stopped
+       with_items:
+            - redis_6479
+       ignore_errors: yes
+       changed_when: false

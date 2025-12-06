@@ -1,0 +1,15 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   tasks:
+   
+     - name: Curl query for test request
+       uri:
+         url: "http://127.0.0.1:8081/solr"
+         method: GET
+       register: result
+       until: result.status == 200
+       retries: 10
+       delay: 10
+       ignore_errors: yes
+       changed_when: false           

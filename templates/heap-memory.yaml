@@ -1,0 +1,76 @@
+---
+ - hosts: "{{ target }}"
+   serial: 1
+   vars:
+     tomcat_folder4: n-search-tomcat
+     tomcat_path4: "/home/apps/{{ tomcat_folder4 }}"
+     grep_string4: "/home/apps/{{ tomcat_folder4 }}"
+
+
+   tasks:
+     - shell: echo JAVA_HOME is $JAVA_HOME
+       environment:
+         JAVA_HOME: /home/work/jdk1.8.0_202
+         PATH: /home/work/jdk1.8.0_202/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+       register: shellout
+     - debug: var=shellout
+
+     - shell: echo SOLR_HOME is $SOLR_HOME
+       environment:
+         SOLR_HOME: /home/apps/solr-home
+       register: shellout
+     - debug: var=shellout
+
+     - name: Stop service apache2, if started
+       service:
+         name: apache2
+         state: stopped
+
+
+     - name: Shutdown n-search-tomcat ,path = "{{ tomcat_path4 }}/bin/"
+       command: sh {{ tomcat_path4 }}/bin/shutdown.sh
+       ignore_errors: yes
+       changed_when: false
+
+     - name: ==> sleep 20s
+       command: sleep 20s
+
+     - name: Check if n-search-tomcat is running
+       shell: "ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}'"
+       ignore_errors: yes
+       changed_when: false
+
+     - name: kill process is tomcat is still running
+       shell: kill $(ps aux | grep 'n-search-tomcat/conf/logging.properties' | grep -v grep | awk '{print $2}')
+       ignore_errors: yes
+       changed_when: false
+
+     - name: Update Xmx24g
+       command: "sed -i 's/Xmx16g/Xmx24g/g' /home/apps/n-search-tomcat/bin/setenv.sh"
+
+     - name: Start n-search-tomcat ,path = "{{ tomcat_path4 }}/bin/"
+       shell: setsid /bin/sh -i -c "{{ tomcat_path4 }}/bin/startup.sh"
+
+
+     - name: Sleep to start tomcats completely
+       command: sleep 150s
+
+     - name: Curl query for test request
+       uri:
+         url: http://127.0.0.1:8081/solr/
+         method: GET
+       register: _result
+       until: _result.status == 200
+       retries: 720
+       delay: 30
+
+     - name: Sleep for 10s before starting apache2 service
+       command: sleep 10s
+
+     - name: Start service apache2,if stopped
+       service:
+         name: apache2
+         state: restarted
+
+     - name: Sleep for 10s after starting apache2 service
+       command: sleep 10s       
